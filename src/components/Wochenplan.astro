@@ -17,9 +17,13 @@ const vorlagen = [['familie', 'Familie'], ['beruf', 'Berufstätig'], ['buero', '
     </div>
   </div>
   <div class="spiel">
-    <div class="spiel-kopf"><h3>Jetzt Ihr eigener Plan</h3><p>Probieren Sie aus, was es spart. Jeder Tipp auf ein Feld wechselt die Stufe.</p></div>
-    <ul class="stufen-legende" aria-label="Die drei Stufen"><li><i data-s="2"></i><span><b>Warm</b>jemand ist da</span></li><li><i data-s="1"></i><span><b>Sparsam</b>etwas kühler</span></li><li><i data-s="0"></i><span><b>Kühl</b>niemand da</span></li></ul>
-    <div class="wahl vorlagen" role="group" aria-label="Vorlagen">{vorlagen.map(([w, n]) => <button type="button" data-w={w}>{n}</button>)}</div>
+    <div class="spiel-kopf"><h3>Jetzt Ihr eigener Plan</h3><p>Probieren Sie aus, was es spart.</p></div>
+    <div class="plan-leiste">
+    <div class="plan-gruppe"><p class="plan-schritt"><b>1</b>Vorlage wählen</p>
+    <div class="wahl vorlagen" role="group" aria-label="Vorlagen">{vorlagen.map(([w, n]) => <button type="button" data-w={w}>{n}</button>)}</div></div>
+    <div class="plan-gruppe"><p class="plan-schritt"><b>2</b>Felder antippen, jeder Tipp wechselt die Stufe</p>
+    <ul class="stufen-legende" aria-label="Die drei Stufen"><li><i data-s="2"></i><span><b>Warm</b>jemand ist da</span></li><li><i data-s="1"></i><span><b>Sparsam</b>etwas kühler</span></li><li><i data-s="0"></i><span><b>Kühl</b>niemand da</span></li></ul></div>
+    </div>
     <div class="raster" role="group" aria-label="Wochenplan"></div>
     <p class="ergebnis" aria-live="polite"></p>
   </div>
@@ -56,13 +60,17 @@ const vorlagen = [['familie', 'Familie'], ['beruf', 'Berufstätig'], ['buero', '
   .vergleich{display:grid;gap:7px}.vergleich p{display:grid;grid-template-columns:66px minmax(0,1fr) 88px;gap:10px;align-items:center;font-size:14.5px}.vergleich b{font-weight:500;text-align:right;white-space:nowrap}/* Gelb heißt wie im Raster: Die Heizung läuft. Der dunkle Rest beim Plan ist die Ersparnis. */
   .vergleich i{height:14px;border-radius:7px;width:100%;--w:100%;background:linear-gradient(90deg,#ffd25e,#ff9a73) 0 0/var(--w) 100% no-repeat,#ffffff24}
   .annahme{font-weight:600}
-  .spiel{display:grid;gap:12px}.spiel-kopf{display:grid;gap:4px}.spiel h3{font:var(--fw) clamp(24px,2.6vw,34px)/1.15 var(--fd)}
+  .spiel{display:grid;gap:clamp(18px,2vw,28px)}.spiel-kopf{display:grid;gap:8px}
+  .plan-leiste{display:grid;gap:22px}.plan-gruppe{display:grid;gap:12px;align-content:start;min-width:0}
+  .plan-schritt{display:flex;align-items:center;gap:10px;font-size:15px;font-weight:600;line-height:1.3}.plan-schritt b{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:13px;background:#ffffff24}
+  @media(max-width:420px){.vorlagen{flex-wrap:wrap!important}.vorlagen button{flex:1 1 40%!important}}
+  @media(min-width:900px){.plan-leiste{grid-template-columns:auto 1fr;gap:clamp(40px,6vw,96px);padding:22px 26px;border-radius:24px;background:#ffffff0f;box-shadow:inset 0 0 0 1px #ffffff1a}.stufen-legende{gap:10px 30px!important;min-height:44px;align-items:center}}.spiel h3{font:var(--fw) clamp(24px,2.6vw,34px)/1.15 var(--fd)}
   .vorlagen{flex-wrap:nowrap;gap:6px}.vorlagen button{min-height:44px;padding:0 4px;font-size:14px;white-space:nowrap;flex:1;justify-content:center}
   .raster{display:grid;grid-template-columns:auto repeat(7,minmax(0,1fr));gap:2px;margin-inline:-6px;user-select:none;-webkit-user-select:none;touch-action:pan-y}
   .raster b{font-weight:500;font-size:13.5px;display:grid;place-items:center}@media(max-width:899px){.raster b:nth-child(8n+1){justify-items:end;padding-right:5px;font-size:12.5px;white-space:nowrap;opacity:.9}}
   .raster button{height:38px;border-radius:9px;background:#04262acc;transition:background .25s,transform .25s}.raster button:active{transform:scale(.9)}
   .raster button[aria-pressed=true]{background:linear-gradient(150deg,#ffd25e,#ff9a73)}.raster button[aria-pressed=mixed]{background:linear-gradient(150deg,#ffd25e80,#ff9a7359);box-shadow:inset 0 0 0 1.5px #ffd25e99}
-  .stufen-legende{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14px;line-height:1.25}.stufen-legende li{display:flex;align-items:center;gap:8px}.stufen-legende span{display:grid}.stufen-legende b{font-weight:600}
+  .stufen-legende{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:12px 22px;font-size:14px;line-height:1.25}.stufen-legende li{display:flex;align-items:center;gap:8px}.stufen-legende span{display:grid}.stufen-legende b{font-weight:600}
   .stufen-legende i{width:26px;height:26px;border-radius:8px;flex:none;background:#04262acc}.stufen-legende i[data-s="2"]{background:linear-gradient(150deg,#ffd25e,#ff9a73)}.stufen-legende i[data-s="1"]{background:linear-gradient(150deg,#ffd25e80,#ff9a7359);box-shadow:inset 0 0 0 1.5px #ffd25e99}
   /* Gelbe Felder tragen ein Heizkörper-Symbol, damit klar ist: Hier wird geheizt */
   .raster button{display:grid;place-items:center}.raster button::after{content:"";width:17px;height:17px;background:#2c1830;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2224%22 height=%2224%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22 %3E %3Cpath d=%22M11 8c2-3-2-3 0-6%22 /%3E %3Cpath d=%22M15.5 8c2-3-2-3 0-6%22 /%3E %3Cpath d=%22M6 10h.01%22 /%3E %3Cpath d=%22M6 14h.01%22 /%3E %3Cpath d=%22M10 16v-4%22 /%3E %3Cpath d=%22M14 16v-4%22 /%3E %3Cpath d=%22M18 16v-4%22 /%3E %3Cpath d=%22M20 6a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h3%22 /%3E %3Cpath d=%22M5 20v2%22 /%3E %3Cpath d=%22M19 20v2%22 /%3E %3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2224%22 height=%2224%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22 %3E %3Cpath d=%22M11 8c2-3-2-3 0-6%22 /%3E %3Cpath d=%22M15.5 8c2-3-2-3 0-6%22 /%3E %3Cpath d=%22M6 10h.01%22 /%3E %3Cpath d=%22M6 14h.01%22 /%3E %3Cpath d=%22M10 16v-4%22 /%3E %3Cpath d=%22M14 16v-4%22 /%3E %3Cpath d=%22M18 16v-4%22 /%3E %3Cpath d=%22M20 6a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h3%22 /%3E %3Cpath d=%22M5 20v2%22 /%3E %3Cpath d=%22M19 20v2%22 /%3E %3C/svg%3E") center/contain no-repeat;opacity:0;scale:.5;transition:opacity .25s,scale .3s}.raster button[aria-pressed=true]::after{opacity:.8;scale:1}.raster button[aria-pressed=mixed]::after{opacity:.75;scale:.72;background:#ffe9a3}

@@ -52,9 +52,15 @@ const foto = Object.values(import.meta.glob<{ default: ImageMetadata }>('../asse
   .block button{aspect-ratio:1;min-height:0;border-radius:clamp(3px,.5vw,7px);background:linear-gradient(160deg,#3a2242,#24132a);box-shadow:inset 0 0 0 1px #ffffff0f;transition:background .7s,box-shadow .7s,transform .3s}
   .block button[aria-pressed=true]{background:linear-gradient(160deg,#ffe9a3,#ffc24f 55%,#ff9d5c);box-shadow:0 0 22px #ffb35c99,0 0 60px #ffb35c40,inset 0 0 0 1px #fff6;transition-duration:.12s,.12s,.3s}
   .spielt .block button[aria-pressed=true]{transform:scale(1.06)}
-  .licht-hinweis{grid-area:1/1;align-self:start;justify-self:center;z-index:2;margin:clamp(84px,9vw,120px) 16px 0;display:flex;align-items:center;gap:12px;padding:10px 18px 10px 12px;border-radius:999px;background:#1a0d1dd9;border:1px solid #ffd25e66;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);font-size:14px;line-height:1.25;opacity:0;transform:translateY(10px) scale(.96);transition:opacity .3s,transform .4s cubic-bezier(.3,1.4,.5,1);pointer-events:none}
-  .licht-hinweis .i{width:24px;height:24px;color:#8fe0a0;flex:none;margin-left:4px}.licht-hinweis span{display:grid}.licht-hinweis b{font-weight:600;font-size:15px;color:#ffd25e}
-  .blitz .licht-hinweis{opacity:1;transform:none}
+  /* Mitteilung im Spiel: gleitet von rechts herein und verschwindet wieder */
+  .licht-hinweis{grid-area:1/1;align-self:start;justify-self:end;z-index:3;position:relative;overflow:hidden;margin:clamp(84px,9vw,120px) calc(var(--px) + 64px) 0 16px;display:flex;align-items:center;gap:12px;padding:12px 18px 14px 14px;border-radius:16px;background:#1a0d1df2;border:1px solid #ffd25e55;box-shadow:0 14px 34px #0006;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);font-size:14px;line-height:1.3;opacity:0;transform:translateX(40px);transition:opacity .35s,transform .45s cubic-bezier(.4,0,.8,.4);pointer-events:none}
+  .licht-hinweis .i{width:24px;height:24px;color:#8fe0a0;flex:none}.licht-hinweis span{display:grid}.licht-hinweis b{font-weight:600;font-size:15px;color:#ffd25e}
+  .licht-hinweis::after{content:"";position:absolute;inset:auto 0 0 0;height:3px;background:#ffd25e;transform-origin:left;transform:scaleX(0)}
+  .blitz .licht-hinweis{opacity:1;transform:none;transition:opacity .2s,transform .45s cubic-bezier(.2,1.3,.4,1)}
+  .blitz .licht-hinweis::after{animation:licht-frist 1.7s linear both}
+  @keyframes licht-frist{from{transform:scaleX(1)}to{transform:scaleX(0)}}
+  @media(max-width:699px){.licht-hinweis{margin:calc(clamp(84px,9vw,120px) + 64px) var(--px) 0 16px}}
+  @media(prefers-reduced-motion:reduce){.licht-hinweis{transform:none;transition:opacity .2s}.blitz .licht-hinweis::after{animation:none}}
   .licht-neu{grid-area:1/1;align-self:start;justify-self:end;z-index:2;margin:clamp(84px,9vw,120px) var(--px) 0;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;color:#fff1ea;--glas:#1a0d1dd9;--glasrand:#ffd25e66;transition:transform .3s,background .25s,color .25s}.licht-neu[hidden]{display:none}.licht-neu .i{width:22px;height:22px;transition:transform .5s}.licht-neu:active{transform:scale(.92)}@media(hover:hover){.licht-neu:hover{color:#ffd25e}.licht-neu:hover .i{transform:rotate(-180deg)}}
   .fuss-in{grid-row:2;border-top:6px solid #4a2b50;padding-top:clamp(28px,4vw,56px);padding-bottom:0;display:grid;gap:26px}
   .person{border-radius:30px;padding:16px 16px 26px;display:grid;gap:24px;--b:#ffd25e;--bi:#2c1830;--bh:#fff;--bhi:#2c1830;--glas:linear-gradient(140deg,#4a2b50b8,#2410298c);--glasrand:#fff1ea3d}
