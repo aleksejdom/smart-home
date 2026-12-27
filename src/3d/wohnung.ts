@@ -134,12 +134,16 @@ export function wohnung(el: HTMLElement, waehlen: (raum: number) => void) {
 
     // Wände, Fenster, Jalousien
     const wand = (x: number, z: number, w: number, d: number, h = H, y = 0) => { kiste(g, x, y, z, w, h, d, N.wand, 0.02); if (h === H) kiste(g, x - 0.004, H - 0.012, z - 0.004, w + 0.008, 0.03, d + 0.008, N.kappe, 0.004); };
-    const jalousien: { teile: Mesh[]; hoch: number }[][] = RAEUME.map(() => []);
+    // Jalousie als eine Fläche mit gemalten Lamellen: einzelne dünne Lamellen flimmern, sobald sie schmaler als ein Bildpunkt werden
+    const lamellenBild = textur(T, 16, 64, x => { const v = x.createLinearGradient(0, 0, 0, 64); v.addColorStop(0, '#ffffff'); v.addColorStop(0.72, '#f1e4dc'); v.addColorStop(0.86, '#b9a9a6'); v.addColorStop(1, '#8d7c80'); x.fillStyle = v; x.fillRect(0, 0, 16, 64); });
+    const jalousien: { teil: Mesh; bild: typeof lamellenBild; hoch: number }[][] = RAEUME.map(() => []);
     const fenster = (raum: number, x: number, z: number, w: number, unten: number) => {
       const h = H - unten; if (unten) wand(x, z, w, 0.16, unten);
       kiste(g, x, unten, z + 0.06, w, h - 0.05, 0.03, N.scheibe, 0.005); kiste(g, x, H - 0.07, z, w, 0.07, 0.16, M.weiss, 0.015); kiste(g, x + w / 2 - 0.02, unten, z + 0.04, 0.04, h - 0.05, 0.07, M.weiss, 0.01);
-      const n = Math.round(h / 0.085), teile = Array.from({ length: n }, () => { const l = new T.Mesh(new T.BoxGeometry(w - 0.04, 0.07, 0.018), M.lamelle); l.position.set(x + w / 2, 0, z + (z > 3 ? 0.12 : 0.13)); l.rotation.x = -0.3; l.castShadow = true; g.add(l); return l; });
-      jalousien[raum].push({ teile, hoch: h - 0.08 });
+      const bild = lamellenBild.clone(); bild.wrapT = T.RepeatWrapping; bild.needsUpdate = true;
+      const form = new T.BoxGeometry(w - 0.04, 1, 0.035); form.translate(0, -0.5, 0);
+      const teil = new T.Mesh(form, new T.MeshStandardMaterial({ map: bild, roughness: 0.7 })); teil.position.set(x + w / 2, H - 0.075, z + (z > 3 ? 0.12 : 0.13)); g.add(teil);
+      jalousien[raum].push({ teil, bild, hoch: h - 0.08 });
     };
     // hinten
     wand(-0.16, -0.16, 0.96, 0.16); fenster(2, 0.8, -0.16, 1.8, 0.4); wand(2.6, -0.16, 1.3, 0.16); fenster(3, 3.9, -0.16, 1, 0.55); wand(4.9, -0.16, 1.1, 0.16); fenster(1, 6, -0.16, 2, 0.62); wand(8, -0.16, 0.76, 0.16);
@@ -215,7 +219,7 @@ export function wohnung(el: HTMLElement, waehlen: (raum: number) => void) {
     // Filmische Belichtung: weichere Lichter, tiefere Schatten, Licht schräg von der Seite
     c.renderer.toneMapping = T.ACESFilmicToneMapping; c.renderer.toneMappingExposure = 1.05;
     const himmel = new T.HemisphereLight('#cfd2ff', '#4b3a52', 0.5), sonne = new T.DirectionalLight('#b9b4ff', 0.7), hell = { v: 0 };
-    sonne.position.set(-5, 12, 10); sonne.target.position.set(6, 0, 4); sonne.castShadow = true; sonne.shadow.mapSize.setScalar(innerWidth < 700 ? 1024 : 2048); sonne.shadow.radius = 6; sonne.shadow.blurSamples = 16; sonne.shadow.normalBias = 0.03; sonne.shadow.bias = -0.0006;
+    sonne.position.set(-5, 12, 10); sonne.target.position.set(6, 0, 4); sonne.castShadow = true; sonne.shadow.mapSize.setScalar(innerWidth < 700 ? 1024 : 2048); sonne.shadow.radius = 6; sonne.shadow.blurSamples = 16; sonne.shadow.normalBias = 0.045; sonne.shadow.bias = -0.0009;
     Object.assign(sonne.shadow.camera, { left: -11, right: 11, top: 10, bottom: -10, far: 40 }); c.scene.add(himmel, sonne, sonne.target);
     const nacht = new T.Color('#7f8fff'), mittag = new T.Color('#fff0dc'), kalt = new T.Color('#1fa3b4'), warm = new T.Color('#ff5a36'), heizsicht = { v: 0 };
     const beleuchten = () => { const dunkel = 1 - hell.v; himmel.intensity = 0.13 + hell.v * 0.8; sonne.intensity = 1.05 + hell.v * 2.4; gartenschein.opacity = dunkel * 0.6; strahler.forEach(l => { l.intensity = dunkel * 5; }); malen(); sonne.color.lerpColors(nacht, mittag, hell.v); c.scene.environmentIntensity = 0.12 + hell.v * 0.45; c.dirty = true; };
@@ -223,14 +227,14 @@ export function wohnung(el: HTMLElement, waehlen: (raum: number) => void) {
       raeume.forEach((r, i) => {
         r.boden.opacity = r.v.licht * 0.26; r.licht.intensity = r.v.licht * 14; r.punkte.forEach(p => { p.opacity = r.v.licht * 0.85; });
         r.heiz.color.lerpColors(kalt, warm, Math.max(0, Math.min(1, (r.v.heizung - 0.15) / 0.6))); r.heiz.opacity = i === 4 ? 0 : heizsicht.v * 0.5;
-        jalousien[i].forEach(({ teile, hoch }) => teile.forEach((l, k) => { l.position.y = H - 0.09 - (k + 0.3) * (hoch / teile.length) * Math.max(r.v.jalousie, 0.1); }));
+        jalousien[i].forEach(({ teil, bild, hoch }) => { const lang = hoch * Math.max(r.v.jalousie, 0.1); teil.scale.y = lang; bild.repeat.y = Math.max(1, Math.round(lang / 0.085)); });
       });
       markise.scale.x = Math.max(0.06, raeume[4].v.jalousie); { const p = (1 - hell.v) * (0.45 + raeume[4].v.licht * 0.55); N.wasser.emissiveIntensity = 0.1 + p * 0.75; poolschein.opacity = p * 0.8; poollicht.intensity = p * 9; } c.dirty = true;
     };
     beleuchten();
 
     // Kamera: ganze Wohnung oder ein Raum
-    const kamera = new T.PerspectiveCamera(27, 1, 0.1, 90); c.camera = kamera;
+    const kamera = new T.PerspectiveCamera(27, 1, 1.5, 90); c.camera = kamera;
     const blick = { x: 6.1, z: 4.1, weit: 30, dreh: 0 };
     const ausrichten = () => {
       const f = blick.weit; kamera.position.set(blick.x + Math.sin(blick.dreh) * f * 0.55, f * 0.835, blick.z + Math.cos(blick.dreh) * f * 0.55); kamera.lookAt(blick.x, 0, blick.z); c.dirty = true;
