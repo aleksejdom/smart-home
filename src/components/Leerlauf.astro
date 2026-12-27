@@ -46,7 +46,7 @@ const tage = ['Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa', 'So'];
       // Der Arbeitstag liegt mittig um 13 Uhr
       const von = Math.max(0, Math.round(13 - s / 2)), bis = Math.min(24, von + s);
       spalten.forEach((zellen, d) => zellen.forEach((z, h) => z.classList.toggle('an', d < t && h >= von && h < bis)));
-      $('.leer-satz', w).textContent = leer > 0 ? `${de(leer)} von 168 Stunden in der Woche ist niemand da. Das sind ${anteil} %.` : 'Ihr Betrieb läuft rund um die Uhr. Dann zählt, welche Bereiche gerade gebraucht werden.';
+      $('.leer-satz', w).innerHTML = leer > 0 ? `${de(leer)} von 168 Stunden in der Woche ist niemand da.<br>Das sind ${anteil} %.` : 'Ihr Betrieb läuft rund um die Uhr. Dann zählt, welche Bereiche gerade gebraucht werden.';
       [tage, stunden].forEach(fuellen);
     };
     tage.oninput = stunden.oninput = rechnen; rechnen();
