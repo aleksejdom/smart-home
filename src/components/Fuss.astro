@@ -19,11 +19,17 @@ const foto = Object.values(import.meta.glob<{ default: ImageMetadata }>('../asse
       <div class="reihe"><a class="btn" href="/#anfrage"><span>Anfrage stellen</span><Icon name="arrow-right" /></a><a class="link" href={SITE.telefonLink}>{SITE.telefon} anrufen</a></div>
     </div>
     <div class="spalten">
-      <nav aria-label="Footer">{[{ name: 'Startseite', href: '/' }, ...NAV, { name: 'Leistungen', href: '/#leistungen' }, { name: 'Preis berechnen', href: '/#preis' }].map(n => <a class="zug" href={n.href}>{n.name}</a>)}</nav>
-      <div><a class="zug" href={SITE.telefonLink}>{SITE.telefon}</a><a class="zug" href={`mailto:${SITE.mail}`}>{SITE.mail}</a><a class="zug" href={SITE.whatsapp} target="_blank" rel="noopener">WhatsApp</a></div>
-      <address>{SITE.name}<br />{SITE.inhaber}<br />{SITE.strasse}<br />{SITE.plz} {SITE.ort}</address>
-      <div><a class="zug" href="/impressum/">Impressum</a><a class="zug" href="/datenschutz/">Datenschutz</a></div>
+      <div class="f-marke">
+        <a class="f-logo" href="/"><svg viewBox="0 0 234 230" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M0 0H234V230H135V213H217V110H155V170H110V230H0Z M17 17V116H53V130H17V213H93V154H139V95H217V17H90V49H76V17Z" /><path fill="#387FAF" d="M155 27H206V81H155Z" /></svg>{SITE.name}</a>
+        <p>Gebäudesteuerung und Visualisierung im {SITE.region}.</p>
+      </div>
+      <nav class="f-teil" aria-labelledby="f-seiten"><h2 id="f-seiten">Seiten</h2><div class="f-seiten">{[{ name: 'Startseite', href: '/' }, ...NAV, { name: 'Leistungen', href: '/#leistungen' }, { name: 'Preis berechnen', href: '/#preis' }].map(n => <a class="zug" href={n.href}>{n.name}</a>)}</div></nav>
+      <div class="f-teil"><h2>Kontakt</h2>
+        <a class="zug" href={SITE.telefonLink}><Icon name="phone" />{SITE.telefon}</a><a class="zug" href={`mailto:${SITE.mail}`}><Icon name="mail" />{SITE.mail}</a><a class="zug" href={SITE.whatsapp} target="_blank" rel="noopener"><Icon name="message-circle" />WhatsApp</a>
+      </div>
+      <div class="f-teil"><h2>Anschrift</h2><address>{SITE.name}<br />{SITE.inhaber}<br />{SITE.strasse}<br />{SITE.plz} {SITE.ort}</address></div>
     </div>
+    <div class="f-ende"><p>© {new Date().getFullYear()} {SITE.name}</p><p><a class="zug" href="/impressum/">Impressum</a><a class="zug" href="/datenschutz/">Datenschutz</a></p></div>
     <svg class="wasserzeichen" viewBox="0 0 1273 230" aria-hidden="true">
       <!-- Die Kontur entsteht aus der gefüllten Schrift: außen ein Rand, innen keine offenen oder doppelten Linien -->
       <defs>{[['kontur', 1.6], ['kontur-dick', 3.2]].map(([id, r]) => <filter id={id as string} x="-2%" y="-10%" width="104%" height="120%"><feMorphology in="SourceAlpha" operator="dilate" radius={r} result="gross" /><feComposite in="gross" in2="SourceAlpha" operator="out" result="rand" /><feFlood flood-color="#644169" /><feComposite in2="rand" operator="in" /></filter>)}</defs>
@@ -45,7 +51,17 @@ const foto = Object.values(import.meta.glob<{ default: ImageMetadata }>('../asse
   .portraet{width:100%;height:auto;aspect-ratio:16/10;border-radius:18px;object-fit:cover;object-position:50% 30%;display:grid;place-items:center;background:linear-gradient(145deg,#ffd25e,#ff8a5c);color:#2c1830;font:var(--fw) 34px/1 var(--fd)}
   .person h2{font:var(--fw) clamp(24px,2.4vw,32px)/1.15 var(--fd);letter-spacing:-.02em;margin-bottom:12px}.person p{font-size:15px;line-height:1.5}.person .reihe{gap:16px 24px}.person>div{padding-inline:4px}
   @media(min-width:900px){.person{grid-template-columns:auto 1fr auto;align-items:center;padding:26px 32px;gap:28px}.portraet{width:132px;height:132px;aspect-ratio:1;border-radius:50%;object-position:46% 30%;box-shadow:0 0 0 4px #ffd25e,0 0 0 9px #ffd25e33}}
-  .spalten{display:flex;flex-wrap:wrap;gap:20px clamp(28px,6vw,96px);align-items:start}.spalten :is(nav,div){display:grid;justify-items:start}.spalten address{padding:10px 0}
+  /* Fußbereich: Marke, drei Teile mit Überschrift, Schlusszeile. Am Handy untereinander mit Trennlinien */
+  .spalten{display:grid;gap:0;margin-top:8px}.spalten>*{padding:22px 0;border-top:1px solid #fff1ea24}
+  .f-logo{display:inline-flex;align-items:center;gap:10px;min-height:44px;font:700 26px/1 var(--fd);letter-spacing:-.02em;text-decoration:none}.f-logo svg{width:28px;height:28px;flex:none}
+  .f-marke p{font-size:15px;line-height:1.45;margin-top:6px;max-width:30ch;opacity:.85}
+  .f-teil h2{font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#ffd25e;margin-bottom:6px}
+  .f-teil .zug{display:flex;align-items:center;gap:10px;width:fit-content}.f-teil .i{width:18px;height:18px;flex:none;color:#ffd25e}
+  .f-seiten{display:grid;grid-template-columns:1fr 1fr;column-gap:20px}.f-teil address{font-style:normal;line-height:1.55;padding-top:6px}
+  .f-ende{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:4px 20px;border-top:1px solid #fff1ea24;padding-top:10px;font-size:15px}.f-ende p:last-child{display:flex;gap:22px}.f-ende p:first-child{opacity:.75}
+  .fuss-in>.spalten,.fuss-in>.f-ende{margin-block:-8px 0}
+  @media(min-width:600px) and (max-width:899px){.spalten{grid-template-columns:1fr 1fr;column-gap:20px}.f-marke,.spalten nav{grid-column:1/-1}}
+  @media(min-width:900px){.f-seiten .zug{white-space:nowrap}.spalten{grid-template-columns:1.1fr 1.4fr 1fr .8fr;gap:clamp(28px,4vw,64px);border-top:1px solid #fff1ea24;padding-top:34px;margin-top:14px}.spalten>*{padding:0;border:0}.f-teil h2{margin-bottom:10px}}
   .wasserzeichen{display:block;width:100%;overflow:visible;margin-bottom:clamp(14px,3vw,44px);user-select:none;-webkit-user-select:none}
   .wasserzeichen text{font:var(--fw) 270px/1 var(--fd);font-kerning:none;fill:#000;filter:url(#kontur)}
   @media(max-width:900px){.wasserzeichen text{filter:url(#kontur-dick)}}
