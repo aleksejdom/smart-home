@@ -4,6 +4,10 @@ import Pfad from '../components/Pfad.astro';
 import Titel from '../components/Titel.astro';
 import Knopf from '../components/Knopf.astro';
 import Bereiche from '../components/Bereiche.astro';
+import Geschichte from '../components/Geschichte.astro';
+import Leerlauf from '../components/Leerlauf.astro';
+import Solar from '../components/Solar.astro';
+import Paket from '../components/Paket.astro';
 import Pflichtcheck from '../components/Pflichtcheck.astro';
 import Ablauf from '../components/Ablauf.astro';
 import Fragen from '../components/Fragen.astro';
@@ -24,14 +28,23 @@ const fragen = [
       <div class="reihe"><Knopf href="/?gebaeude=Unternehmen#preis">Preis berechnen</Knopf><a class="link" href="#check">Pflicht prüfen</a></div></div>
     <div><Bereiche /><p class="klein">Zum Ausprobieren: Uhrzeit verschieben, Lager abschalten. Alle Werte sind Beispiele.</p></div>
   </section>
+  <Geschichte id="betrieb" titel="Was sich im Betrieb ändert" text="Vier Stellen, an denen ein Gebäude ohne Abstimmung Energie verliert. Schalten Sie um und sehen Sie den Unterschied." danach="Mit Gebäudeautomation" punkte={[
+    { icon: 'thermometer', name: 'Heizung', vorher: 'Sie läuft übers Wochenende durch, weil niemand sie abstellt.', nachher: 'Sie folgt den Arbeitszeiten und Feiertagen.' },
+    { icon: 'lightbulb', name: 'Licht', vorher: 'Im Lager bleibt es an, wenn der Letzte geht.', nachher: 'Es schaltet nach Anwesenheit und Tageslicht.' },
+    { icon: 'gauge', name: 'Verbrauch', vorher: 'Er kommt einmal im Jahr als Summe.', nachher: 'Er steht je Bereich und Tag auf dem Bildschirm.' },
+    { icon: 'bell-ring', name: 'Störung', vorher: 'Sie fällt auf, wenn sich jemand beschwert.', nachher: 'Sie kommt als Meldung aufs Handy.' },
+  ]} />
+  <Leerlauf />
   <Pflichtcheck />
-  <section class="pad stapel"><h2 class="gross steigt">Was sich im Betrieb ändert</h2>
-    <table class="tab"><thead><tr><th scope="col">Bereich</th><th scope="col">Heute oft</th><th scope="col">Mit Gebäudeautomation</th></tr></thead><tbody>
-      <tr><th scope="row">Heizung</th><td data-s="Heute oft">Läuft übers Wochenende durch, weil niemand sie abstellt.</td><td data-s="Danach">Folgt den Arbeitszeiten und Feiertagen.</td></tr>
-      <tr><th scope="row">Licht</th><td data-s="Heute oft">Bleibt im Lager an, wenn der Letzte geht.</td><td data-s="Danach">Schaltet nach Anwesenheit und Tageslicht.</td></tr>
-      <tr><th scope="row">Verbrauch</th><td data-s="Heute oft">Kommt einmal im Jahr als Summe.</td><td data-s="Danach">Steht je Bereich und Tag auf dem Bildschirm.</td></tr>
-      <tr><th scope="row">Störung</th><td data-s="Heute oft">Fällt auf, wenn sich jemand beschwert.</td><td data-s="Danach">Kommt als Meldung aufs Handy.</td></tr>
-    </tbody></table></section>
+  <Solar />
+  <Paket titel="Das bekommen Sie von mir" text="Sie haben einen Ansprechpartner von der Bestandsaufnahme bis zur Einweisung. Die Elektroarbeiten übernimmt Ihr Elektrofachbetrieb, ich stimme mich mit ihm ab." hinweis="Ich rechne nach Aufwand ab, mit 65 € pro Stunde. Den Richtpreis für Ihren Betrieb zeigt der Rechner sofort. Geräte und Elektroarbeiten kommen dazu." href="/?gebaeude=Unternehmen#preis" punkte={[
+    { icon: 'clipboard-list', name: 'Bestandsaufnahme im Gebäude', text: 'Ich gehe mit Ihnen durch das Gebäude und erfasse Anlagen, Zähler und Arbeitszeiten.' },
+    { icon: 'calendar-clock', name: 'Energieplan je Bereich', text: 'Sie bekommen eine Liste: was läuft wann, und was lässt sich absenken oder abschalten.' },
+    { icon: 'layout-dashboard', name: 'Ein Bildschirm für alle Bereiche', text: 'Büro, Lager und Verkauf stehen nebeneinander. Sie sehen Zustand und Verbrauch und schalten von dort.' },
+    { icon: 'key-round', name: 'Zugänge mit Rechten', text: 'Sie legen fest, wer nur ansehen und wer auch schalten darf.' },
+    { icon: 'handshake', name: 'Abstimmung mit dem Elektrobetrieb', text: 'Ich kläre Geräte, Pläne und Termine direkt mit Ihrem Elektrobetrieb. Er baut ein und schließt an.' },
+    { icon: 'graduation-cap', name: 'Einweisung für Ihr Team', text: 'Bereich für Bereich geht in Betrieb. Danach zeige ich Ihrem Team die Bedienung.' },
+  ]} />
   <Ablauf titel="Ich begleite Sie Schritt für Schritt" schritte={[
     { name: 'Bestand aufnehmen', text: 'Ich gehe mit Ihnen durch das Gebäude und erfasse Anlagen, Zähler und Arbeitszeiten.' },
     { name: 'Energieplan', text: 'Sie bekommen eine Liste: was läuft wann, und was lässt sich absenken oder abschalten.' },

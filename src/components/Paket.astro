@@ -1,0 +1,46 @@
+---
+// Das Angebot als Liste: was alles dazugehört, zum Abhaken, mit dem nächsten Schritt daneben
+import Icon from './Icon.astro';
+import Knopf from './Knopf.astro';
+interface Punkt { icon: string; name: string; text: string }
+interface Props { titel: string; text: string; punkte: Punkt[]; hinweis: string; href: string; knopf?: string }
+const { titel, text, punkte, hinweis, href, knopf = 'Preis berechnen' } = Astro.props;
+---
+<section class="pad paket hell">
+  <div class="paket-kopf"><h2 class="gross steigt">{titel}</h2><p class="lead">{text}</p>
+    <p class="paket-stand" aria-live="polite"><b>0</b> von {punkte.length} angesehen</p>
+    <div class="paket-linie" aria-hidden="true"><i></i></div>
+    <div class="reihe"><Knopf href={href}>{knopf}</Knopf><a class="link" href="/#anfrage">Direkt anfragen</a></div>
+    <p class="klein">{hinweis}</p></div>
+  <ol class="paket-liste">{punkte.map((p, i) => <li>
+    <button type="button" aria-expanded={i === 0 ? 'true' : 'false'}><span class="zeichen"><Icon name={p.icon} /></span><span class="p-name">{p.name}</span><span class="p-haken" aria-hidden="true"><Icon name="check" /></span></button>
+    <div class="p-text"><p>{p.text}</p></div>
+  </li>)}</ol>
+</section>
+<style is:global>
+  .paket{display:grid;gap:28px clamp(32px,6vw,96px)}.paket-kopf{display:grid;gap:18px;align-content:start;justify-items:start}
+  .paket-stand{font-size:15px;font-weight:500}.paket-stand b{font:var(--fw) 22px/1 var(--fd)}
+  .paket-linie{width:100%;max-width:340px;height:8px;border-radius:4px;background:var(--linie);overflow:hidden}.paket-linie i{display:block;height:100%;width:100%;border-radius:4px;background:linear-gradient(90deg,#ffb35c,#e2553d);transform:scaleX(0);transform-origin:0 50%;transition:transform .5s cubic-bezier(.3,.9,.3,1)}
+  .paket-liste{display:grid;gap:10px;align-content:start}.paket-liste li{border-radius:22px;border:1.5px solid var(--linie);background:#ffffff4d;transition:border-color .3s,background .3s}[data-mode=dark] .paket-liste li{background:#ffffff0f}
+  .paket-liste button{width:100%;min-height:68px;padding:10px 16px 10px 12px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center;text-align:left;border-radius:22px}
+  .paket-liste .zeichen{margin:0}.p-name{font:var(--fw) 19px/1.2 var(--fd);letter-spacing:-.01em;hyphens:auto;overflow-wrap:anywhere}
+  .p-haken{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;border:1.5px solid var(--linie);color:#0000;transition:background .3s,color .3s,border-color .3s,transform .4s cubic-bezier(.3,1.6,.5,1)}.p-haken .i{width:16px;height:16px}
+  .paket-liste li.gesehen .p-haken{background:#1d6a6e;border-color:#1d6a6e;color:#fff;transform:scale(1.08)}
+  .p-text{display:grid;grid-template-rows:0fr;transition:grid-template-rows .4s cubic-bezier(.3,.9,.3,1)}.p-text p{overflow:hidden;min-height:0;padding:0 18px 0 74px;line-height:1.5}
+  .paket-liste li:has([aria-expanded=true]){border-color:#e2553d}.paket-liste li:has([aria-expanded=true]) .p-text{grid-template-rows:1fr}.paket-liste li:has([aria-expanded=true]) .p-text p{padding-bottom:18px}
+  @media(max-width:420px){.p-text p{padding-left:18px}}
+  @media(min-width:900px){.paket{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr)}.paket-kopf{position:sticky;top:120px}}
+  @media(prefers-reduced-motion:reduce){.p-text,.paket-linie i,.p-haken{transition:none}}
+</style>
+<script>
+  import { $, $$ } from '../scripts/util';
+  $$('.paket').forEach(w => {
+    const zeilen = $$('.paket-liste li', w), zahl = $('.paket-stand b', w), linie = $('.paket-linie i', w);
+    const stand = () => { const n = zeilen.filter(z => z.classList.contains('gesehen')).length; zahl.textContent = String(n); linie.style.transform = `scaleX(${n / zeilen.length})`; };
+    zeilen.forEach(z => {
+      const b = $('button', z);
+      b.onclick = () => { const auf = b.getAttribute('aria-expanded') !== 'true'; zeilen.forEach(x => $('button', x).setAttribute('aria-expanded', 'false')); b.setAttribute('aria-expanded', String(auf)); if (auf) { z.classList.add('gesehen'); stand(); } };
+    });
+    zeilen[0].classList.add('gesehen'); stand();
+  });
+</script>

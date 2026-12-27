@@ -3,6 +3,10 @@ import Basis from '../layouts/Basis.astro';
 import Pfad from '../components/Pfad.astro';
 import Titel from '../components/Titel.astro';
 import Knopf from '../components/Knopf.astro';
+import Geschichte from '../components/Geschichte.astro';
+import Steuerung from '../components/Steuerung.astro';
+import Funk from '../components/Funk.astro';
+import Paket from '../components/Paket.astro';
 import Raumbild from '../components/Raumbild.astro';
 import Wochenplan from '../components/Wochenplan.astro';
 import Ablauf from '../components/Ablauf.astro';
@@ -24,14 +28,23 @@ const fragen = [
       <div class="reihe"><Knopf href="/?gebaeude=Haus#preis">Preis berechnen</Knopf><a class="link" href="#alltag">Was sie im Alltag bringt</a></div></div>
     <Raumbild />
   </section>
-  <section class="pad stapel" id="alltag" style="padding-top:0"><h2 class="gross steigt">Sie kennen diese vier Momente</h2>
-    <ul class="momente" data-staffel>
-      <li><h3>Ist oben noch Licht an?</h3><p>Sie sitzen schon im Auto. Ein Blick aufs Handy zeigt jedes Licht, ein Tippen schaltet es aus.</p></li>
-      <li><h3>Es ist kalt, wenn Sie heimkommen</h3><p>Die Heizung kennt Ihre Woche. Sie senkt ab, wenn alle weg sind, und heizt rechtzeitig vor.</p></li>
-      <li><h3>Im Sommer steht die Hitze im Haus</h3><p>Die Jalousien fahren herunter, bevor die Sonne das Zimmer aufheizt. Auch wenn Sie nicht da sind.</p></li>
-      <li><h3>Die Stromrechnung überrascht Sie</h3><p>Sie sehen Tag für Tag, was verbraucht wird. So merken Sie sofort, wenn etwas aus der Reihe fällt.</p></li>
-    </ul></section>
+  <Geschichte id="alltag" titel="Sie kennen diese vier Momente" text="Tippen Sie auf „Mit Haussteuerung“ und sehen Sie, wie derselbe Moment danach aussieht." danach="Mit Haussteuerung" punkte={[
+    { icon: 'lightbulb', name: 'Ist oben noch Licht an?', vorher: 'Sie sitzen schon im Auto und fragen sich, ob im Kinderzimmer noch Licht brennt.', nachher: 'Ein Blick aufs Handy zeigt jedes Licht. Ein Tippen schaltet alle aus.' },
+    { icon: 'thermometer', name: 'Kalt beim Heimkommen', vorher: 'Entweder ist es kalt, wenn Sie heimkommen, oder die Heizung läuft den ganzen Tag für niemanden.', nachher: 'Die Heizung kennt Ihre Woche. Sie senkt ab, wenn alle weg sind, und heizt rechtzeitig vor.' },
+    { icon: 'blinds', name: 'Hitze im Sommer', vorher: 'Mittags schließt niemand die Jalousien. Abends steht die Hitze im Haus.', nachher: 'Die Jalousien fahren herunter, bevor die Sonne das Zimmer aufheizt. Auch wenn Sie nicht da sind.' },
+    { icon: 'gauge', name: 'Die Stromrechnung', vorher: 'Die Rechnung kommt einmal im Jahr und überrascht Sie.', nachher: 'Sie sehen Tag für Tag, was verbraucht wird, und merken sofort, wenn etwas aus der Reihe fällt.' },
+  ]} />
+  <Steuerung />
   <div id="woche"><Wochenplan titel="Wann muss es bei Ihnen warm sein?" vorlage="familie" /></div>
+  <Funk />
+  <Paket titel="Das bekommen Sie von mir" text="Vom ersten Gespräch bis zur Einweisung kommt alles aus einer Hand. Die Elektroarbeiten übernimmt Ihr Elektrofachbetrieb, ich stimme mich mit ihm ab." hinweis="Ich rechne nach Aufwand ab, mit 65 € pro Stunde. Den Richtpreis für Ihr Haus zeigt der Rechner sofort. Geräte und Elektroarbeiten kommen dazu." href="/?gebaeude=Haus#preis" punkte={[
+    { icon: 'messages-square', name: 'Gespräch und Termin bei Ihnen', text: 'Sie erzählen, was Sie stört. Ich sehe mir Räume, Leitungen und vorhandene Geräte an.' },
+    { icon: 'list-checks', name: 'Geräteliste für Ihr Haus', text: 'Ich suche Geräte aus, die zu Ihrem Haus und zu Ihren Wünschen passen, und schreibe auf, was wohin kommt.' },
+    { icon: 'calendar-clock', name: 'Energieplan für Ihre Woche', text: 'Wann muss welcher Raum warm sein, wann kann abgesenkt werden? Das halte ich in einem Plan fest.' },
+    { icon: 'layout-dashboard', name: 'Oberfläche nach Ihren Räumen', text: 'Ich gestalte die Bedienung für Handy, Tablet oder Wandbildschirm. Sie probieren den Entwurf aus, bevor etwas eingebaut wird.' },
+    { icon: 'handshake', name: 'Abstimmung mit dem Elektrobetrieb', text: 'Ich kläre Geräte und Termine direkt mit Ihrem Elektrobetrieb. Er baut ein und schließt an.' },
+    { icon: 'graduation-cap', name: 'Einweisung für die Familie', text: 'Ich zeige allen im Haus die Bedienung und bessere nach, wenn im Alltag etwas hakt.' },
+  ]} />
   <Ablauf titel="Vom ersten Gespräch bis zum ersten Tippen" schritte={[
     { name: 'Sie erzählen', text: 'Was stört Sie heute, und was soll einfacher werden? Daraus mache ich eine kurze Liste.' },
     { name: 'Ich komme vorbei', text: 'Ich sehe mir Räume, Leitungen und vorhandene Geräte an.' },
@@ -41,7 +54,3 @@ const fragen = [
   <Fragen titel="Fragen aus dem Wohnzimmer" fragen={fragen} />
   <Abschluss titel="Was würde das bei Ihnen kosten?" text="Wählen Sie Räume und Wünsche. Den Richtpreis sehen Sie sofort." href="/?gebaeude=Haus#preis" knopf="Preis berechnen" />
 </Basis>
-<style is:global>
-  .momente{display:grid;gap:0 clamp(28px,5vw,80px)}.momente li{padding:20px 0;border-top:1.5px solid var(--linie);display:grid;gap:8px;align-content:start}
-  .momente h3{font:var(--fw) clamp(25px,2.5vw,36px)/1.12 var(--fd);letter-spacing:-.01em}@media(min-width:760px){.momente{grid-template-columns:1fr 1fr}.momente li{padding:28px 0 40px}}
-</style>

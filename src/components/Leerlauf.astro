@@ -1,0 +1,54 @@
+---
+// Rechnet aus den Arbeitszeiten, wie viele Stunden der Woche ein Gebäude leer steht. Reine Rechnung, keine Schätzung.
+const tage = ['Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa', 'So'];
+---
+<section class="pad zwei leerlauf dunkel" id="leerlauf">
+  <div><h2 class="gross steigt">Wie viele Stunden steht Ihr Gebäude leer?</h2>
+    <p class="lead">Stellen Sie Ihre Arbeitszeiten ein. In der übrigen Zeit ist niemand da, und Heizung, Lüftung und Licht können abgesenkt oder aus sein.</p>
+    <a class="link" href="/?gebaeude=Unternehmen#preis">Preis für meinen Betrieb berechnen</a></div>
+  <div class="glas leer-karte">
+    <div class="leer-regler">
+      <label for="leer-tage">Arbeitstage pro Woche <b class="l-tage">5</b></label><input type="range" id="leer-tage" min="1" max="7" value="5" />
+      <label for="leer-stunden">Stunden pro Arbeitstag <b class="l-stunden">10</b></label><input type="range" id="leer-stunden" min="4" max="24" value="10" />
+    </div>
+    <div class="leer-bild">
+      <div class="leer-ring" role="img" aria-label="Anteil der Woche ohne Betrieb"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="52" /><circle class="l-bogen" cx="60" cy="60" r="52" pathLength="100" /></svg><p><b class="l-anteil">70 %</b><span>leer</span></p></div>
+      <div class="leer-woche" aria-hidden="true">{tage.map(t => <div><span>{t}</span>{Array.from({ length: 24 }, () => <i></i>)}</div>)}</div>
+    </div>
+    <p class="leer-satz" aria-live="polite"></p>
+    <p class="klein">Gerechnet wird mit 168 Stunden je Woche. Gelb ist Betrieb, dunkel ist leer.</p>
+  </div>
+</section>
+<style is:global>
+  .leerlauf{background:radial-gradient(70% 90% at 0 0,#1d7c7d80,#0000 70%),radial-gradient(60% 90% at 100% 100%,#a8402f80,#0000 70%),var(--petrol)}
+  .leerlauf>div:first-child{display:grid;gap:18px;align-content:center;justify-items:start}
+  .leerlauf .leer-karte{border-radius:30px;padding:22px 18px 22px;display:grid;grid-template-columns:minmax(0,1fr);justify-items:stretch;gap:18px}.leer-regler{display:grid;gap:2px}.leer-regler label{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-weight:500;margin-top:6px}.leer-regler b{font:var(--fw) 24px/1 var(--fd)}
+  .leer-bild{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:center}
+  .leer-ring{position:relative;width:118px;height:118px;display:grid;place-items:center}.leer-ring svg{position:absolute;inset:0;transform:rotate(-90deg)}.leer-ring circle{fill:none;stroke:#ffffff26;stroke-width:11}
+  .leer-ring .l-bogen{stroke:#ffd25e;stroke-linecap:round;stroke-dasharray:100;stroke-dashoffset:70;transition:stroke-dashoffset .5s cubic-bezier(.3,.9,.3,1)}
+  .leer-ring p{display:grid;justify-items:center;line-height:1.1}.leer-ring b{font:var(--fw) 27px/1 var(--fd)}.leer-ring span{font-size:13px}
+  .leer-woche{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}.leer-woche div{display:grid;gap:2px;justify-items:stretch}.leer-woche span{font-size:11.5px;text-align:center;margin-bottom:2px}
+  .leer-woche i{display:block;height:4px;border-radius:2px;background:#ffffff26;transition:background .3s}.leer-woche i.an{background:#ffd25e}
+  .leer-satz{font:var(--fw) clamp(19px,2vw,24px)/1.3 var(--fd);letter-spacing:-.01em}
+  @media(max-width:359px){.leer-bild{grid-template-columns:minmax(0,1fr);justify-items:center}.leer-woche{width:100%}}
+  @media(min-width:640px){.leerlauf .leer-karte{padding:28px 28px 26px}.leer-ring{width:150px;height:150px}.leer-ring b{font-size:34px}.leer-woche i{height:5px}}
+  @media(prefers-reduced-motion:reduce){.leer-ring .l-bogen,.leer-woche i{transition:none}}
+</style>
+<script>
+  import { $, $$, de, fuellen } from '../scripts/util';
+  const w = $('.leerlauf');
+  if (w) {
+    const tage = $<HTMLInputElement>('#leer-tage'), stunden = $<HTMLInputElement>('#leer-stunden'), spalten = $$('.leer-woche div', w).map(s => $$('i', s));
+    const rechnen = () => {
+      const t = +tage.value, s = +stunden.value, betrieb = t * s, leer = 168 - betrieb, anteil = Math.round((leer / 168) * 100);
+      $('.l-tage', w).textContent = String(t); $('.l-stunden', w).textContent = String(s); $('.l-anteil', w).textContent = anteil + ' %';
+      $<SVGCircleElement>('.l-bogen', w).style.strokeDashoffset = String(100 - anteil);
+      // Der Arbeitstag liegt mittig um 13 Uhr
+      const von = Math.max(0, Math.round(13 - s / 2)), bis = Math.min(24, von + s);
+      spalten.forEach((zellen, d) => zellen.forEach((z, h) => z.classList.toggle('an', d < t && h >= von && h < bis)));
+      $('.leer-satz', w).textContent = leer > 0 ? `${de(leer)} von 168 Stunden in der Woche ist niemand da. Das sind ${anteil} %.` : 'Ihr Betrieb läuft rund um die Uhr. Dann zählt, welche Bereiche gerade gebraucht werden.';
+      [tage, stunden].forEach(fuellen);
+    };
+    tage.oninput = stunden.oninput = rechnen; rechnen();
+  }
+</script>
