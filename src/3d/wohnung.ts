@@ -3,6 +3,17 @@ import type { Group, Mesh, MeshBasicMaterial, MeshStandardMaterial, PointLight, 
 import { baukasten } from './baukasten';
 import { buehne, textur, ziehen } from './buehne';
 import { gsap, D } from '../scripts/util';
+// Foto-Texturen mit Normal Maps von Poly Haven (CC0), auf 512 px verkleinert
+import holzD from '../assets/texturen/holz-d.webp?url';
+import holzN from '../assets/texturen/holz-n.webp?url';
+import marmorD from '../assets/texturen/marmor-d.webp?url';
+import marmorN from '../assets/texturen/marmor-n.webp?url';
+import moebelD from '../assets/texturen/moebel-d.webp?url';
+import moebelN from '../assets/texturen/moebel-n.webp?url';
+import putzN from '../assets/texturen/putz-n.webp?url';
+import rasenD from '../assets/texturen/rasen-d.webp?url';
+import rasenN from '../assets/texturen/rasen-n.webp?url';
+import stoffN from '../assets/texturen/stoff-n.webp?url';
 
 export interface Werte { heizung: number; licht: number; jalousie: number }
 /** x, z, Breite, Tiefe: Wohnen, Küche, Schlafen, Bad, Terrasse */
@@ -14,21 +25,11 @@ export function wohnung(el: HTMLElement, waehlen: (raum: number) => void) {
   let gewaehlt = -1, waerme = false, tag = false, anwenden: ((dauer?: number) => void) | undefined, fahren: ((dauer?: number) => void) | undefined;
 
   buehne(el, (c, T) => {
-    const H = 1.05, { stoff, lack, M, dielen, schein, legen, kiste, rund, kugel, ring, oval, boden, tisch, stuhl, pflanze, fertig } = baukasten(T);
+    const H = 1.05, { stoff, lack, M, schein, legen, kiste, rund, kugel, ring, oval, boden, tisch, stuhl, pflanze, fertig } = baukasten(T);
     const g = new T.Group(); c.scene.add(g);
 
-    // Gemalte Oberflächen: gemähter Rasen, Fliesen, Teppiche, Wasser, dunklere Raumkanten
+    // Gemalte Oberflächen: Teppiche, Wasser, dunklere Raumkanten
     let saat = 7; const zufall = () => (saat = (saat * 16807) % 2147483647) / 2147483647;
-    const rasenBild = textur(T, 512, 512, x => {
-      x.fillStyle = '#fff'; x.fillRect(0, 0, 512, 512);
-      for (let i = 0; i < 16; i += 2) { x.fillStyle = 'rgba(20,60,30,.1)'; x.fillRect(i * 32, 0, 32, 512); }
-      for (let i = 0; i < 1800; i++) { x.fillStyle = zufall() > 0.5 ? 'rgba(20,60,30,.045)' : 'rgba(255,255,210,.06)'; x.fillRect(zufall() * 512, zufall() * 512, 2, 4); }
-    });
-    const fliesen = (spalten: number, zeilen: number) => textur(T, spalten * 48, zeilen * 48, x => {
-      x.fillStyle = '#fff'; x.fillRect(0, 0, spalten * 48, zeilen * 48);
-      for (let i = 0; i < spalten; i++) for (let j = 0; j < zeilen; j++) { const ton = 236 + Math.floor(zufall() * 18); x.fillStyle = `rgb(${ton},${ton},${ton})`; x.fillRect(i * 48 + 1.5, j * 48 + 1.5, 45, 45); }
-      x.strokeStyle = 'rgba(70,50,80,.28)'; x.lineWidth = 2; for (let i = 0; i <= spalten; i++) { x.beginPath(); x.moveTo(i * 48, 0); x.lineTo(i * 48, zeilen * 48); x.stroke(); } for (let j = 0; j <= zeilen; j++) { x.beginPath(); x.moveTo(0, j * 48); x.lineTo(spalten * 48, j * 48); x.stroke(); }
-    });
     const teppichBild = (grund: string, rand: string, linie: string) => textur(T, 384, 256, x => {
       x.fillStyle = rand; x.fillRect(0, 0, 384, 256); x.fillStyle = grund; x.fillRect(14, 14, 356, 228);
       x.strokeStyle = linie; x.lineWidth = 3; x.strokeRect(28, 28, 328, 200); x.lineWidth = 1.5; x.strokeRect(38, 38, 308, 180);
@@ -47,7 +48,16 @@ export function wohnung(el: HTMLElement, waehlen: (raum: number) => void) {
     const belag = (x: number, z: number, w: number, d: number, m: MeshStandardMaterial | MeshBasicMaterial, y = 0.034) => { const n = new T.Mesh(new T.PlaneGeometry(w, d), m); n.rotation.x = -Math.PI / 2; n.position.set(x + w / 2, y, z + d / 2); n.receiveShadow = true; g.add(n); return n; };
     const stoffbild = (map: ReturnType<typeof textur>) => new T.MeshStandardMaterial({ map, roughness: 1 });
 
-    const N = { wand: stoff('#fbeee8', 0.85), stein: stoff('#d9c6c4', 0.9), hof: stoff('#8d7a8c', 0.95), rasen: new T.MeshStandardMaterial({ color: '#63935a', roughness: 1, map: rasenBild }), kappe: stoff('#6a4a6e', 0.7), stahl: stoff('#b9bcc6', 0.3, 0.9), hecke: stoff('#4b7a4d', 0.9), deck: new T.MeshStandardMaterial({ color: '#c08a62', roughness: 0.75, map: dielen }), fliese: new T.MeshStandardMaterial({ color: '#cfe3e2', roughness: 0.3, map: fliesen(5, 7) }), kueche: new T.MeshStandardMaterial({ color: '#eadbd5', roughness: 0.35, map: fliesen(5, 5) }), auto: lack('#f7f1ef', 0.3), wasser: lack('#27b3c4', 0.05, { emissive: '#18b7c9', emissiveIntensity: 0.15, map: wasserBild }), scheibe: new T.MeshPhysicalMaterial({ color: '#cfe6f2', roughness: 0.05, transparent: true, opacity: 0.22 }) };
+    // Foto-Texturen laden nach, das Modell steht schon vorher
+    const lader = new T.TextureLoader(), foto = (url: string, x: number, y: number, farbe = false) => {
+      const t = lader.load(url, () => { c.dirty = true; }); t.wrapS = t.wrapT = T.RepeatWrapping; t.repeat.set(x, y); t.anisotropy = 8; if (farbe) t.colorSpace = T.SRGBColorSpace; return t;
+    };
+    const belegt = (color: string, roughness: number, d: string, n: string, x: number, y: number, tiefe = 1) => new T.MeshStandardMaterial({ color, roughness, map: foto(d, x, y, true), normalMap: foto(n, x, y), normalScale: new T.Vector2(tiefe, tiefe) });
+    // Stoff, Holz und Putz bekommen Struktur
+    for (const m of [M.rot, M.rotdunkel, M.gelb, M.petrol, M.teppich, M.teppich2]) { m.normalMap = foto(stoffN, 3, 3); m.normalScale = new T.Vector2(0.9, 0.9); }
+    for (const [m, farbe] of [[M.holz, '#f3cfa8'], [M.nuss, '#b98462']] as const) { m.map = foto(moebelD, 1, 1, true); m.normalMap = foto(moebelN, 1, 1); m.color.set(farbe); }
+
+    const N = { wand: new T.MeshStandardMaterial({ color: '#fbeee8', roughness: 0.9, normalMap: foto(putzN, 2, 1), normalScale: new T.Vector2(0.7, 0.7) }), stein: stoff('#d9c6c4', 0.9), hof: stoff('#8d7a8c', 0.95), rasen: belegt('#b4dc8c', 1, rasenD, rasenN, 7, 5, 1.2), kappe: stoff('#6a4a6e', 0.7), stahl: stoff('#b9bcc6', 0.3, 0.9), hecke: stoff('#4b7a4d', 0.9), deck: belegt('#e2bd97', 0.7, holzD, holzN, 2, 4, 1.4), fliese: belegt('#dfeff0', 0.26, marmorD, marmorN, 2, 3), kueche: belegt('#fff4ec', 0.3, marmorD, marmorN, 2, 2), auto: lack('#f7f1ef', 0.3), wasser: lack('#27b3c4', 0.05, { emissive: '#18b7c9', emissiveIntensity: 0.15, map: wasserBild }), scheibe: new T.MeshPhysicalMaterial({ color: '#cfe6f2', roughness: 0.05, transparent: true, opacity: 0.22 }) };
     // Grundstück: Platte, Rasen, Einfahrt, Hecken, Bäume
     kiste(g, -0.9, -0.42, -0.9, 14.1, 0.3, 10.5, M.kante, 0.09); kiste(g, -0.7, -0.14, -0.7, 13.7, 0.1, 10.1, N.rasen, 0.04);
     kiste(g, 0, -0.1, 6.2, 2.9, 0.09, 3.1, N.hof, 0.02); for (let i = 0; i < 4; i++) kiste(g, 3.35, -0.08, 6.5 + i * 0.68, 0.95, 0.07, 0.52, N.stein, 0.03);
@@ -66,7 +76,7 @@ export function wohnung(el: HTMLElement, waehlen: (raum: number) => void) {
     const flaechen: Mesh[] = [], platte = (i: number, m: MeshStandardMaterial) => {
       const [x, z, w, d] = RAEUME[i], p = new T.Mesh(new T.BoxGeometry(w, 0.05, d), m); p.position.set(x + w / 2, -0.02, z + d / 2); p.receiveShadow = true; g.add(p); flaechen[i] = p;
     };
-    const holz = new T.MeshStandardMaterial({ color: '#d9ab8c', roughness: 0.55, map: dielen });
+    const holz = belegt('#ffe2c8', 0.5, holzD, holzN, 3, 2, 1.1);
     platte(0, holz); platte(1, N.kueche); platte(2, holz); platte(3, N.fliese); platte(4, N.deck); kiste(g, 0, -0.045, 3, 2.2, 0.05, 3.2, N.stein, 0.005);
     kiste(g, -0.2, -0.12, -0.2, 9, 0.08, 6.6, M.kante, 0.03);
 
@@ -116,7 +126,7 @@ export function wohnung(el: HTMLElement, waehlen: (raum: number) => void) {
     // WC: Schüssel, Brille, Deckel, Spülkasten mit Taste
     ring(g, 4.72, 0.02, 1.5, 0.48, 0.36, 0.3, 0.05, M.weiss, 0, true); oval(g, 4.76, 0.04, 1.53, 0.4, 0.3, 0.1, M.weiss); oval(g, 4.71, 0.32, 1.49, 0.5, 0.38, 0.025, M.hell); oval(g, 4.73, 0.345, 1.51, 0.46, 0.34, 0.02, M.weiss); kiste(g, 5.14, 0.05, 1.46, 0.2, 0.58, 0.44, M.weiss, 0.06); kiste(g, 5.19, 0.632, 1.62, 0.09, 0.012, 0.12, N.stahl, 0.005); kiste(g, 4.4, 0.01, 0.75, 0.5, 0.02, 0.7, M.gelb, 0.01); kiste(g, 3.45, 0.01, 1.95, 1, 0.04, 1, M.weiss, 0.01); kiste(g, 4.45, 0, 1.95, 0.025, 0.95, 1, N.scheibe, 0.004); rund(g, 3.95, 0.045, 2.45, 0.05, 0.05, 0.012, N.stahl); rund(g, 3.56, 0, 2.86, 0.014, 0.014, 0.98, N.stahl); rund(g, 3.62, 0.95, 2.8, 0.1, 0.1, 0.02, N.stahl);
     // Waschbecken als Schale mit Armatur
-    ring(g, 4.82, 0.47, 0.1, 0.44, 0.32, 0.1, 0.028, M.weiss, 0, true); oval(g, 4.85, 0.47, 0.13, 0.38, 0.26, 0.02, N.fliese); rund(g, 5.04, 0.47, 0.07, 0.013, 0.016, 0.17, N.stahl); kiste(g, 5.027, 0.62, 0.07, 0.026, 0.022, 0.12, N.stahl, 0.008); for (let i = 0; i < 3; i++) kiste(g, 5.14, 0.5 + i * 0.16, 2.2, 0.2, 0.05, 0.5, i % 2 ? M.petrol : M.gelb, 0.02);
+    ring(g, 4.82, 0.47, 0.1, 0.44, 0.32, 0.1, 0.028, M.weiss, 0, true); oval(g, 4.85, 0.47, 0.13, 0.38, 0.26, 0.02, M.hell); rund(g, 5.04, 0.47, 0.07, 0.013, 0.016, 0.17, N.stahl); kiste(g, 5.027, 0.62, 0.07, 0.026, 0.022, 0.12, N.stahl, 0.008); for (let i = 0; i < 3; i++) kiste(g, 5.14, 0.5 + i * 0.16, 2.2, 0.2, 0.05, 0.5, i % 2 ? M.petrol : M.gelb, 0.02);
     // Terrasse mit Pool, Liegen, Essplatz
     kiste(g, 9.45, -0.02, 0.35, 2.5, 0.06, 2.9, N.stein, 0.02); kiste(g, 9.6, 0, 0.5, 2.2, 0.05, 2.6, N.wasser, 0.01);
     for (const z of [3.75, 4.6]) { boden(g, 10.7, z, 1.4, 0.55); kiste(g, 10.7, 0.12, z, 1.05, 0.08, 0.55, M.weiss, 0.035); const l = new T.RoundedBoxGeometry(0.5, 0.08, 0.55, 2, 0.035); l.rotateZ(0.7); legen(g, M.weiss, l, 11.88, 0.29, z + 0.275); for (const x of [10.8, 11.6]) kiste(g, x, 0, z + 0.05, 0.05, 0.13, 0.45, M.nuss, 0.01); }

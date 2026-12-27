@@ -25,7 +25,9 @@ const foto = Object.values(import.meta.glob<{ default: ImageMetadata }>('../asse
       <div><a class="zug" href="/impressum/">Impressum</a><a class="zug" href="/datenschutz/">Datenschutz</a></div>
     </div>
     <svg class="wasserzeichen" viewBox="0 0 1273 230" aria-hidden="true">
-      <text x="0" y="222">{SITE.name}</text></svg>
+      <!-- Die Kontur entsteht aus der gefüllten Schrift: außen ein Rand, innen keine offenen oder doppelten Linien -->
+      <defs>{[['kontur', 1.6], ['kontur-dick', 3.2]].map(([id, r]) => <filter id={id as string} x="-2%" y="-10%" width="104%" height="120%"><feMorphology in="SourceAlpha" operator="dilate" radius={r} result="gross" /><feComposite in="gross" in2="SourceAlpha" operator="out" result="rand" /><feFlood flood-color="#644169" /><feComposite in2="rand" operator="in" /></filter>)}</defs>
+      <text x="6" y="208" textLength="1261" lengthAdjust="spacingAndGlyphs">{SITE.name}</text></svg>
   </div>
 </footer>
 <style is:global>
@@ -45,8 +47,8 @@ const foto = Object.values(import.meta.glob<{ default: ImageMetadata }>('../asse
   @media(min-width:900px){.person{grid-template-columns:auto 1fr auto;align-items:center;padding:26px 32px;gap:28px}.portraet{width:132px;height:132px;aspect-ratio:1;border-radius:50%;object-position:46% 30%;box-shadow:0 0 0 4px #ffd25e,0 0 0 9px #ffd25e33}}
   .spalten{display:flex;flex-wrap:wrap;gap:20px clamp(28px,6vw,96px);align-items:start}.spalten :is(nav,div){display:grid;justify-items:start}.spalten address{padding:10px 0}
   .wasserzeichen{display:block;width:100%;overflow:visible;margin-bottom:clamp(14px,3vw,44px);user-select:none;-webkit-user-select:none}
-  .wasserzeichen text{font:var(--fw) 290px/1 var(--fd);font-kerning:none;fill:none;stroke:#644169;stroke-width:1.7;stroke-linejoin:round}
-  @media(max-width:900px){.wasserzeichen text{stroke-width:3.4}}
+  .wasserzeichen text{font:var(--fw) 270px/1 var(--fd);font-kerning:none;fill:#000;filter:url(#kontur)}
+  @media(max-width:900px){.wasserzeichen text{filter:url(#kontur-dick)}}
   @media(max-width:900px){.fuss{padding-bottom:calc(86px + env(safe-area-inset-bottom))}}
 </style>
 <script>

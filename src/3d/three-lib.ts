@@ -2,7 +2,7 @@
 export {
   WebGLRenderer, Scene, Group, Mesh, Object3D, InstancedMesh, Sprite,
   BoxGeometry, PlaneGeometry, CylinderGeometry, SphereGeometry, ExtrudeGeometry, LatheGeometry, Shape,
-  MeshStandardMaterial, MeshPhysicalMaterial, MeshBasicMaterial, ShadowMaterial, SpriteMaterial, CanvasTexture,
+  MeshStandardMaterial, MeshPhysicalMaterial, MeshBasicMaterial, ShadowMaterial, SpriteMaterial, CanvasTexture, TextureLoader, RepeatWrapping,
   OrthographicCamera, PerspectiveCamera,
   DirectionalLight, HemisphereLight, PointLight,
   Color, Vector2, Vector3, Raycaster, PCFShadowMap, NeutralToneMapping, ACESFilmicToneMapping, PCFSoftShadowMap, SRGBColorSpace, AdditiveBlending, PMREMGenerator,
