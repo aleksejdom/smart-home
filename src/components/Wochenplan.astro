@@ -17,7 +17,7 @@ const vorlagen = [['familie', 'Familie'], ['beruf', 'Berufstätig'], ['buero', '
     </div>
   </div>
   <div class="spiel">
-    <div class="spiel-kopf"><h3>Jetzt Ihr eigener Plan</h3><p>Tippen Sie auf die Felder. Helle Felder heizen, dunkle sind abgesenkt.</p></div>
+    <div class="spiel-kopf"><h3>Jetzt Ihr eigener Plan</h3><p>Probieren Sie aus, was Absenken spart. Tippen Sie auf die Felder: Helle heizen, dunkle sind abgesenkt.</p></div>
     <div class="wahl vorlagen" role="group" aria-label="Vorlagen">{vorlagen.map(([w, n]) => <button type="button" data-w={w}>{n}</button>)}</div>
     <div class="raster" role="group" aria-label="Wochenplan"></div>
     <p class="ergebnis" aria-live="polite"></p>
@@ -31,10 +31,16 @@ const vorlagen = [['familie', 'Familie'], ['beruf', 'Berufstätig'], ['buero', '
     </div>
     <p class="quelle">Geschätzt im Vergleich zu „Immer an“. Ein Grad weniger spart rund 6 Prozent (<a href="https://www.verbraucherzentrale.de/wissen/energie/heizen-und-warmwasser/heizung-10-tipps-zum-heizkosten-sparen-13892" rel="noopener">Verbraucherzentrale</a>, Stand September 2026). Verbrauch und Kosten: Obergrenze der mittleren Klasse im <a href="https://www.co2online.de/co2online/Multimedia/Publikationen/HeizspiegelFlyer_2026_web.pdf" rel="noopener">Heizspiegel 2026</a>, Warmwasser abgezogen. Wärmepumpen arbeiten bei gleichmäßiger Temperatur oft sparsamer, das prüfe ich vorher.</p>
   </details>
-  <a class="btn" href="/#anfrage"><span>Plan anfragen</span></a>
+  <div class="glas plan-angebot">
+    <div><h3>Ich erstelle Ihren Heizplan, Raum für Raum</h3>
+      <p>Das Raster oben zeigt das Prinzip für das ganze Haus. In Ihrem Plan bekommt jeder Raum eigene Zeiten und Temperaturen. So heizen Sie nur dort, wo gerade jemand ist, und sparen Heizkosten. Ich stimme den Plan mit Ihnen ab und richte ihn in Ihrer Steuerung ein.</p></div>
+    <ul class="raumplan" data-staffel>{[['bath', 'Bad', 'morgens warm'], ['sofa', 'Wohnzimmer', 'abends warm'], ['bed-double', 'Schlafzimmer', 'nachts kühler'], ['briefcase', 'Büro', 'nur an Arbeitstagen']].map(([i, n, t]) => <li><Icon name={i} /><span><b>{n}</b>{t}</span></li>)}</ul>
+    <div class="plan-knopf"><a class="btn planlink" href="/#anfrage"><span>Heizplan erstellen lassen</span><Icon name="arrow-right" /></a><p class="klein">Ihr Plan von oben kommt mit in die Anfrage.</p></div>
+  </div>
 </section>
 <style is:global>
-  .woche{background:radial-gradient(70% 90% at 100% 0,#1d7c7d66,#0000 70%),radial-gradient(60% 90% at 0 100%,#7c365c80,#0000 70%),var(--petrol);display:grid;gap:22px}.woche>.btn{justify-self:start}
+  .woche{background:radial-gradient(70% 90% at 100% 0,#1d7c7d66,#0000 70%),radial-gradient(60% 90% at 0 100%,#7c365c80,#0000 70%),var(--petrol);display:grid;gap:22px}.plan-angebot{border-radius:26px;padding:22px 20px;display:grid;gap:20px}.plan-angebot h3{font:var(--fw) clamp(24px,2.6vw,34px)/1.15 var(--fd);margin-bottom:10px}.plan-angebot p{line-height:1.5}.raumplan{list-style:none;padding:0;margin:0;display:grid;gap:10px}@media(min-width:480px){.raumplan{grid-template-columns:repeat(2,minmax(0,1fr))}}.raumplan li{display:flex;align-items:center;gap:10px;padding:12px;border-radius:16px;background:#ffffff14;min-width:0}.raumplan .i{flex:none;width:22px;height:22px;color:#ffd25e}.raumplan span{display:grid;font-size:14px;line-height:1.25;min-width:0}.raumplan b{font-size:15px;font-weight:600}.plan-knopf{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px}.plan-knopf .klein{margin:0}
+  @media(min-width:900px){.plan-angebot{padding:30px;grid-template-columns:1.15fr 1fr;gap:26px 48px;align-items:center}.plan-knopf{grid-column:1/-1}}
   .woche-kopf{display:grid;gap:20px 64px}.warum{display:grid;gap:14px;align-content:center}
   .ersparnis{border-radius:26px;padding:16px 18px;display:grid;gap:12px}.fall-titel{font-weight:500}.fall{display:flex;align-items:center;gap:12px;line-height:1.35;border-radius:16px;padding:10px 14px;background:#ffd25e1f}.fall b{color:#ffd25e;font-weight:600;white-space:nowrap}.fall .i{color:#ffd25e;width:34px;height:34px;stroke-width:1.5;display:block}
   /* Eine Münze fällt ins Sparschwein, das vor Freude kurz hüpft */
@@ -107,6 +113,11 @@ const vorlagen = [['familie', 'Familie'], ['beruf', 'Berufstätig'], ['buero', '
     zaehlen();
   };
   vorlagen.forEach(b => { b.onclick = () => nehmen(b.dataset.w!, true); });
+  // Der gewählte Plan geht als Text mit in die Anfrage
+  $('.planlink', wurzel).addEventListener('click', () => {
+    const tage = TAG.map((t, x) => { const z = felder[x].map((b, y) => istAn(b) ? ZEIT[y] : '').filter(Boolean); return `${t}: ${z.length ? z.join(', ') + ' Uhr' : 'abgesenkt'}`; });
+    try { sessionStorage.setItem('heizplan', `Heizplan aus dem Rechner (${$('.annahme', box).textContent}, abgesenkt in ${gesenkt} von 168 Stunden pro Woche, geschätzt ${sparGeld.textContent} € weniger im Jahr). Geheizt wird: ${tage.join('; ')}.`); } catch {}
+  });
   nehmen(wurzel.dataset.vorlage!);
 
   // Mit der Maus malt man über mehrere Felder, am Handy tippt man. So bleibt das Scrollen frei.

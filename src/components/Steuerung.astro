@@ -188,6 +188,8 @@ const arten = [{ m: 'licht', name: 'Licht', icon: 'lightbulb' }, { m: 'heizung',
       warten = window.setTimeout(() => { geraet.dataset.g = b.dataset.g!; warten = window.setTimeout(() => geraet.classList.remove('wechselt'), ruhig() ? 0 : 480); }, ruhig() ? 0 : 160);
     };
   });
+  // Am großen Bildschirm startet die Demo als Tablet
+  if (matchMedia('(min-width:900px)').matches) { ansichten.forEach(x => druck(x, x.dataset.g === 'tablet')); geraet.dataset.g = 'tablet'; }
   const zeit = $('.zeit', wurzel), uhr = () => { zeit.textContent = new Date().toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' }); };
   uhr(); setInterval(uhr, 20_000);
 

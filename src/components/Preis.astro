@@ -84,8 +84,10 @@ const schritte = [{ icon: 'house', name: 'Gebäude' }, { icon: 'sliders-horizont
   document.documentElement.classList.add('js');
   vor.onclick = () => gehen(jetzt + 1); zurueck.onclick = () => gehen(jetzt - 1); stufen.forEach((b, i) => { b.onclick = () => gehen(i); });
   // Links zur Anfrage öffnen gleich den letzten Schritt
-  const zurAnfrage = () => { if (location.hash === '#anfrage') { gehen(3, false); $('#anfrage').scrollIntoView(); } };
-  addEventListener('hashchange', zurAnfrage); document.addEventListener('click', e => { if ((e.target as Element).closest?.('a[href$="#anfrage"]')) gehen(3, false); });
+  // Kommt jemand aus dem Heizplan, steht sein Plan schon in der Nachricht
+  const planHolen = () => { try { const p = sessionStorage.getItem('heizplan'), t = $<HTMLTextAreaElement>('#text'); if (p && !t.value.trim()) { t.value = p; t.rows = 5; } sessionStorage.removeItem('heizplan'); } catch {} };
+  const zurAnfrage = () => { if (location.hash === '#anfrage') { gehen(3, false); planHolen(); $('#anfrage').scrollIntoView(); } };
+  addEventListener('hashchange', zurAnfrage); document.addEventListener('click', e => { if ((e.target as Element).closest?.('a[href$="#anfrage"]')) { gehen(3, false); planHolen(); } });
   gehen(0, false); zurAnfrage();
   const teile = $$('.teile i', f), von = $('.von', f), bis = $('.bis', f), ansage = $('.summe [role=status]', f), gezeigt = { a: 0, b: 0 }, begonnen = Date.now();
   let warten: number | undefined;
