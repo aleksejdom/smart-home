@@ -32,7 +32,7 @@ const schema = {
   '@context': 'https://schema.org',
   '@graph': [
     {
-      '@type': 'LocalBusiness', '@id': betrieb, name: SITE.name, url: start, image: new URL('/teilen.jpg', Astro.site).href,
+      '@type': 'LocalBusiness', '@id': betrieb, name: SITE.name, url: start, image: new URL('/teilen.jpg', Astro.site).href, logo: new URL('/logo.svg', Astro.site).href,
       description: 'Gebäudesteuerung und Visualisierung für Privathäuser und Unternehmen im Raum Stuttgart.',
       telephone: SITE.telefonIntl, email: SITE.mail, areaServed: 'Raum Stuttgart, Baden-Württemberg',
       founder: { '@type': 'Person', name: SITE.inhaber },

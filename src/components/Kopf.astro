@@ -8,7 +8,7 @@ const akt = (h: string) => (hier === h ? 'page' : undefined);
 <a class="sprung" href="#inhalt">Zum Inhalt springen</a>
 <header class="kopf">
   <div class="kopf-in">
-    <a class="marke" href="/" aria-current={akt('/')}>{SITE.name}</a>
+    <a class="marke" href="/" aria-current={akt('/')}><svg viewBox="0 0 234 230" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M0 0H234V230H135V213H217V110H155V170H110V230H0Z M17 17V116H53V130H17V213H93V154H139V95H217V17H90V49H76V17Z" /><path fill="#387FAF" d="M155 27H206V81H155Z" /></svg>{SITE.name}</a>
     <nav class="nav" aria-label="Hauptnavigation">{NAV.map(n => <a class="zug" href={n.href} aria-current={akt(n.href)}>{n.name}</a>)}</nav>
     <Knopf href="/#preis" kurz>Preis berechnen</Knopf>
     <button type="button" class="rund modus" aria-label="Zwischen hell und dunkel wechseln"><Icon name="sun-moon" /></button>
@@ -28,7 +28,7 @@ const akt = (h: string) => (hier === h ? 'page' : undefined);
   [data-mode=light] .kopf{--glas:linear-gradient(140deg,#fffffff0,#fff3eccc)}[data-mode=dark] .kopf{--glas:linear-gradient(140deg,#4a2b50e6,#241029e6)}
   .kopf.fest .kopf-in{background:var(--glas);border-color:var(--glasrand);-webkit-backdrop-filter:blur(18px) saturate(1.5);backdrop-filter:blur(18px) saturate(1.5);box-shadow:0 18px 40px -26px #1a0d1dcc}
   @media(prefers-reduced-transparency:reduce){.kopf.fest .kopf-in{background:var(--glasvoll);backdrop-filter:none}}
-  .marke{font:var(--fw) 28px var(--fd);text-decoration:none;margin-right:auto;min-height:44px;display:inline-flex;align-items:center}
+  .marke svg{width:27px;height:27px;flex:none}.marke{gap:9px;letter-spacing:-.02em;font:700 27px var(--fd);text-decoration:none;margin-right:auto;min-height:44px;display:inline-flex;align-items:center}
   .nav{display:flex;gap:26px}
   .rund{width:46px;height:46px;flex:none;display:inline-flex;align-items:center;justify-content:center;border-radius:50%;transition:background .2s}
   .rund:hover{background:var(--glaston)}
