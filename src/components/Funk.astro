@@ -17,18 +17,20 @@ const schritte = [
       <Knopf href="/#anfrage">Beratung anfragen</Knopf>
     </div>
     <span class="zeichen gross-m funk-bild" aria-hidden="true"><Icon name="house-wifi" /></span>
-    <ol class="funk-schritte" data-staffel>{schritte.map((s, i) => <li><span class="zeichen"><Icon name={s.icon} /></span><h3>{i + 1}. {s.name}</h3><p>{s.text}</p></li>)}</ol>
+    <ol class="funk-schritte" data-staffel>{schritte.map((s, i) => <li style={`--i:${i}`}><span class="zeichen"><Icon name={s.icon} /></span><h3>{i + 1}. {s.name}</h3><p>{s.text}</p></li>)}</ol>
     <div class="gegen"><p><b>KNX</b>Braucht eine eigene Leitung. Das passt gut zu Neubau und Sanierung.</p><p><b>Funk mit Home Assistant</b>Kommt meist ohne neue Leitungen aus. Das passt gut zum bewohnten Altbau.</p></div>
     <p class="klein">Was bei Ihnen besser passt, kläre ich beim Termin vor Ort.</p>
   </div>
 </section>
 <style is:global>
   .funk{background:linear-gradient(180deg,var(--bg),var(--bg2))}
-  .funk-karte{border-radius:34px;padding:22px 18px;color:#fff1ea;--b:#ffd25e;--bi:#2c1830;--bh:#fff;--bhi:#2c1830;background:radial-gradient(80% 70% at 100% 0,#1d9a9c,#0000 70%),radial-gradient(70% 80% at 0 100%,#8c3f63,#0000 70%),#0f4f55;display:grid;gap:22px;position:relative;overflow:hidden}
+  .funk-karte{border-radius:34px;padding:22px 18px;color:#fff1ea;--b:#ffd25e;--bi:#2c1830;--bh:#fff;--bhi:#2c1830;background:radial-gradient(80% 70% at 100% 0,#1d9a9c,#0000 70%),radial-gradient(70% 80% at 0 100%,#8c3f63,#0000 70%),#0f4f55;display:grid;gap:22px;position:relative;overflow:clip}
   .funk-kopf{display:grid;gap:16px;justify-items:start}.marken{display:flex;flex-wrap:wrap;gap:6px}.marken span{padding:5px 13px;border-radius:20px;background:#ffffff26;font-size:14px;font-weight:500}
   .funk-bild{position:absolute;right:16px;top:16px;margin:0;width:76px!important;height:76px!important}.funk .marken{padding-right:92px;min-height:76px;align-content:start}
   .funk-schritte{display:grid;gap:10px}.funk-schritte li{border-radius:24px;padding:18px;background:#ffffff1c;border:1px solid #ffffff33;display:grid;gap:6px;align-content:start}.funk-schritte h3{font:var(--fw) 23px/1.15 var(--fd)}
   .gegen{display:grid;gap:10px}.gegen p{border-radius:20px;padding:16px 18px;background:#04262a99}.gegen p+p{background:linear-gradient(150deg,#ffd25e,#ffb98a);color:#2c1830}.gegen b{display:block;font-weight:600;margin-bottom:3px}
+  /* Handy: Die Schritte schieben sich beim Scrollen als Kartenstapel übereinander */
+  @media(max-width:759px){.funk-schritte{gap:14px}.funk-schritte li{position:sticky;top:calc(88px + var(--i)*16px);min-height:176px;background:linear-gradient(150deg,#22777a,#155c61);box-shadow:0 -10px 24px #04262a66}}
   @media(min-width:760px){.funk-karte{padding:clamp(28px,4vw,56px);gap:30px}.funk-kopf{max-width:46em}.funk-bild{width:150px!important;height:150px!important;right:4%;top:40px}.funk-bild .i{width:70px!important;height:70px!important}.funk .marken{padding:0;min-height:0}.funk-schritte{grid-template-columns:repeat(3,1fr);gap:14px}.gegen{grid-template-columns:1fr 1fr;gap:14px}}
   @media(min-width:760px) and (max-width:1099px){.funk-kopf{max-width:calc(100% - 22vw)}}
 </style>

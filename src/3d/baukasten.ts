@@ -37,9 +37,23 @@ export function baukasten(T: Three) {
   };
   const kiste = (g: Group, x: number, y: number, z: number, w: number, h: number, d: number, m: Material, r = 0.03) =>
     // Sehr dünne Teile brauchen keine Rundung, das spart Rechenzeit am Handy
-    legen(g, m, Math.min(w, h, d) < 0.045 ? new T.BoxGeometry(w, h, d) : new T.RoundedBoxGeometry(w, h, d, 2, Math.min(r, Math.min(w, h, d) * 0.49)), x + w / 2, y + h / 2, z + d / 2);
-  const rund = (g: Group, x: number, y: number, z: number, oben: number, unten: number, h: number, m: Material) => legen(g, m, new T.CylinderGeometry(oben, unten, h, 28), x, y + h / 2, z);
-  const kugel = (g: Group, x: number, y: number, z: number, r: number, m: Material, flach = 1) => { const k = new T.SphereGeometry(r, 20, 14); k.scale(1, flach, 1); legen(g, m, k, x, y, z); };
+    legen(g, m, Math.min(w, h, d) < 0.045 ? new T.BoxGeometry(w, h, d) : new T.RoundedBoxGeometry(w, h, d, 4, Math.min(r, Math.min(w, h, d) * 0.49)), x + w / 2, y + h / 2, z + d / 2);
+  const rund = (g: Group, x: number, y: number, z: number, oben: number, unten: number, h: number, m: Material) => legen(g, m, new T.CylinderGeometry(oben, unten, h, 40), x, y + h / 2, z);
+  const kugel = (g: Group, x: number, y: number, z: number, r: number, m: Material, flach = 1) => { const k = new T.SphereGeometry(r, 28, 20); k.scale(1, flach, 1); legen(g, m, k, x, y, z); };
+  /** Hohle Form mit Rand: Wanne, Becken, Schüssel. Eckig mit runden Ecken oder oval. */
+  const ring = (g: Group, x: number, y: number, z: number, w: number, d: number, h: number, rand: number, m: Material, r = 0.1, oval = false) => {
+    const form = (b: number, t: number, e: number) => {
+      const f = new T.Shape(), a = b / 2, c = t / 2;
+      if (oval) return f.absellipse(0, 0, a, c, 0, Math.PI * 2);
+      f.moveTo(-a + e, -c); f.lineTo(a - e, -c); f.quadraticCurveTo(a, -c, a, -c + e); f.lineTo(a, c - e); f.quadraticCurveTo(a, c, a - e, c); f.lineTo(-a + e, c); f.quadraticCurveTo(-a, c, -a, c - e); f.lineTo(-a, -c + e); f.quadraticCurveTo(-a, -c, -a + e, -c);
+      return f;
+    };
+    const aussen = form(w, d, r); aussen.holes.push(form(w - rand * 2, d - rand * 2, Math.max(0.01, r - rand)));
+    const koerper = new T.ExtrudeGeometry(aussen, { depth: h - 0.024, bevelEnabled: true, bevelThickness: 0.012, bevelSize: 0.012, bevelSegments: 4, curveSegments: 24 });
+    koerper.rotateX(-Math.PI / 2); legen(g, m, koerper, x + w / 2, y + 0.012, z + d / 2);
+  };
+  /** Flache ovale Scheibe: Wasser, Deckel, Tischplatte */
+  const oval = (g: Group, x: number, y: number, z: number, w: number, d: number, h: number, m: Material) => { const f = new T.CylinderGeometry(0.5, 0.5, h, 40); f.scale(w, 1, d); legen(g, m, f, x + w / 2, y + h / 2, z + d / 2); };
   const boden = (g: Group, x: number, z: number, w: number, d: number) => { const p = new T.PlaneGeometry(w * 1.65, d * 1.65); p.rotateX(-Math.PI / 2); legen(g, M.schatten, p, x + w / 2 + 0.04, 0.032, z + d / 2 + 0.04); };
   const tisch = (g: Group, x: number, z: number, w: number, d: number, h: number, m: Material) => {
     boden(g, x, z, w, d); kiste(g, x, h, z, w, 0.06, d, m);
@@ -60,5 +74,5 @@ export function baukasten(T: Three) {
       n.castShadow = !flach; n.receiveShadow = !flach; if (flach) n.renderOrder = 1; g.add(n);
     }));
   };
-  return { stoff, lack, M, dielen, schein, legen, kiste, rund, kugel, boden, tisch, stuhl, pflanze, fertig };
+  return { stoff, lack, M, dielen, schein, legen, kiste, rund, kugel, ring, oval, boden, tisch, stuhl, pflanze, fertig };
 }

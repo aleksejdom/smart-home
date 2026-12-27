@@ -14,7 +14,7 @@ export function wohnung(el: HTMLElement, waehlen: (raum: number) => void) {
   let gewaehlt = -1, waerme = false, tag = false, anwenden: ((dauer?: number) => void) | undefined, fahren: ((dauer?: number) => void) | undefined;
 
   buehne(el, (c, T) => {
-    const H = 1.05, { stoff, lack, M, dielen, schein, legen, kiste, rund, kugel, boden, tisch, stuhl, pflanze, fertig } = baukasten(T);
+    const H = 1.05, { stoff, lack, M, dielen, schein, legen, kiste, rund, kugel, ring, oval, boden, tisch, stuhl, pflanze, fertig } = baukasten(T);
     const g = new T.Group(); c.scene.add(g);
 
     // Gemalte Oberflächen: gemähter Rasen, Fliesen, Teppiche, Wasser, dunklere Raumkanten
@@ -100,19 +100,23 @@ export function wohnung(el: HTMLElement, waehlen: (raum: number) => void) {
     rund(g, 7.25, 0.9, 4.57, 0.04, 0.13, 0.08, M.gelb); kiste(g, 4.75, 0.245, 4.5, 0.16, 0.05, 0.12, M.gelb, 0.01);
     pflanze(g, 2.6, 5.75, 1.1); pflanze(g, 8.25, 3.4, 1.2); pflanze(g, 0.35, 5.8, 1); kiste(g, 0.03, 0.05, 3.3, 0.34, 0.75, 1.3, M.holz, 0.03);
     // Küche
-    kiste(g, 5.5, 0.04, 0.03, 3.05, 0.48, 0.55, M.petrol, 0.02); kiste(g, 5.48, 0.52, 0.02, 3.09, 0.045, 0.6, M.schale, 0.012); kiste(g, 7.55, 0.566, 0.1, 0.6, 0.012, 0.42, M.schwarz, 0.004); kiste(g, 6.4, 0.564, 0.12, 0.6, 0.012, 0.36, M.metall, 0.004); rund(g, 6.7, 0.56, 0.1, 0.014, 0.018, 0.2, M.metall); rund(g, 7.72, 0.578, 0.3, 0.09, 0.09, 0.1, M.metall);
+    kiste(g, 5.5, 0.04, 0.03, 3.05, 0.48, 0.55, M.petrol, 0.02); kiste(g, 5.48, 0.52, 0.02, 3.09, 0.045, 0.6, M.schale, 0.012); kiste(g, 7.55, 0.566, 0.1, 0.6, 0.012, 0.42, M.schwarz, 0.004); ring(g, 6.4, 0.5, 0.12, 0.6, 0.36, 0.075, 0.025, N.stahl, 0.06); kiste(g, 6.43, 0.5, 0.15, 0.54, 0.02, 0.3, N.stahl, 0.004); rund(g, 6.7, 0.56, 0.1, 0.014, 0.018, 0.2, M.metall); rund(g, 7.72, 0.578, 0.3, 0.09, 0.09, 0.1, M.metall);
     kiste(g, 5.5, 0.02, 0.03, 0.55, 1, 0.58, M.hell, 0.04); kiste(g, 5.98, 0.4, 0.61, 0.025, 0.4, 0.025, M.metall, 0.01);
     boden(g, 6.1, 1.5, 1.9, 0.75); kiste(g, 6.15, 0.02, 1.52, 1.8, 0.5, 0.68, M.holz, 0.03); kiste(g, 6.08, 0.52, 1.45, 1.94, 0.05, 0.82, M.schale, 0.015); rund(g, 6.6, 0.57, 1.85, 0.05, 0.04, 0.09, M.rot);
     for (const x of [6.3, 6.95, 7.6]) kiste(g, x, 0.4, 0.585, 0.3, 0.018, 0.018, N.stahl, 0.006); kiste(g, 7.5, 0.9, 0.04, 0.7, 0.07, 0.42, N.stahl, 0.02); for (const x of [6.55, 7.5]) rund(g, x, 0.88, 1.86, 0.04, 0.15, 0.1, M.gelb); kiste(g, 7.2, 0.572, 1.62, 0.36, 0.02, 0.24, M.nuss, 0.008); kugel(g, 7.3, 0.62, 1.74, 0.04, M.gelb); kugel(g, 7.38, 0.62, 1.7, 0.04, M.rot);
     for (const x of [6.45, 7.05, 7.65]) { rund(g, x, 0.36, 2.5, 0.15, 0.13, 0.06, M.rot); rund(g, x, 0, 2.5, 0.02, 0.1, 0.36, M.metall); }
     // Schlafen
     boden(g, 0.8, 0.15, 1.8, 2.2); kiste(g, 0.78, 0.04, 0.03, 1.84, 0.6, 0.1, M.nuss, 0.04); kiste(g, 0.84, 0.05, 0.12, 1.72, 0.17, 2.1, M.nuss, 0.04); kiste(g, 0.86, 0.19, 0.14, 1.68, 0.17, 2.05, M.weiss, 0.07);
-    for (const x of [0.94, 1.74]) kiste(g, x, 0.32, 0.2, 0.7, 0.13, 0.4, M.weiss, 0.06); kiste(g, 0.82, 0.21, 0.78, 1.76, 0.19, 1.42, M.rot, 0.07); kiste(g, 0.83, 0.34, 0.7, 1.74, 0.08, 0.3, M.hell, 0.04); kiste(g, 0.81, 0.36, 1.72, 1.78, 0.06, 0.32, M.gelb, 0.03);
+    for (const x of [0.94, 1.74]) kiste(g, x, 0.33, 0.2, 0.7, 0.15, 0.42, M.weiss, 0.074); kiste(g, 1.14, 0.38, 0.5, 0.34, 0.13, 0.26, M.gelb, 0.064); kiste(g, 1.92, 0.38, 0.5, 0.34, 0.13, 0.26, M.petrol, 0.064); for (const [x, z] of [[0.88, 0.16], [2.5, 0.16], [0.88, 2.14], [2.5, 2.14]]) rund(g, x, 0, z, 0.03, 0.022, 0.07, M.nuss); kiste(g, 0.82, 0.21, 0.78, 1.76, 0.19, 1.42, M.rot, 0.07); kiste(g, 0.83, 0.34, 0.7, 1.74, 0.08, 0.3, M.hell, 0.04); kiste(g, 0.81, 0.36, 1.72, 1.78, 0.06, 0.32, M.gelb, 0.03);
     kiste(g, 0.28, 0.03, 0.08, 0.38, 0.32, 0.36, M.holz); kiste(g, 2.76, 0.03, 0.08, 0.38, 0.32, 0.36, M.holz); kiste(g, 0.03, 0.03, 1.2, 0.4, 0.98, 1.6, M.hell, 0.03); belag(0.7, 2.05, 2.1, 0.8, stoffbild(teppichBild('#2f7a79', '#1d5f62', '#8fd0c6'))); for (const x of [0.47, 2.95]) { rund(g, x, 0.35, 0.26, 0.03, 0.05, 0.05, M.nuss); rund(g, x, 0.4, 0.26, 0.06, 0.09, 0.11, M.gelb); } kiste(g, 1.3, 0.4, 1.05, 0.5, 0.03, 0.34, M.hell, 0.01);
     // Bad
-    kiste(g, 3.5, 0.02, 0.1, 0.8, 0.4, 1.6, M.weiss, 0.12); kiste(g, 3.58, 0.36, 0.2, 0.64, 0.055, 1.4, N.wasser, 0.02); kiste(g, 4.75, 0.2, 0.05, 0.6, 0.2, 0.42, M.holz, 0.02); kiste(g, 4.73, 0.4, 0.03, 0.62, 0.07, 0.46, M.weiss, 0.03); kiste(g, 4.8, 0.6, 0.02, 0.48, 0.4, 0.02, M.glas, 0.005);
-    kiste(g, 4.85, 0.05, 1.5, 0.45, 0.28, 0.36, M.weiss, 0.1); kiste(g, 5.14, 0.05, 1.46, 0.18, 0.55, 0.44, M.weiss, 0.05); kiste(g, 4.4, 0.01, 0.75, 0.5, 0.02, 0.7, M.gelb, 0.01); kiste(g, 3.45, 0.01, 1.95, 1, 0.04, 1, M.weiss, 0.01); kiste(g, 4.45, 0, 1.95, 0.025, 0.95, 1, N.scheibe, 0.004); rund(g, 3.95, 0.045, 2.45, 0.05, 0.05, 0.012, N.stahl); rund(g, 3.56, 0, 2.86, 0.014, 0.014, 0.98, N.stahl); rund(g, 3.62, 0.95, 2.8, 0.1, 0.1, 0.02, N.stahl);
-    rund(g, 5.03, 0.47, 0.2, 0.012, 0.014, 0.12, N.stahl); rund(g, 5.03, 0.44, 0.27, 0.13, 0.1, 0.045, M.weiss); for (let i = 0; i < 3; i++) kiste(g, 5.14, 0.5 + i * 0.16, 2.2, 0.2, 0.05, 0.5, i % 2 ? M.petrol : M.gelb, 0.02);
+    // Badewanne mit Rand, Wasser und Armatur
+    boden(g, 3.5, 0.1, 0.8, 1.6); ring(g, 3.5, 0.02, 0.1, 0.8, 1.6, 0.44, 0.075, M.weiss, 0.24); kiste(g, 3.56, 0.02, 0.16, 0.68, 0.1, 1.48, M.weiss, 0.01); kiste(g, 3.57, 0.3, 0.17, 0.66, 0.02, 1.46, N.wasser, 0.004);
+    rund(g, 3.9, 0.44, 0.14, 0.016, 0.02, 0.16, N.stahl); kiste(g, 3.885, 0.58, 0.14, 0.03, 0.025, 0.16, N.stahl, 0.01); for (const x of [3.76, 4.04]) rund(g, x, 0.455, 0.14, 0.022, 0.022, 0.03, N.stahl); kiste(g, 3.62, 0.462, 1.5, 0.56, 0.02, 0.12, M.holz, 0.008); rund(g, 3.75, 0.48, 1.56, 0.035, 0.03, 0.07, M.gelb); kiste(g, 3.95, 0.48, 1.52, 0.16, 0.035, 0.08, M.petrol, 0.012); kiste(g, 4.75, 0.2, 0.05, 0.6, 0.2, 0.42, M.holz, 0.02); kiste(g, 4.73, 0.4, 0.03, 0.62, 0.07, 0.46, M.weiss, 0.03); kiste(g, 4.8, 0.6, 0.02, 0.48, 0.4, 0.02, M.glas, 0.005);
+    // WC: Schüssel, Brille, Deckel, Spülkasten mit Taste
+    ring(g, 4.72, 0.02, 1.5, 0.48, 0.36, 0.3, 0.05, M.weiss, 0, true); oval(g, 4.76, 0.04, 1.53, 0.4, 0.3, 0.1, M.weiss); oval(g, 4.71, 0.32, 1.49, 0.5, 0.38, 0.025, M.hell); oval(g, 4.73, 0.345, 1.51, 0.46, 0.34, 0.02, M.weiss); kiste(g, 5.14, 0.05, 1.46, 0.2, 0.58, 0.44, M.weiss, 0.06); kiste(g, 5.19, 0.632, 1.62, 0.09, 0.012, 0.12, N.stahl, 0.005); kiste(g, 4.4, 0.01, 0.75, 0.5, 0.02, 0.7, M.gelb, 0.01); kiste(g, 3.45, 0.01, 1.95, 1, 0.04, 1, M.weiss, 0.01); kiste(g, 4.45, 0, 1.95, 0.025, 0.95, 1, N.scheibe, 0.004); rund(g, 3.95, 0.045, 2.45, 0.05, 0.05, 0.012, N.stahl); rund(g, 3.56, 0, 2.86, 0.014, 0.014, 0.98, N.stahl); rund(g, 3.62, 0.95, 2.8, 0.1, 0.1, 0.02, N.stahl);
+    // Waschbecken als Schale mit Armatur
+    ring(g, 4.82, 0.47, 0.1, 0.44, 0.32, 0.1, 0.028, M.weiss, 0, true); oval(g, 4.85, 0.47, 0.13, 0.38, 0.26, 0.02, N.fliese); rund(g, 5.04, 0.47, 0.07, 0.013, 0.016, 0.17, N.stahl); kiste(g, 5.027, 0.62, 0.07, 0.026, 0.022, 0.12, N.stahl, 0.008); for (let i = 0; i < 3; i++) kiste(g, 5.14, 0.5 + i * 0.16, 2.2, 0.2, 0.05, 0.5, i % 2 ? M.petrol : M.gelb, 0.02);
     // Terrasse mit Pool, Liegen, Essplatz
     kiste(g, 9.45, -0.02, 0.35, 2.5, 0.06, 2.9, N.stein, 0.02); kiste(g, 9.6, 0, 0.5, 2.2, 0.05, 2.6, N.wasser, 0.01);
     for (const z of [3.75, 4.6]) { boden(g, 10.7, z, 1.4, 0.55); kiste(g, 10.7, 0.12, z, 1.05, 0.08, 0.55, M.weiss, 0.035); const l = new T.RoundedBoxGeometry(0.5, 0.08, 0.55, 2, 0.035); l.rotateZ(0.7); legen(g, M.weiss, l, 11.88, 0.29, z + 0.275); for (const x of [10.8, 11.6]) kiste(g, x, 0, z + 0.05, 0.05, 0.13, 0.45, M.nuss, 0.01); }
@@ -138,14 +142,16 @@ export function wohnung(el: HTMLElement, waehlen: (raum: number) => void) {
     const rahmen: Group = new T.Group(), gelb = new T.MeshBasicMaterial({ color: '#ffd25e', toneMapped: false }), kanten = [0, 1, 2, 3].map(() => { const k = new T.Mesh(new T.BoxGeometry(1, 0.03, 1), gelb); rahmen.add(k); return k; }); g.add(rahmen);
     fertig();
 
-    const himmel = new T.HemisphereLight('#c9c4ff', '#8a5a78', 0.5), sonne = new T.DirectionalLight('#b9b4ff', 0.7), hell = { v: 0 };
-    sonne.position.set(1, 13, 13); sonne.target.position.set(6, 0, 4); sonne.castShadow = true; sonne.shadow.mapSize.setScalar(innerWidth < 700 ? 1024 : 2048); sonne.shadow.radius = 4; sonne.shadow.normalBias = 0.03; sonne.shadow.bias = -0.0006;
-    Object.assign(sonne.shadow.camera, { left: -10, right: 10, top: 9, bottom: -9, far: 34 }); c.scene.add(himmel, sonne, sonne.target);
-    const nacht = new T.Color('#b3aeff'), mittag = new T.Color('#fff0dc'), kalt = new T.Color('#1fa3b4'), warm = new T.Color('#ff5a36'), heizsicht = { v: 0 };
-    const beleuchten = () => { himmel.intensity = 0.42 + hell.v * 0.8; sonne.intensity = 0.75 + hell.v * 2.1; sonne.color.lerpColors(nacht, mittag, hell.v); c.scene.environmentIntensity = 0.22 + hell.v * 0.45; c.dirty = true; };
+    // Filmische Belichtung: weichere Lichter, tiefere Schatten, Licht schräg von der Seite
+    c.renderer.toneMapping = T.ACESFilmicToneMapping; c.renderer.toneMappingExposure = 1.05;
+    const himmel = new T.HemisphereLight('#d8d2ff', '#6b4560', 0.5), sonne = new T.DirectionalLight('#b9b4ff', 0.7), hell = { v: 0 };
+    sonne.position.set(-5, 12, 10); sonne.target.position.set(6, 0, 4); sonne.castShadow = true; sonne.shadow.mapSize.setScalar(innerWidth < 700 ? 1024 : 2048); sonne.shadow.radius = 6; sonne.shadow.blurSamples = 16; sonne.shadow.normalBias = 0.03; sonne.shadow.bias = -0.0006;
+    Object.assign(sonne.shadow.camera, { left: -11, right: 11, top: 10, bottom: -10, far: 40 }); c.scene.add(himmel, sonne, sonne.target);
+    const nacht = new T.Color('#8f9dff'), mittag = new T.Color('#fff0dc'), kalt = new T.Color('#1fa3b4'), warm = new T.Color('#ff5a36'), heizsicht = { v: 0 };
+    const beleuchten = () => { himmel.intensity = 0.2 + hell.v * 0.75; sonne.intensity = 1.5 + hell.v * 2; sonne.color.lerpColors(nacht, mittag, hell.v); c.scene.environmentIntensity = 0.16 + hell.v * 0.4; c.dirty = true; };
     const malen = () => {
       raeume.forEach((r, i) => {
-        r.boden.opacity = r.v.licht * 0.3; r.licht.intensity = r.v.licht * 5.5; r.punkte.forEach(p => { p.opacity = r.v.licht * 0.85; });
+        r.boden.opacity = r.v.licht * 0.22; r.licht.intensity = r.v.licht * 12; r.punkte.forEach(p => { p.opacity = r.v.licht * 0.85; });
         r.heiz.color.lerpColors(kalt, warm, Math.max(0, Math.min(1, (r.v.heizung - 0.15) / 0.6))); r.heiz.opacity = i === 4 ? 0 : heizsicht.v * 0.5;
         jalousien[i].forEach(({ teile, hoch }) => teile.forEach((l, k) => { l.position.y = H - 0.09 - (k + 0.3) * (hoch / teile.length) * Math.max(r.v.jalousie, 0.1); }));
       });

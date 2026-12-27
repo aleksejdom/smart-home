@@ -5,7 +5,7 @@ export {
   MeshStandardMaterial, MeshPhysicalMaterial, MeshBasicMaterial, ShadowMaterial, SpriteMaterial, CanvasTexture,
   OrthographicCamera, PerspectiveCamera,
   DirectionalLight, HemisphereLight, PointLight,
-  Color, Vector2, Vector3, Raycaster, PCFShadowMap, NeutralToneMapping, SRGBColorSpace, AdditiveBlending, PMREMGenerator,
+  Color, Vector2, Vector3, Raycaster, PCFShadowMap, NeutralToneMapping, ACESFilmicToneMapping, PCFSoftShadowMap, SRGBColorSpace, AdditiveBlending, PMREMGenerator,
 } from 'three';
 export { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
 export { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
