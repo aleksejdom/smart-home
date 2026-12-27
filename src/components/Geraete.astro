@@ -17,7 +17,7 @@ const geraete = [
   <ul class="kacheln" data-staffel>
     {systeme.map(s => <li class="glas system"><span class="zeichen"><Icon name={s.icon} /></span><div><p class="art">{s.art}</p><h3>{s.name}</h3><p>{s.text}</p>{s.name === 'Home Assistant' && <Knopf href="#home-assistant" kurz>Für Altbau und Funk</Knopf>}</div></li>)}
     {geraete.map(g => <li class="glas art-geraet"><span class="zeichen"><Icon name={g.icon} /></span><h3>{g.name}</h3></li>)}
-    <li class="hilfe"><span class="zeichen gross-m dunkel-m"><Icon name="lightbulb" /></span><div><h3>Welche Hardware passt zu Ihnen?</h3><p>Ich prüfe, was schon vorhanden ist und was zueinander passt. Sie bekommen eine Geräteliste mit Begründung.</p><Knopf href="/#anfrage">Geräte auswählen</Knopf></div></li>
+    <li class="hilfe"><span class="zeichen gross-m dunkel-m"><Icon name="lightbulb" /></span><div><h3>Welche Hardware passt zu Ihnen?</h3><p>Ich prüfe, was schon vorhanden ist und was zueinander passt.<br />Sie bekommen eine Geräteliste mit Begründung.</p><Knopf href="/#anfrage">Geräte auswählen</Knopf></div></li>
   </ul>
 </section>
 <style is:global>
@@ -27,6 +27,6 @@ const geraete = [
   .art-geraet{min-height:128px;align-content:space-between!important}.art-geraet h3{font-weight:500;font-size:17px;line-height:1.25;hyphens:auto}.art-geraet .zeichen{margin:0}
   .hilfe{grid-column:1/-1;background:linear-gradient(150deg,#ffd25e,#ffb98a);color:#2c1830;--b:#2c1830;--bi:#fff;--bh:#fff;--bhi:#2c1830;grid-template-columns:auto 1fr;gap:16px!important;align-items:start}.zeichen.dunkel-m{background:#2c1830;color:#ffd25e;margin:0}.hilfe>div{display:grid;gap:10px;justify-items:start}.hilfe p{line-height:1.2}.hilfe .btn{margin-top:12px;white-space:nowrap}@media(max-width:699px){.hilfe{grid-template-columns:1fr!important}.hilfe .zeichen{width:60px;height:60px}.hilfe .zeichen .i{width:30px;height:30px}}.hilfe h3{font:var(--fw) 26px/1.12 var(--fd)}
   @media(min-width:700px){.kacheln{grid-template-columns:repeat(6,1fr);gap:14px}.system{grid-column:span 2}.art-geraet{grid-column:span 1}.hilfe{padding:26px!important;align-items:center}}
-  @media(min-width:1000px){.hilfe{grid-template-columns:auto minmax(0,.9fr) minmax(0,1.2fr) auto;gap:clamp(22px,3vw,52px)!important;padding:34px clamp(30px,3vw,48px)!important}.hilfe>div{display:contents}.hilfe h3{font-size:clamp(28px,2.3vw,36px);text-wrap:balance}.hilfe p{font-size:18px;line-height:1.45;max-width:34em}.hilfe .btn{margin-top:0}}
+  @media(min-width:1000px){.hilfe{grid-template-columns:auto minmax(0,.9fr) minmax(0,1.2fr) auto;gap:clamp(22px,3vw,52px)!important;padding:34px clamp(30px,3vw,48px)!important}.hilfe>div{display:contents}.hilfe h3{font-size:clamp(28px,2.3vw,36px);text-wrap:balance}.hilfe p{font-size:20px;line-height:1.4;max-width:34em}.hilfe .btn{margin-top:0}}
   @media(min-width:700px) and (max-width:1099px){.art-geraet{grid-column:span 2}}
 </style>

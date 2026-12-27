@@ -11,6 +11,7 @@ const foto = Object.values(import.meta.glob<{ default: ImageMetadata }>('../asse
     <defs><linearGradient id="sonne" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffb35c" /><stop offset=".55" stop-color="#e2553d" /></linearGradient></defs>
     <g class="striche"></g><g class="sonne"><circle cx="600" cy="560" r="400" fill="url(#sonne)" /><rect x="590" y="186" width="20" height="84" rx="10" /></g></svg></div>
   <div class="strasse" role="group" aria-label="Fenster zum Anknipsen"></div>
+  <p class="spar-hinweis" aria-hidden="true"><Icon name="leaf" /><span><b>Energie effizient genutzt</b>Licht brennt nur dort, wo jemand ist.</span></p>
   <div class="pad fuss-in">
     <p class="gross">Machen Sie das Licht an.</p>
     <div class="person glas">
@@ -43,8 +44,16 @@ const foto = Object.values(import.meta.glob<{ default: ImageMetadata }>('../asse
   .scheibe{position:absolute;inset:0;width:100%;height:100%;display:block}@media(min-width:900px){.daemmerung{height:clamp(420px,36vw,640px)}.scheibe{inset:0 auto 0 50%;width:auto;aspect-ratio:1200/460;transform:translateX(-50%)}}.sonne rect{fill:#ffd25e}
   .striche line{stroke:#ffd25e;stroke-width:4;stroke-linecap:round;opacity:.25}.striche line.an{opacity:1}
   .strasse{display:flex;align-items:flex-end;gap:clamp(4px,.8vw,12px);padding:0 var(--px);position:relative;grid-area:1/1;align-self:end}
-  .block{flex:var(--c);display:grid;grid-template-columns:repeat(var(--c),1fr);gap:clamp(4px,.7vw,10px);padding:clamp(6px,1vw,14px);background:linear-gradient(#5a3561,#3a2040);border-radius:10px 10px 0 0}
-  .block button{aspect-ratio:1;min-height:0;border-radius:4px;background:#2c1830;transition:background .35s,box-shadow .35s}.block button[aria-pressed=true]{background:#ffd25e;box-shadow:0 0 18px #ffb35c88}
+  .block{flex:var(--c);display:grid;grid-template-columns:repeat(var(--c),1fr);gap:clamp(4px,.7vw,10px);padding:clamp(8px,1.1vw,16px) clamp(6px,1vw,14px) clamp(6px,1vw,14px);background:linear-gradient(180deg,#6a3f70,#3a2040 70%);border-radius:14px 14px 0 0;position:relative;box-shadow:inset 0 1px 0 #ffffff26,inset 0 0 0 1px #ffffff0d}
+  /* Dachkante und bei jedem zweiten Haus ein Aufbau */
+  .block::before{content:"";position:absolute;left:-3px;right:-3px;top:-5px;height:8px;border-radius:5px;background:#7a4c80}
+  .block:nth-child(even)::after{content:"";position:absolute;right:16%;bottom:100%;width:clamp(10px,1.6vw,22px);height:clamp(10px,1.8vw,26px);margin-bottom:5px;border-radius:4px 4px 0 0;background:#5a3561}
+  .block button{aspect-ratio:1;min-height:0;border-radius:clamp(3px,.5vw,7px);background:linear-gradient(160deg,#3a2242,#24132a);box-shadow:inset 0 0 0 1px #ffffff0f;transition:background .7s,box-shadow .7s,transform .3s}
+  .block button[aria-pressed=true]{background:linear-gradient(160deg,#ffe9a3,#ffc24f 55%,#ff9d5c);box-shadow:0 0 22px #ffb35c99,0 0 60px #ffb35c40,inset 0 0 0 1px #fff6;transition-duration:.12s,.12s,.3s}
+  .spielt .block button[aria-pressed=true]{transform:scale(1.06)}
+  .spar-hinweis{grid-area:1/1;align-self:start;justify-self:center;z-index:2;margin:clamp(84px,9vw,120px) 16px 0;display:flex;align-items:center;gap:12px;padding:10px 18px 10px 12px;border-radius:999px;background:#1a0d1dd9;border:1px solid #ffd25e66;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);font-size:14px;line-height:1.25;opacity:0;transform:translateY(10px) scale(.96);transition:opacity .3s,transform .4s cubic-bezier(.3,1.4,.5,1);pointer-events:none}
+  .spar-hinweis .i{width:24px;height:24px;color:#8fe0a0;flex:none;margin-left:4px}.spar-hinweis span{display:grid}.spar-hinweis b{font-weight:600;font-size:15px;color:#ffd25e}
+  .spielt .spar-hinweis{opacity:1;transform:none}
   .fuss-in{grid-row:2;border-top:6px solid #4a2b50;padding-top:clamp(28px,4vw,56px);padding-bottom:0;display:grid;gap:26px}
   .person{border-radius:30px;padding:16px 16px 26px;display:grid;gap:24px;--b:#ffd25e;--bi:#2c1830;--bh:#fff;--bhi:#2c1830;--glas:linear-gradient(140deg,#4a2b50b8,#2410298c);--glasrand:#fff1ea3d}
   /* Am Handy liegt das Foto quer über dem Text, ab Tablet rund daneben */
@@ -79,13 +88,23 @@ const foto = Object.values(import.meta.glob<{ default: ImageMetadata }>('../asse
   // Mit der Tastatur zählt die Straße als ein Element: Tab geht weiter, Pfeile wandern durch die Fenster
   fenster.forEach((b, i) => {
     b.tabIndex = i ? -1 : 0;
-    b.onclick = () => druck(b, !istAn(b));
+    b.onclick = () => { if (!spielt) druck(b, !istAn(b)); };
     b.onkeydown = e => {
       const zu = { ArrowRight: i + 1, ArrowDown: i + 1, ArrowLeft: i - 1, ArrowUp: i - 1 }[e.key];
       const ziel = zu != null && fenster[zu]; if (!ziel) return;
       e.preventDefault(); b.tabIndex = -1; ziel.tabIndex = 0; ziel.focus();
     };
   });
+  // Licht-Spiel: Mit der Maus (oder dem Tastaturfokus) brennt Licht nur im Fenster darunter. Verlässt man die Straße, kehrt der Abend zurück.
+  const fuss = $('.fuss'); let spielt = false, vorher: boolean[] = [];
+  const beginnen = () => { if (spielt) return; spielt = true; vorher = fenster.map(istAn); fenster.forEach(b => druck(b, false)); fuss.classList.add('spielt'); };
+  const enden = () => { if (!spielt) return; spielt = false; fuss.classList.remove('spielt'); fenster.forEach((b, i) => druck(b, vorher[i])); };
+  const hier = (e: Event) => (e.target as Element).closest?.('button');
+  strasse.addEventListener('pointerover', e => { if (e.pointerType !== 'mouse') return; beginnen(); const b = hier(e); if (b) druck(b, true); });
+  strasse.addEventListener('pointerout', e => { if (e.pointerType !== 'mouse') return; const b = hier(e); if (b) druck(b, false); });
+  strasse.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse' && !strasse.contains(document.activeElement)) enden(); });
+  strasse.addEventListener('focusin', e => { if (!(e.target as Element).matches(':focus-visible')) return; beginnen(); fenster.forEach(b => druck(b, b === e.target)); });
+  strasse.addEventListener('focusout', e => { if (!strasse.contains(e.relatedTarget as Node) && !strasse.matches(':hover')) enden(); });
   ScrollTrigger.create({ trigger: strasse, start: 'top 85%', once: true, onEnter: () => gsap.utils.shuffle([...fenster]).slice(0, fenster.length * 0.4).forEach((b, i) => gsap.delayedCall(D(i * 0.07), () => druck(b, true))) });
 
   // Der Regler geht beim Scrollen wie die Abendsonne auf
