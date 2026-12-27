@@ -17,7 +17,7 @@ const geraete = [
   <ul class="kacheln" data-staffel>
     {systeme.map(s => <li class="glas system"><span class="zeichen"><Icon name={s.icon} /></span><div><p class="art">{s.art}</p><h3>{s.name}</h3><p>{s.text}</p>{s.name === 'Home Assistant' && <Knopf href="#home-assistant" kurz>Für Altbau und Funk</Knopf>}</div></li>)}
     {geraete.map(g => <li class="glas art-geraet"><span class="zeichen"><Icon name={g.icon} /></span><h3>{g.name}</h3></li>)}
-    <li class="hilfe"><span class="zeichen gross-m dunkel-m"><Icon name="lightbulb" /></span><div><h3>Welche Hardware passt zu Ihnen?</h3><p>Ich prüfe, was schon vorhanden ist und was zueinander passt.<br />Sie bekommen eine Geräteliste mit Begründung.</p><Knopf href="/#anfrage">Geräte auswählen</Knopf></div></li>
+    <li class="hilfe"><span class="zeichen gross-m dunkel-m"><Icon name="lightbulb" /></span><div><h3>Welche Hardware passt zu Ihnen?</h3><p>Ich prüfe, was schon vorhanden ist und was zueinander passt.<br />Sie bekommen eine Geräteliste mit Begründung.</p><Knopf href="/#anfrage">Geräteliste anfragen</Knopf></div></li>
   </ul>
 </section>
 <style is:global>

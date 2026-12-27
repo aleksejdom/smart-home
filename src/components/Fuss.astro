@@ -2,7 +2,7 @@
 import { Image } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
 import Icon from './Icon.astro';
-import { NAV, SITE } from '../data/site';
+import { NAV, GA_ID, SITE } from '../data/site';
 // Das Foto liegt als src/assets/aleksej.(jpg|webp|png). Fehlt es, steht dort das Kürzel.
 const foto = Object.values(import.meta.glob<{ default: ImageMetadata }>('../assets/aleksej.{jpg,jpeg,png,webp}', { eager: true }))[0]?.default;
 ---
@@ -31,7 +31,7 @@ const foto = Object.values(import.meta.glob<{ default: ImageMetadata }>('../asse
       </div>
       <div class="f-teil"><h2>Anschrift</h2><address>{SITE.name}<br />{SITE.inhaber}<br />{SITE.strasse}<br />{SITE.plz} {SITE.ort}</address></div>
     </div>
-    <div class="f-ende"><p>© {new Date().getFullYear()} {SITE.name}</p><p><a class="zug" href="/impressum/">Impressum</a><a class="zug" href="/datenschutz/">Datenschutz</a></p></div>
+    <div class="f-ende"><p>© {new Date().getFullYear()} {SITE.name}</p><p><a class="zug" href="/impressum/">Impressum</a><a class="zug" href="/datenschutz/">Datenschutz</a>{GA_ID && <button type="button" class="zug einw-oeffnen">Cookie-Einstellungen</button>}</p></div>
     <svg class="wasserzeichen" viewBox="0 0 1273 230" aria-hidden="true">
       <!-- Die Kontur entsteht aus der gefüllten Schrift: außen ein Rand, innen keine offenen oder doppelten Linien -->
       <defs>{[['kontur', 1.6], ['kontur-dick', 3.2]].map(([id, r]) => <filter id={id as string} x="-2%" y="-10%" width="104%" height="120%"><feMorphology in="SourceAlpha" operator="dilate" radius={r} result="gross" /><feComposite in="gross" in2="SourceAlpha" operator="out" result="rand" /><feFlood flood-color="#644169" /><feComposite in2="rand" operator="in" /></filter>)}</defs>
@@ -70,7 +70,7 @@ const foto = Object.values(import.meta.glob<{ default: ImageMetadata }>('../asse
   .f-teil h2{font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#ffd25e;margin-bottom:6px}
   .f-teil .zug{display:flex;align-items:center;gap:10px;width:fit-content}.f-teil .i{width:18px;height:18px;flex:none;color:#ffd25e}
   .f-seiten{display:grid;grid-template-columns:1fr 1fr;column-gap:20px}.f-teil address{font-style:normal;line-height:1.55;padding-top:6px}
-  .f-ende{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:4px 20px;border-top:1px solid #fff1ea24;padding-top:10px;font-size:15px}.f-ende p:last-child{display:flex;gap:22px}.f-ende p:first-child{opacity:.75}
+  .f-ende{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:4px 20px;border-top:1px solid #fff1ea24;padding-top:10px;font-size:15px}.f-ende p:last-child{display:flex;flex-wrap:wrap;gap:4px 22px}.f-ende p:first-child{opacity:.75}
   .fuss-in>.spalten,.fuss-in>.f-ende{margin-block:-8px 0}
   @media(min-width:900px){.fuss-in>.spalten{margin-top:clamp(30px,3.6vw,60px)}}
   @media(min-width:600px) and (max-width:899px){.spalten{grid-template-columns:1fr 1fr;column-gap:20px}.f-marke,.spalten nav{grid-column:1/-1}}

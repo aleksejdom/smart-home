@@ -9,6 +9,7 @@ import geistFett from '@fontsource/geist/files/geist-latin-600-normal.woff2?url'
 import Kopf from '../components/Kopf.astro';
 import Fuss from '../components/Fuss.astro';
 import Schnellleiste from '../components/Schnellleiste.astro';
+import Einwilligung from '../components/Einwilligung.astro';
 import { INDEXIERBAR, SITE } from '../data/site';
 
 interface Props {
@@ -78,6 +79,7 @@ const schema = {
     <main id="inhalt" tabindex="-1"><slot /></main>
     <Fuss />
     <Schnellleiste mitte={mitte} />
+    <Einwilligung />
     <script>
       import { $$, gsap, ruhig, ScrollTrigger, fuellen } from '../scripts/util';
       $$<HTMLInputElement>('input[type=range]').forEach(r => { fuellen(r); r.addEventListener('input', () => fuellen(r)); });

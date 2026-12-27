@@ -15,6 +15,9 @@ export const SITE = {
 // Erst nach dem Livegang auf der finalen Domain dürfen Suchmaschinen die Seiten aufnehmen.
 export const INDEXIERBAR = process.env.INDEXIERBAR === 'true';
 
+// Mess-ID von Google Analytics (beginnt mit G-). Leer heißt: keine Messung, kein Banner.
+export const GA_ID = /^G-[A-Z0-9]+$/.test(process.env.GA_ID ?? '') ? process.env.GA_ID! : '';
+
 export const NAV = [
   { name: 'Privathaus', href: '/privathaus/' },
   { name: 'Unternehmen', href: '/unternehmen/' },
