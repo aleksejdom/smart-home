@@ -96,7 +96,8 @@ const arten = [{ m: 'licht', name: 'Licht', icon: 'lightbulb' }, { m: 'heizung',
   .drehen{border-radius:22px;padding:5px;display:grid;place-items:center;position:relative;min-height:0}.drehen:has(input:focus-visible){outline:3px solid #ffd25e;outline-offset:2px}
   .drehen input{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
   .k2{touch-action:none;height:100%;aspect-ratio:1;max-width:100%;container-type:inline-size}.k2 .zahl{color:#fff1ea;transform:none}.k2 .zahl b{font-size:19cqi}.k2 .zahl span{font-size:max(12px,6.4cqi)}
-  .tasten{display:grid;gap:7px;min-height:0}.tasten button{border-radius:16px;padding:0 11px;display:grid;grid-template-columns:auto 1fr auto;gap:8px;align-items:center;text-align:left;font-size:13.5px;transition:background .25s,color .25s,transform .15s}
+  .tasten{display:grid;gap:7px;min-height:0}.tasten button{border-radius:16px;padding:0 11px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px;align-items:center;text-align:left;font-size:13.5px;transition:background .25s,color .25s,transform .15s}
+  .tasten .name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}@container(max-width:300px){.sparknopf{padding:0}.sparknopf span{display:none}.tasten button{padding:0 9px;gap:6px;font-size:13px}}
   .tasten .i{width:19px;height:19px}.tasten b{font-weight:600;white-space:nowrap}.tasten button:active,.szenen button:active{transform:scale(.97)}.tasten button:disabled{opacity:.55;cursor:default}
   :is(.tasten,.szenen) [aria-pressed=true]{background:linear-gradient(140deg,#ffd25e,#ffb08a);color:#2c1830}
   .szenen{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.szenen button{min-height:52px;border-radius:16px;display:grid;justify-items:center;align-content:center;gap:2px;font-size:12px;font-weight:500;transition:background .25s,color .25s,transform .15s}.szenen .i{width:19px;height:19px}
