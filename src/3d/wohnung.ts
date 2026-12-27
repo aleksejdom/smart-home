@@ -130,7 +130,7 @@ export function wohnung(el: HTMLElement, waehlen: (raum: number) => void) {
     };
     const holz = belegt('#fbf4ea', 0.4, steinD, steinN, 1.6, 0.8, 0.9); for (const m of [N.sofa, N.sand]) { m.normalMap = foto(stoffN, 3, 3); m.normalScale = new T.Vector2(0.9, 0.9); }
     platte(0, holz); platte(1, N.kueche); platte(2, holz); platte(3, N.fliese); platte(4, N.deck); kiste(g, 0, -0.045, 3, 2.2, 0.05, 3.2, N.stein, 0.005);
-    kiste(g, -0.2, -0.12, -0.2, 9, 0.08, 6.6, M.kante, 0.03);
+    kiste(g, -0.2, -0.12, -0.2, 9, 0.095, 6.6, M.kante, 0.03);
 
     // Wände, Fenster, Jalousien
     const wand = (x: number, z: number, w: number, d: number, h = H, y = 0) => { kiste(g, x, y, z, w, h, d, N.wand, 0.02); if (h === H) kiste(g, x - 0.004, H - 0.012, z - 0.004, w + 0.008, 0.03, d + 0.008, N.kappe, 0.004); };
@@ -138,7 +138,7 @@ export function wohnung(el: HTMLElement, waehlen: (raum: number) => void) {
     const lamellenBild = textur(T, 16, 64, x => { const v = x.createLinearGradient(0, 0, 0, 64); v.addColorStop(0, '#ffffff'); v.addColorStop(0.72, '#f1e4dc'); v.addColorStop(0.86, '#b9a9a6'); v.addColorStop(1, '#8d7c80'); x.fillStyle = v; x.fillRect(0, 0, 16, 64); });
     const jalousien: { teil: Mesh; bild: typeof lamellenBild; hoch: number }[][] = RAEUME.map(() => []);
     const fenster = (raum: number, x: number, z: number, w: number, unten: number) => {
-      const h = H - unten; if (unten) wand(x, z, w, 0.16, unten);
+      const h = H - unten; if (unten) wand(x, z, w, 0.16, unten); else kiste(g, x, -0.03, z, w, 0.034, 0.16, N.stein, 0.004);
       kiste(g, x + 0.01, unten + 0.012, z + 0.055, w - 0.02, h - 0.09, 0.03, N.scheibe, 0.005); kiste(g, x, H - 0.07, z, w, 0.07, 0.16, M.weiss, 0.015); kiste(g, x + w / 2 - 0.02, unten, z + 0.04, 0.04, h - 0.05, 0.07, M.weiss, 0.01);
       const bild = lamellenBild.clone(); bild.wrapT = T.RepeatWrapping; bild.needsUpdate = true;
       const form = new T.BoxGeometry(w - 0.04, 1, 0.035); form.translate(0, -0.5, 0);
@@ -148,7 +148,7 @@ export function wohnung(el: HTMLElement, waehlen: (raum: number) => void) {
     // hinten
     wand(-0.16, -0.16, 0.96, 0.16); fenster(2, 0.8, -0.16, 1.8, 0.4); wand(2.6, -0.16, 1.3, 0.16); fenster(3, 3.9, -0.16, 1, 0.55); wand(4.9, -0.16, 1.1, 0.16); fenster(1, 6, -0.16, 2, 0.62); wand(8, -0.16, 0.76, 0.16);
     // links, rechts, vorn
-    wand(-0.16, 0, 0.16, 6.36); wand(8.6, 0, 0.16, 3.4); kiste(g, 8.65, 0, 3.4, 0.03, H - 0.06, 2.6, N.scheibe, 0.005); kiste(g, 8.6, H - 0.07, 3.4, 0.16, 0.07, 2.6, M.weiss, 0.015); wand(8.6, 6, 0.16, 0.36);
+    wand(-0.16, 0, 0.16, 6.36); wand(8.6, 0, 0.16, 3.4); kiste(g, 8.65, 0.01, 3.4, 0.03, H - 0.07, 2.6, N.scheibe, 0.005); kiste(g, 8.6, -0.03, 3.4, 0.16, 0.034, 2.6, N.stein, 0.004); kiste(g, 8.6, H - 0.07, 3.4, 0.16, 0.07, 2.6, M.weiss, 0.015); wand(8.6, 6, 0.16, 0.36);
     wand(0, 6.2, 1.1, 0.16); kiste(g, 1.12, 0, 6.24, 0.72, 0.98, 0.07, M.petrol, 0.02); kugel(g, 1.72, 0.48, 6.34, 0.03, M.metall); wand(1.86, 6.2, 0.84, 0.16); fenster(0, 2.7, 6.2, 2.7, 0); wand(5.4, 6.2, 0.4, 0.16); fenster(0, 5.8, 6.2, 2.5, 0); wand(8.3, 6.2, 0.3, 0.16);
     // innen, mit Durchgängen
     wand(3.35, 0, 0.1, 3); wand(5.35, 0, 0.1, 3); wand(0, 2.95, 1.3, 0.1); wand(2.1, 2.95, 1.7, 0.1); wand(4.6, 2.95, 1.1, 0.1); wand(2.15, 3, 0.1, 1.1); wand(2.15, 5, 0.1, 1.2);
