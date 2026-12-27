@@ -65,6 +65,8 @@ const schritte = [
   .pult:has(#uhrzeit:focus-visible) .blatt{stroke-width:6}
   .uhr path{fill:none;stroke:#2c1830;stroke-linecap:round;transition:stroke .6s}.uhr .blatt{fill:#fffaf5;stroke:#e2553d;stroke-width:4;transition:fill .6s,stroke .6s}
   .uhr .strich{stroke-width:2.5}.uhr .stunde{stroke-width:7}.uhr .minute{stroke-width:4.5}.uhr .nabe{fill:#e2553d}
+  /* Oben auf der Seite liegt die Kopfzeile ohne Fläche über der Nacht: helle Schrift */
+  html:has(.lauf[data-zeit=nacht]) .kopf:not(.fest){--ink:#fde7dd;color:#fde7dd}
   .lauf[data-zeit=nacht] .uhr path{stroke:#fff1ea}.lauf[data-zeit=nacht] .blatt{fill:#1a0d22;stroke:#ffd25e}
   .wahlzeit{display:grid}.wahlzeit h2{font-weight:600;font-size:17px;line-height:1.2;font-variant-numeric:tabular-nums}
   .wahlzeit input{margin-bottom:-10px}
@@ -113,7 +115,7 @@ const schritte = [
 
   const UHR = { morgen: 7, mittag: 12.5, feierabend: 18.5, nacht: 23 };
   const zeit = $<HTMLInputElement>('#uhrzeit'), anzeige = $('.jetzt', lauf), uhr = $<SVGElement>('.uhr', lauf);
-  const zeiger = { t: 20 }, drehen = () => {
+  const zeiger = { t: 0 }, drehen = () => {
     $('.stunde', uhr).setAttribute('transform', `rotate(${zeiger.t * 30} 50 50)`); $('.minute', uhr).setAttribute('transform', `rotate(${zeiger.t * 360} 50 50)`);
   };
   let name = '', teil = '';
@@ -132,7 +134,7 @@ const schritte = [
     $('.tageszeit b', li).textContent = text + ' Uhr';
   }
   zeit.oninput = () => stellen(+zeit.value);
-  drehen(); stellen(20, 'start');
+  drehen(); stellen(0);
 
   // Zeiger mit Maus oder Daumen im Kreis führen. Tippen springt zur nächsten Tageszeit.
   let roh = 0, zuletzt = 0;
@@ -149,10 +151,12 @@ const schritte = [
     },
   });
 
-  $$('.strecken div', lauf).forEach((li, i) => {
-    const s = li.dataset.s as keyof typeof UHR, los = () => stellen(UHR[s], s);
-    // Die Uhrzeit wechselt erst, wenn der passende Text wirklich zu lesen ist
-    const bei = () => (innerWidth < 900 ? '64%' : '40%');
-    ScrollTrigger.create({ trigger: li, start: () => `top ${bei()}`, end: () => `bottom ${bei()}`, onEnter: los, onEnterBack: los, onLeaveBack: () => { if (!i) stellen(20, 'start'); } });
+  // Die Seite beginnt um 0 Uhr. Beim Scrollen läuft die Uhr gleichmäßig durch den ganzen Tag.
+  const strecken = $$('.strecken div', lauf), bei = () => (innerWidth < 900 ? '64%' : '40%');
+  let gescrollt = -1;
+  ScrollTrigger.create({
+    trigger: strecken[0], endTrigger: strecken[strecken.length - 1], start: () => `top ${bei()}`, end: () => `bottom ${bei()}`,
+    onUpdate: st => { const t = Math.round(st.progress * 47) / 2; if (t !== gescrollt) { gescrollt = t; stellen(t); } },
+    onLeaveBack: () => { gescrollt = 0; stellen(0); },
   });
 </script>
