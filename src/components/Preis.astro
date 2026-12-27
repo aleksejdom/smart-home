@@ -20,7 +20,7 @@ const gruppen = [
     <div class="summe dunkel"><p>Ihr Richtpreis</p><p class="betrag"><span class="von">0</span> bis <span class="bis">0</span> €</p><p class="vh" role="status"></p>
       <div class="teile" aria-hidden="true"><i></i><i></i><i></i></div><ul class="legende"><li>Planung</li><li>Einrichtung</li><li>Oberfläche</li></ul>
       <p class="klein">Gerechnet mit {SAETZE.stunde} € pro Stunde. Als Kleinunternehmen berechnen wir nach § 19 UStG keine Umsatzsteuer. Geräte und Arbeiten des Elektrobetriebs kommen dazu. Das genaue Angebot bekommen Sie nach dem Termin vor Ort.</p></div>
-    <div class="felder">
+    <div class="felder" id="anfrage"><h3>Gemeinsam planen</h3>
       <div class="feld"><label for="name">Ihr Name</label><input id="name" name="name" autocomplete="name" maxlength="100" required aria-describedby="name-f" /><p class="fehler" id="name-f" hidden>Bitte tragen Sie Ihren Namen ein.</p></div>
       <div class="feld"><label for="mail">E-Mail</label><input id="mail" name="mail" type="email" autocomplete="email" inputmode="email" maxlength="200" required aria-describedby="mail-f" /><p class="fehler" id="mail-f" hidden>Bitte tragen Sie eine gültige E-Mail-Adresse ein.</p></div>
       <div class="feld"><label for="text">Was ist Ihnen wichtig? (freiwillig)</label><textarea id="text" name="text" rows="3" maxlength="3000"></textarea></div>
