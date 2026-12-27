@@ -25,7 +25,7 @@ body{margin:0;overflow-x:clip;background:var(--bg);color:var(--ink);font:400 17p
 h1,h2,h3,p,ol,ul,dl,dd,fieldset,figure{margin:0;padding:0}ol,ul{list-style:none}fieldset{border:0}legend{padding:0}
 h1,h2,h3{text-wrap:balance;overflow-wrap:break-word;hyphens:manual;font-weight:inherit}
 h3{font-weight:600;font-size:21px;line-height:1.25}
-button,input,textarea{font:inherit;color:inherit}button{cursor:pointer;background:none;border:0;padding:0;touch-action:manipulation}
+button,input,textarea{font:inherit;color:inherit}button{line-height:1.2;cursor:pointer;background:none;border:0;padding:0;touch-action:manipulation}
 a{color:inherit}address{font-style:normal}[hidden]{display:none!important}
 :focus-visible{outline:3px solid currentColor;outline-offset:3px}
 [tabindex="-1"]:focus{outline:none}
@@ -53,7 +53,7 @@ a{color:inherit}address{font-style:normal}[hidden]{display:none!important}
   radial-gradient(70% 52% at calc(74% - var(--drift)) 92%,#b8492f,#0000 72%),
   radial-gradient(52% 44% at calc(8% + var(--drift)) 96%,#5d2f6b,#0000 72%)}
 
-.btn{min-height:52px;padding:0 22px;display:inline-flex;align-items:center;justify-content:center;gap:12px;border-radius:var(--r);background:var(--b);color:var(--bi);font-weight:500;text-decoration:none;position:relative;overflow:hidden;isolation:isolate;transition:transform .15s,color .2s}
+.btn{min-height:52px;padding:0 22px;display:inline-flex;align-items:center;justify-content:center;gap:12px;border-radius:var(--r);background:var(--b);color:var(--bi);font-weight:500;line-height:1.2;text-decoration:none;position:relative;overflow:hidden;isolation:isolate;transition:transform .15s,color .2s}
 .btn::before{content:"";position:absolute;inset:-1px;z-index:-1;background:var(--bh);transform:translateY(101%);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
 .btn .i{transition:transform .35s}.btn.kurz{min-height:46px;padding:0 18px}
 @media(hover:hover){.btn:hover{color:var(--bhi)}.btn:hover::before{transform:none}.btn:hover .i{transform:translateX(4px)}}
