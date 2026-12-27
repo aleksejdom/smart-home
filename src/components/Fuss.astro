@@ -54,7 +54,7 @@ const foto = Object.values(import.meta.glob<{ default: ImageMetadata }>('../asse
   .spielt .block button[aria-pressed=true]{transform:scale(1.06)}
   .licht-hinweis{grid-area:1/1;align-self:start;justify-self:center;z-index:2;margin:clamp(84px,9vw,120px) 16px 0;display:flex;align-items:center;gap:12px;padding:10px 18px 10px 12px;border-radius:999px;background:#1a0d1dd9;border:1px solid #ffd25e66;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);font-size:14px;line-height:1.25;opacity:0;transform:translateY(10px) scale(.96);transition:opacity .3s,transform .4s cubic-bezier(.3,1.4,.5,1);pointer-events:none}
   .licht-hinweis .i{width:24px;height:24px;color:#8fe0a0;flex:none;margin-left:4px}.licht-hinweis span{display:grid}.licht-hinweis b{font-weight:600;font-size:15px;color:#ffd25e}
-  .spielt .licht-hinweis{opacity:1;transform:none}
+  .blitz .licht-hinweis{opacity:1;transform:none}
   .licht-neu{grid-area:1/1;align-self:start;justify-self:end;z-index:2;margin:clamp(84px,9vw,120px) var(--px) 0;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;color:#fff1ea;--glas:#1a0d1dd9;--glasrand:#ffd25e66;transition:transform .3s,background .25s,color .25s}.licht-neu[hidden]{display:none}.licht-neu .i{width:22px;height:22px;transition:transform .5s}.licht-neu:active{transform:scale(.92)}@media(hover:hover){.licht-neu:hover{color:#ffd25e}.licht-neu:hover .i{transform:rotate(-180deg)}}
   .fuss-in{grid-row:2;border-top:6px solid #4a2b50;padding-top:clamp(28px,4vw,56px);padding-bottom:0;display:grid;gap:26px}
   .person{border-radius:30px;padding:16px 16px 26px;display:grid;gap:24px;--b:#ffd25e;--bi:#2c1830;--bh:#fff;--bhi:#2c1830;--glas:linear-gradient(140deg,#4a2b50b8,#2410298c);--glasrand:#fff1ea3d}
@@ -101,7 +101,10 @@ const foto = Object.values(import.meta.glob<{ default: ImageMetadata }>('../asse
   const fuss = $('.fuss'), neu = $<HTMLButtonElement>('.licht-neu', fuss); let spielt = false, lauf = 0, maus: [number, number] | null = null, unter: Element | null | undefined;
   const nurHier = (b?: Element | null) => fenster.forEach(x => druck(x, x === b));
   // Das Licht wandert mit: Das verlassene Fenster geht aus, das neue an. Alle anderen bleiben, wie sie sind.
-  const wechseln = (b?: Element | null) => { if (unter && unter !== b) druck(unter, false); unter = b; if (b) druck(b, true); };
+  let brannte = false, weg: number | undefined;
+  // Der Hinweis blitzt kurz auf, wenn ein unnötig brennendes Licht ausgeht
+  const blitz = () => { fuss.classList.remove('blitz'); void fuss.offsetWidth; fuss.classList.add('blitz'); clearTimeout(weg); weg = window.setTimeout(() => fuss.classList.remove('blitz'), 1700); };
+  const wechseln = (b?: Element | null) => { if (unter && unter !== b) { druck(unter, false); if (brannte) blitz(); } if (b && b !== unter) brannte = istAn(b); unter = b; if (b) druck(b, true); };
   const beginnen = () => { lauf++; if (spielt) return; spielt = true; neu.hidden = false; fuss.classList.add('spielt'); };
   const enden = () => { if (!spielt) return; spielt = false; maus = null; fuss.classList.remove('spielt'); wechseln(null); unter = undefined; };
   const hier = (e: Event) => (e.target as Element).closest?.('button');
