@@ -40,7 +40,7 @@ const foto = Object.values(import.meta.glob<{ default: ImageMetadata }>('../asse
   .fuss{background:linear-gradient(180deg,#5b2a4a 0,#2c1830 38%,#1a0d1d);color:#fff1ea;overflow:hidden;position:relative;display:grid;grid-template-columns:minmax(0,1fr)}
   [data-mode=dark] .fuss{background:linear-gradient(180deg,#4a2140 0,#1f1024 38%,#130816)}
   .daemmerung{height:clamp(270px,38vw,560px);position:relative;grid-area:1/1}
-  .scheibe{position:absolute;inset:0;width:100%;height:100%;display:block}.sonne rect{fill:#ffd25e}
+  .scheibe{position:absolute;inset:0;width:100%;height:100%;display:block}@media(min-width:900px){.daemmerung{height:clamp(420px,36vw,640px)}.scheibe{inset:0 auto 0 50%;width:auto;aspect-ratio:1200/460;transform:translateX(-50%)}}.sonne rect{fill:#ffd25e}
   .striche line{stroke:#ffd25e;stroke-width:4;stroke-linecap:round;opacity:.25}.striche line.an{opacity:1}
   .strasse{display:flex;align-items:flex-end;gap:clamp(4px,.8vw,12px);padding:0 var(--px);position:relative;grid-area:1/1;align-self:end}
   .block{flex:var(--c);display:grid;grid-template-columns:repeat(var(--c),1fr);gap:clamp(4px,.7vw,10px);padding:clamp(6px,1vw,14px);background:linear-gradient(#5a3561,#3a2040);border-radius:10px 10px 0 0}
@@ -51,6 +51,7 @@ const foto = Object.values(import.meta.glob<{ default: ImageMetadata }>('../asse
   .portraet{width:100%;height:auto;aspect-ratio:16/10;border-radius:18px;object-fit:cover;object-position:50% 30%;display:grid;place-items:center;background:linear-gradient(145deg,#ffd25e,#ff8a5c);color:#2c1830;font:var(--fw) 34px/1 var(--fd)}
   .person h2{font:var(--fw) clamp(24px,2.4vw,32px)/1.15 var(--fd);letter-spacing:-.02em;margin-bottom:12px}.person p{font-size:15px;line-height:1.5}.person .reihe{gap:16px 24px}.person>div{padding-inline:4px}
   @media(min-width:900px){.person{grid-template-columns:auto 1fr auto;align-items:center;padding:26px 32px;gap:28px}.portraet{width:132px;height:132px;aspect-ratio:1;border-radius:50%;object-position:46% 30%;box-shadow:0 0 0 4px #ffd25e,0 0 0 9px #ffd25e33}}
+  @media(min-width:1100px){.fuss-in{grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:clamp(40px,5vw,88px);align-items:center}.fuss-in>*{grid-column:1/-1}.fuss-in>.gross,.fuss-in>.person{grid-column:auto}.person{grid-template-columns:auto 1fr;gap:22px 28px}.person .reihe{grid-column:1/-1}}
   /* Fußbereich: Marke, drei Teile mit Überschrift, Schlusszeile. Am Handy untereinander mit Trennlinien */
   .spalten{display:grid;gap:0;margin-top:8px}.spalten>*{padding:22px 0;border-top:1px solid #fff1ea24}
   .f-logo{display:inline-flex;align-items:center;gap:10px;min-height:44px;font:700 26px/1 var(--fd);letter-spacing:-.02em;text-decoration:none}.f-logo svg{width:28px;height:28px;flex:none}
@@ -83,7 +84,6 @@ const foto = Object.values(import.meta.glob<{ default: ImageMetadata }>('../asse
       const ziel = zu != null && fenster[zu]; if (!ziel) return;
       e.preventDefault(); b.tabIndex = -1; ziel.tabIndex = 0; ziel.focus();
     };
-    if (matchMedia('(hover:hover)').matches) b.onpointerenter = () => druck(b, true);
   });
   ScrollTrigger.create({ trigger: strasse, start: 'top 85%', once: true, onEnter: () => gsap.utils.shuffle([...fenster]).slice(0, fenster.length * 0.4).forEach((b, i) => gsap.delayedCall(D(i * 0.07), () => druck(b, true))) });
 
