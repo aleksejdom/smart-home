@@ -8,6 +8,17 @@ const vorlagen = [['familie', 'Familie'], ['beruf', 'Berufstätig'], ['buero', '
   <div class="wahl vorlagen" role="group" aria-label="Vorlagen">{vorlagen.map(([w, n]) => <button type="button" data-w={w}>{n}</button>)}</div>
   <div class="raster" role="group" aria-label="Wochenplan"></div>
   <p class="ergebnis" aria-live="polite"></p>
+  <div class="glas ersparnis">
+    <dl><div><dt>Weniger Heizenergie im Jahr</dt><dd><b class="kwh">0</b> kWh</dd></div><div><dt>Weniger Heizkosten im Jahr</dt><dd><b class="euro">0</b> €</dd></div></dl>
+    <div class="vergleich" aria-hidden="true"><p><span>Immer an</span><i></i><b></b></p><p><span>Ihr Plan</span><i class="plan"></i><b></b></p></div>
+    <div class="annahmen">
+      <div><label for="flaeche">Wohnfläche <output>120 m²</output></label><input type="range" id="flaeche" min="80" max="250" step="10" value="120" /></div>
+      <div><p id="womit">Sie heizen mit</p><div class="wahl" role="group" aria-labelledby="womit" data-f="quelle">{[['gas', 'Gas'], ['oel', 'Öl'], ['fern', 'Fernwärme']].map(([w, n], i) => <button type="button" data-w={w} aria-pressed={i === 0 ? 'true' : 'false'}>{n}</button>)}</div></div>
+      <div><p id="wieviel">Absenken um</p><div class="wahl" role="group" aria-labelledby="wieviel" data-f="grad">{[2, 3, 4].map(n => <button type="button" data-w={n} aria-pressed={n === 3 ? 'true' : 'false'}>{n} Grad</button>)}</div></div>
+    </div>
+    <p class="quelle">Geschätzt im Vergleich zu „Immer an“. Ein Grad weniger spart rund 6 Prozent (<a href="https://www.verbraucherzentrale.de/wissen/energie/heizen-und-warmwasser/heizung-10-tipps-zum-heizkosten-sparen-13892" rel="noopener">Verbraucherzentrale</a>, Stand September 2026). Verbrauch und Kosten: Obergrenze der mittleren Klasse im <a href="https://www.co2online.de/co2online/Multimedia/Publikationen/HeizspiegelFlyer_2026_web.pdf" rel="noopener">Heizspiegel 2026</a>, Warmwasser abgezogen. Ihr Haus kann deutlich abweichen. Wärmepumpen arbeiten bei gleichmäßiger Temperatur oft sparsamer, das prüfen wir vorher.</p>
+    <a class="btn" href="/#anfrage"><span>Plan für mein Gebäude anfragen</span></a>
+  </div>
 </section>
 <style is:global>
   .woche{background:radial-gradient(70% 90% at 100% 0,#1d7c7d66,#0000 70%),radial-gradient(60% 90% at 0 100%,#7c365c80,#0000 70%),var(--petrol);display:grid;gap:20px}
@@ -17,11 +28,16 @@ const vorlagen = [['familie', 'Familie'], ['beruf', 'Berufstätig'], ['buero', '
   .raster button{height:46px;border-radius:10px;background:#04262acc;transition:background .25s,transform .25s}.raster button:active{transform:scale(.9)}
   .raster button[aria-pressed=true]{background:linear-gradient(150deg,#ffd25e,#ff9a73)}
   .ergebnis{font:400 clamp(25px,2.9vw,42px)/1.15 var(--fd);letter-spacing:-.02em}
+  .ersparnis{border-radius:28px;padding:20px 18px;display:grid;gap:22px 40px}.ersparnis dl{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:0}.ersparnis dt{font-size:15px;line-height:1.3}.ersparnis dd{margin:4px 0 0;font-size:18px;white-space:nowrap}.ersparnis dd b{font:400 clamp(38px,5vw,68px)/1 var(--fd);letter-spacing:-.03em;color:#ffd25e;font-variant-numeric:tabular-nums}
+  .vergleich{display:grid;gap:9px;align-content:center}.vergleich p{display:grid;grid-template-columns:72px minmax(0,1fr) 88px;gap:10px;align-items:center;font-size:15px}.vergleich b{font-weight:500;text-align:right;white-space:nowrap}.vergleich i{height:20px;border-radius:10px;background:#ffffff40;width:100%}.vergleich .plan{background:linear-gradient(90deg,#ffd25e,#ff9a73)}
+  .annahmen{display:grid;gap:18px}.annahmen>div{display:grid;gap:9px;align-content:start}.annahmen label{display:flex;justify-content:space-between}.annahmen output{font-weight:600}.annahmen input{width:100%;height:46px}
+  .ersparnis .btn{justify-self:start}
+  .quelle{font-size:14px;line-height:1.5}.quelle a{text-decoration:underline;text-underline-offset:3px}
   @media(min-width:601px){.raster{margin:0;gap:5px;grid-template-columns:2.4em repeat(7,minmax(0,1fr))}}
-  @media(min-width:900px){.woche-kopf{grid-template-columns:1.4fr 1fr;align-items:end}.raster{grid-auto-flow:column;grid-template-columns:auto;grid-template-rows:auto repeat(7,46px);grid-auto-columns:minmax(0,1fr)}}
+  @media(min-width:900px){.woche-kopf{grid-template-columns:1.4fr 1fr;align-items:end}.raster{grid-auto-flow:column;grid-template-columns:auto;grid-template-rows:auto repeat(7,46px);grid-auto-columns:minmax(0,1fr)}.ersparnis{grid-template-columns:1fr 1fr;padding:32px 36px}.annahmen{grid-column:1/-1;grid-template-columns:1.2fr 1fr 1fr;gap:32px}.quelle{grid-column:1/-1;max-width:80em}.ersparnis .btn{grid-column:1/-1}}
 </style>
 <script>
-  import { $, $$, gsap, D, druck, istAn } from '../scripts/util';
+  import { $, $$, gsap, D, de, druck, fuellen, istAn } from '../scripts/util';
   const wurzel = $('.woche'), raster = $('.raster', wurzel), ergebnis = $('.ergebnis', wurzel), breit = matchMedia('(min-width:900px)');
   const ZEIT = ['0 bis 6', '6 bis 8', '8 bis 12', '12 bis 16', '16 bis 19', '19 bis 22', '22 bis 24'], STUNDEN = [6, 2, 4, 4, 3, 3, 2], AB = [0, 6, 8, 12, 16, 19, 22], TAG = ['Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa', 'So'];
   const WERKTAG: Record<string, number[]> = { familie: [0, 1, 0, 1, 1, 1, 0], beruf: [0, 1, 0, 0, 1, 1, 0], buero: [0, 1, 1, 1, 1, 0, 0], immer: [1, 1, 1, 1, 1, 1, 1] };
@@ -35,9 +51,26 @@ const vorlagen = [['familie', 'Familie'], ['beruf', 'Berufstätig'], ['buero', '
   };
   // Quer am Rechner liegen die Tage als Zeilen
   legen(); breit.addEventListener('change', legen);
+  // Heizspiegel 2026, obere Grenze der Klasse „mittel“ je m² und Jahr: kWh und Euro, bis und über 150 m². Der Warmwasseranteil (24 kWh, 2,60 €) geht ab.
+  const HEIZSPIEGEL: Record<string, number[][]> = { gas: [[127, 15.7], [123, 15.2]], oel: [[176, 16.5], [149, 14]], fern: [[96, 15.7], [103, 16.7]] }, WASSER = [24, 2.6], JE_GRAD = 0.06;
+  const box = $('.ersparnis', wurzel), flaeche = $<HTMLInputElement>('#flaeche'), kwh = $('.kwh', box), euro = $('.euro', box), balken = $$('.vergleich i', box), menge = $$('.vergleich b', box);
+  const wert = (f: string) => $(`[data-f=${f}] [aria-pressed=true]`, box).dataset.w!, gezeigt = { kwh: 0, euro: 0, alles: 0 };
+  let gesenkt = 0;
+  const rechnen = () => {
+    const m2 = +flaeche.value, [v, e] = HEIZSPIEGEL[wert('quelle')][m2 > 150 ? 1 : 0], anteil = JE_GRAD * +wert('grad') * (gesenkt / 168), alles = (v - WASSER[0]) * m2;
+    $('output', box).textContent = m2 + ' m²'; flaeche.setAttribute('aria-valuetext', m2 + ' Quadratmeter'); fuellen(flaeche);
+    gsap.to(balken[1], { width: (1 - anteil) * 100 + '%', duration: D(0.5), overwrite: true });
+    gsap.to(gezeigt, { kwh: alles * anteil, euro: (e - WASSER[1]) * m2 * anteil, alles, duration: D(0.5), overwrite: true, onUpdate: () => {
+      kwh.textContent = de(Math.round(gezeigt.kwh / 10) * 10); euro.textContent = de(Math.round(gezeigt.euro / 5) * 5);
+      menge[0].textContent = de(Math.round(gezeigt.alles / 10) * 10) + ' kWh'; menge[1].textContent = de(Math.round(gezeigt.alles / 10) * 10 - Math.round(gezeigt.kwh / 10) * 10) + ' kWh';
+    } });
+  };
+  flaeche.oninput = rechnen;
+  $$('[data-f] button', box).forEach(b => { b.onclick = () => { $$('button', b.parentElement!).forEach(x => druck(x, x === b)); rechnen(); }; });
   const zaehlen = () => {
     const h = felder.flat().reduce((a, b) => a + (istAn(b) ? 0 : STUNDEN[zeile.get(b)!]), 0);
     ergebnis.textContent = h ? `In ${h} von 168 Stunden pro Woche läuft die Heizung abgesenkt.` : 'Die Heizung läuft rund um die Uhr. Schalten Sie Felder aus.';
+    gesenkt = h; rechnen();
   };
   const vorlagen = $$('.vorlagen button', wurzel);
   const nehmen = (n: string, langsam = false) => {

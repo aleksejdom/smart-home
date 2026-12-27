@@ -8,6 +8,9 @@ import Zielgruppen from '../components/Zielgruppen.astro';
 import Leistungen from '../components/Leistungen.astro';
 import Ablauf from '../components/Ablauf.astro';
 import Fragen from '../components/Fragen.astro';
+import Gewinn from '../components/Gewinn.astro';
+import Geraete from '../components/Geraete.astro';
+import Funk from '../components/Funk.astro';
 import Preis from '../components/Preis.astro';
 const fragen = [
   { frage: 'Müssen dafür Wände geöffnet werden?', antwort: 'Das hängt vom Gebäude ab. Manchmal reichen vorhandene Leitungen, manchmal passt Funk besser. Wir klären das beim Termin vor Ort.' },
@@ -22,8 +25,11 @@ const fragen = [
   <Abschluss titel="Wir planen Ihre Räume gemeinsam mit Ihnen" text="Sie erzählen, wie Ihr Tag abläuft. Zusammen legen wir fest, was wann läuft und was aus bleiben kann. So arbeitet Ihre Steuerung so effizient wie möglich." href="#anfrage" knopf="Gemeinsam planen" />
   <Steuerung />
   <Wochenplan />
+  <Gewinn />
   <Zielgruppen />
   <Leistungen />
+  <Geraete />
+  <Funk />
   <Ablauf titel="So kommt Ihr Haus dahin" schritte={[
     { name: 'Kennenlernen', text: 'Sie erzählen, was Sie steuern möchten. Wir sagen, was davon sinnvoll ist.' },
     { name: 'Vor Ort ansehen', text: 'Wir prüfen Leitungen, Geräte und Räume bei Ihnen im Raum Stuttgart.' },

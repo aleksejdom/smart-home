@@ -1,7 +1,7 @@
 // Nur diese Teile von Three.js braucht die Website.
 export {
   WebGLRenderer, Scene, Group, Mesh, Object3D, InstancedMesh, Sprite,
-  BoxGeometry, PlaneGeometry, CylinderGeometry, SphereGeometry, ExtrudeGeometry, LatheGeometry, Shape,
+  BoxGeometry, PlaneGeometry, CylinderGeometry, SphereGeometry, ExtrudeGeometry, LatheGeometry, TubeGeometry, TorusGeometry, Shape, Path, CatmullRomCurve3,
   MeshStandardMaterial, MeshPhysicalMaterial, MeshBasicMaterial, ShadowMaterial, SpriteMaterial, CanvasTexture,
   OrthographicCamera, PerspectiveCamera,
   DirectionalLight, HemisphereLight, PointLight,
