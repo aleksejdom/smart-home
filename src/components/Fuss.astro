@@ -15,7 +15,7 @@ const foto = Object.values(import.meta.glob<{ default: ImageMetadata }>('../asse
     <p class="gross">Machen Sie das Licht an.</p>
     <div class="person glas">
       {foto ? <Image class="portraet" src={foto} alt={`Foto von ${SITE.inhaber}`} width={760} height={475} /> : <span class="portraet" aria-hidden="true">AD</span>}
-      <div><h2>Ich plane Ihre Steuerung mit Ihnen</h2><p>{SITE.inhaber}, Ihr Ansprechpartner im {SITE.region}. Schreiben Sie mir, was Sie steuern möchten.</p></div>
+      <div><h2>Ich plane Ihre Steuerung mit Ihnen</h2><p>{SITE.inhaber}, Ihr Ansprechpartner im {SITE.region}.<br />Schreiben Sie mir, was Sie steuern möchten.</p></div>
       <div class="reihe"><a class="btn" href="/#anfrage"><span>Anfrage stellen</span><Icon name="arrow-right" /></a><a class="link" href={SITE.telefonLink}>{SITE.telefon} anrufen</a></div>
     </div>
     <div class="spalten">
@@ -49,9 +49,9 @@ const foto = Object.values(import.meta.glob<{ default: ImageMetadata }>('../asse
   .person{border-radius:30px;padding:16px 16px 26px;display:grid;gap:24px;--b:#ffd25e;--bi:#2c1830;--bh:#fff;--bhi:#2c1830;--glas:linear-gradient(140deg,#4a2b50b8,#2410298c);--glasrand:#fff1ea3d}
   /* Am Handy liegt das Foto quer über dem Text, ab Tablet rund daneben */
   .portraet{width:100%;height:auto;aspect-ratio:16/10;border-radius:18px;object-fit:cover;object-position:50% 30%;display:grid;place-items:center;background:linear-gradient(145deg,#ffd25e,#ff8a5c);color:#2c1830;font:var(--fw) 34px/1 var(--fd)}
-  .person h2{font:var(--fw) clamp(24px,2.4vw,32px)/1.15 var(--fd);letter-spacing:-.02em;margin-bottom:12px}.person p{font-size:15px;line-height:1.5}.person .reihe{gap:16px 24px}.person>div{padding-inline:4px}
+  .person h2{font:var(--fw) clamp(24px,2.4vw,32px)/1.15 var(--fd);letter-spacing:-.02em;margin-bottom:12px}.person p{font-size:15px;line-height:1.5;text-wrap:pretty}.person .reihe{gap:16px 24px}.person>div{padding-inline:4px}
   @media(min-width:900px){.person{grid-template-columns:auto 1fr auto;align-items:center;padding:26px 32px;gap:28px}.portraet{width:132px;height:132px;aspect-ratio:1;border-radius:50%;object-position:46% 30%;box-shadow:0 0 0 4px #ffd25e,0 0 0 9px #ffd25e33}}
-  @media(min-width:1100px){.fuss-in{grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:clamp(40px,5vw,88px);align-items:center}.fuss-in>*{grid-column:1/-1}.fuss-in>.gross,.fuss-in>.person{grid-column:auto}.person{grid-template-columns:auto 1fr;gap:22px 28px}.person .reihe{grid-column:1/-1}}
+  @media(min-width:1100px){.fuss-in{grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:clamp(40px,5vw,88px);align-items:center}.fuss-in>*{grid-column:1/-1}.fuss-in>.gross,.fuss-in>.person{grid-column:auto}.person{grid-template-columns:auto 1fr;gap:22px 28px}.person .reihe{grid-column:2}}
   /* Fußbereich: Marke, drei Teile mit Überschrift, Schlusszeile. Am Handy untereinander mit Trennlinien */
   .spalten{display:grid;gap:0;margin-top:8px}.spalten>*{padding:22px 0;border-top:1px solid #fff1ea24}
   .f-logo{display:inline-flex;align-items:center;gap:10px;min-height:44px;font:700 26px/1 var(--fd);letter-spacing:-.02em;text-decoration:none}.f-logo svg{width:28px;height:28px;flex:none}
