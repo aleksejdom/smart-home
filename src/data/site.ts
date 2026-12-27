@@ -8,7 +8,7 @@ export const SITE = {
   telefon: '0159 06372543',
   telefonLink: 'tel:+4915906372543',
   telefonIntl: '+4915906372543',
-  mail: 'mail@dmw-d.de',
+  mail: 'hausvisu@gmail.com',
   whatsapp: 'https://wa.me/4915906372543',
 } as const;
 

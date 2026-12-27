@@ -1,0 +1,38 @@
+---
+// Solarstrom auf einem Bildschirm: zeigt an Beispielwerten, wohin der Strom mittags und abends geht
+import Icon from './Icon.astro';
+const ziele = [{ k: 'haus', icon: 'house', name: 'Haus' }, { k: 'speicher', icon: 'battery-charging', name: 'Speicher' }, { k: 'auto', icon: 'car', name: 'Wallbox' }, { k: 'waerme', icon: 'air-vent', name: 'Wärmepumpe' }];
+---
+<section class="pad zwei solar dunkel" id="energie">
+  <div><h2 class="gross steigt">Sehen Sie, wohin Ihr Solarstrom geht</h2>
+    <p class="lead">Solaranlage, Speicher, Wallbox und Wärmepumpe auf einem Bildschirm, sofern Ihre Geräte die Daten bereitstellen.</p>
+    <a class="link" href="/#anfrage">Für meine Anlage anfragen</a></div>
+  <div class="glas solar-karte">
+    <div class="wahl" role="group" aria-label="Tageszeit des Beispiels"><button type="button" data-t="mittag" aria-pressed="true"><Icon name="sun" />Mittag</button><button type="button" data-t="abend" aria-pressed="false"><Icon name="sunset" />Abend</button></div>
+    <p class="quelle-s"><span class="marke"><Icon name="solar-panel" /></span><span>Solaranlage liefert<b class="s-kw">4,2 kW</b></span></p>
+    <ul>{ziele.map(z => <li data-k={z.k}><Icon name={z.icon} /><span>{z.name}</span><b></b><i aria-hidden="true"><u></u></i></li>)}</ul>
+    <p class="klein s-hinweis" aria-live="polite"></p>
+  </div>
+</section>
+<style is:global>
+  .solar{background:radial-gradient(70% 90% at 0 0,#a8402f99,#0000 70%),radial-gradient(60% 90% at 100% 100%,#1d7c7d80,#0000 70%),#2c1830;align-items:center}.solar>div:first-child{justify-items:start}
+  .solar-karte{border-radius:28px;padding:18px;display:grid!important;gap:16px;justify-items:stretch!important}
+  .quelle-s{display:flex;align-items:center;gap:14px}.quelle-s .marke{margin:0;flex:none}.quelle-s b{display:block;font:400 34px/1.05 var(--fd);color:#ffd25e;font-variant-numeric:tabular-nums}
+  .solar-karte ul{display:grid;gap:10px;width:100%}.solar-karte li{display:grid;grid-template-columns:22px 1fr auto;gap:6px 10px;align-items:center}.solar-karte li .i{width:22px;height:22px}.solar-karte li b{font-weight:500;font-variant-numeric:tabular-nums}
+  .solar-karte li i{grid-column:1/-1;height:12px;border-radius:6px;background:#ffffff26;overflow:hidden}.solar-karte u{display:block;height:100%;width:0;border-radius:6px;background:linear-gradient(90deg,#ffd25e,#ff9a73);transition:width .7s cubic-bezier(.2,.8,.2,1)}
+</style>
+<script>
+  import { $, $$, de, druck } from '../scripts/util';
+  // Beispielwerte in kW, damit man die Idee sieht. Echte Werte kommen von den Geräten.
+  const BEISPIEL: Record<string, { sonne: number; ziel: Record<string, number>; text: string }> = {
+    mittag: { sonne: 4.2, ziel: { haus: 0.6, speicher: 1.4, auto: 1.7, waerme: 0.5 }, text: 'Beispiel: Mittags lädt der Überschuss Speicher und Auto.' },
+    abend: { sonne: 0.3, ziel: { haus: 0.3, speicher: 0, auto: 0, waerme: 0 }, text: 'Beispiel: Abends liefert das Dach wenig. Den Rest holt das Haus aus dem Speicher.' },
+  };
+  const karte = $('.solar-karte'), tasten = $$('.wahl button', karte);
+  const zeigen = (t: string) => {
+    const b = BEISPIEL[t]; tasten.forEach(x => druck(x, x.dataset.t === t));
+    $('.s-kw', karte).textContent = de(b.sonne, 1) + ' kW'; $('.s-hinweis', karte).textContent = b.text + ' Alle Werte sind Beispiele.';
+    $$('li', karte).forEach(li => { const v = b.ziel[li.dataset.k!]; $('b', li).textContent = de(v, 1) + ' kW'; $('u', li).style.width = (v / 4.2) * 100 + '%'; });
+  };
+  tasten.forEach(x => { x.onclick = () => zeigen(x.dataset.t!); }); zeigen('mittag');
+</script>

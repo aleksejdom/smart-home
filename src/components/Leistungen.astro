@@ -7,7 +7,7 @@ import schau from '../assets/symbole/schau.webp';
 const bilder = import.meta.glob<{ default: ImageMetadata }>('../assets/symbole/*.webp', { eager: true });
 const bild = (n: string) => bilder[`../assets/symbole/${n}.webp`].default;
 const leistungen = [
-  { bild: 'netz', name: 'Geräte vernetzen', text: 'Licht, Heizung, Jalousien und Zähler sprechen danach dieselbe Sprache. Wir richten das bei Ihnen vor Ort ein.' },
+  { bild: 'netz', name: 'Geräte vernetzen', text: 'Licht, Heizung, Jalousien und Zähler laufen in einer Oberfläche zusammen. Elektroarbeiten übernimmt ein Elektrofachbetrieb.' },
   { bild: 'geraete', name: 'Oberfläche gestalten', text: 'Ein Bildschirm für alles, gezeichnet nach Ihrem Grundriss. Für Handy, Tablet und Wandbildschirm.' },
   { bild: 'anzeige', name: 'Energieplan erstellen', text: 'Sie sehen, wo Energie verbraucht wird. Daraus entsteht ein Plan, was sich wann absenken oder ausschalten lässt.' },
   { bild: 'brett', name: 'Planen und beraten', text: 'Wir klären, was Sie wirklich brauchen, und planen Schritt für Schritt. Auch im bewohnten Haus.' },
@@ -16,7 +16,7 @@ const leistungen = [
 ];
 ---
 <section class="pad gelb leistungen" id="leistungen">
-  <h2 class="gross steigt">Alles aus einer Hand, vom Kabel bis zum Bildschirm</h2>
+  <h2 class="gross steigt">Ihr Elektriker verlegt die Kabel, wir machen das Haus bedienbar</h2>
   <div class="schau">
     <Buehne class="schau-3d" bild={schau} alt="3D-Symbol zur gewählten Leistung" />
     <button type="button" class="glas pfeil" data-w="-1" aria-label="Vorherige Leistung"><Icon name="arrow-left" /></button><p aria-hidden="true">{leistungen[0].name}</p><button type="button" class="glas pfeil" data-w="1" aria-label="Nächste Leistung"><Icon name="arrow-right" /></button>

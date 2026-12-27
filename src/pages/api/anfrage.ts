@@ -1,6 +1,6 @@
 import type { APIRoute } from 'astro';
 import nodemailer from 'nodemailer';
-import { BEDIENUNG, GEBAEUDE, RAEUME_MAX, SYSTEME, WUENSCHE, euro, richtpreis, type Auswahl } from '../../lib/preise';
+import { BEDIENUNG, GEBAEUDE, RAEUME_MAX, SYSTEME, WUENSCHE, preistext, richtpreis, type Auswahl } from '../../lib/preise';
 import { geloest } from '../../lib/aufgabe';
 
 export const prerender = false;
@@ -55,8 +55,8 @@ export const POST: APIRoute = async ({ request, clientAddress }) => {
   try {
     await nodemailer.createTransport({ host: SMTP_HOST, port: Number(SMTP_PORT), secure: SMTP_PORT === '465', requireTLS: SMTP_PORT !== '465', auth: { user: SMTP_USER, pass: SMTP_PASS }, connectionTimeout: 10_000, greetingTimeout: 10_000, socketTimeout: 15_000 }).sendMail({
       from: { name: 'HausVisu Website', address: ANFRAGE_VON || SMTP_USER }, to: ANFRAGE_AN, replyTo: { name, address: mail },
-      subject: `Anfrage von ${name}: ${a.gebaeude}, ${euro(p.von)} bis ${euro(p.bis)} €`,
-      text: [`Name: ${name}`, `E-Mail: ${mail}`, '', `Gebäude: ${a.gebaeude}`, `Räume: ${a.raeume}`, `Steuern: ${a.wuensche.join(', ') || 'noch offen'}`, `Vorhanden: ${a.system}`, `Bedienung: ${a.bedienung}`, `Richtpreis: ${euro(p.von)} bis ${euro(p.bis)} €`, '', 'Nachricht:', text || '(keine)'].join('\n'),
+      subject: `Anfrage von ${name}: ${a.gebaeude}, ${preistext(p)}`,
+      text: [`Name: ${name}`, `E-Mail: ${mail}`, '', `Gebäude: ${a.gebaeude}`, `Räume: ${a.raeume}`, `Steuern: ${a.wuensche.join(', ') || 'noch offen'}`, `Vorhanden: ${a.system}`, `Bedienung: ${a.bedienung}`, `Richtpreis: ${preistext(p)}`, '', 'Nachricht:', text || '(keine)'].join('\n'),
     });
   } catch (fehler) { console.error('Anfrageformular: Versand fehlgeschlagen.', (fehler as Error).message); return antwort(502, 'versand'); }
   return antwort(200);

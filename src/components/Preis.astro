@@ -2,12 +2,12 @@
 import Icon from './Icon.astro';
 import { BEDIENUNG, GEBAEUDE, RAEUME_MAX, SAETZE, SYSTEME, WUENSCHE } from '../lib/preise';
 import { SITE } from '../data/site';
-const BILD: Record<string, string> = { Wohnung: 'building', Haus: 'house', Unternehmen: 'factory', Licht: 'lightbulb', Heizung: 'thermometer', Jalousien: 'blinds', Energieverbrauch: 'gauge', 'Tür und Kamera': 'cctv',
+const BILD: Record<string, string> = { Wohnung: 'building', Haus: 'house', Unternehmen: 'factory', Licht: 'lightbulb', Heizung: 'thermometer', Jalousien: 'blinds', Energieverbrauch: 'gauge', 'Solar, Speicher und Wallbox': 'solar-panel', 'Tür und Kamera': 'cctv',
   'Noch nichts': 'circle-dashed', KNX: 'network', 'Gira X1': 'server', 'Home Assistant': 'house-wifi', 'Weiß ich nicht': 'circle-help', 'Handy und Tablet': 'tablet-smartphone', 'Dazu ein Wandbildschirm': 'monitor' };
 const G = {
   gebaeude: { name: 'gebaeude', titel: 'Was für ein Gebäude ist es?', art: 'radio', werte: GEBAEUDE, an: ['Haus'] },
   wuensche: { name: 'wuensche', titel: 'Was möchten Sie steuern?', art: 'checkbox', werte: WUENSCHE, an: ['Licht', 'Heizung'] },
-  system: { name: 'system', titel: 'Was ist schon da?', art: 'radio', werte: SYSTEME, an: ['Noch nichts'] },
+  system: { name: 'system', titel: 'Was ist schon da?', art: 'radio', werte: SYSTEME, an: ['Weiß ich nicht'] },
   bedienung: { name: 'bedienung', titel: 'Worauf möchten Sie bedienen?', art: 'radio', werte: BEDIENUNG, an: ['Handy und Tablet'] },
 } as const;
 const schritte = [{ icon: 'house', name: 'Gebäude' }, { icon: 'sliders-horizontal', name: 'Wünsche' }, { icon: 'cpu', name: 'Technik' }, { icon: 'send', name: 'Anfrage' }];
@@ -32,9 +32,10 @@ const schritte = [{ icon: 'house', name: 'Gebäude' }, { icon: 'sliders-horizont
     </div>
     <div class="weiter"><button type="button" class="zurueck-s" hidden><Icon name="arrow-left" />Zurück</button><p class="stufe" aria-live="polite">Schritt 1 von 4</p><button type="button" class="btn vor"><span>Weiter</span><Icon name="arrow-right" /></button><button class="btn" type="submit" hidden><span>Anfrage senden</span><Icon name="arrow-right" /></button></div>
   </div>
-  <div class="summe dunkel"><p>Ihr Richtpreis</p><p class="betrag"><span class="von">0</span> bis <span class="bis">0</span> €</p><p class="vh" role="status"></p>
+  <div class="summe dunkel"><p>Ihr Richtpreis</p><p class="betrag"><span class="von">0</span> bis <span class="bis">0</span> €</p><p class="betrag gespraech" hidden>Preis nach Gespräch</p><p class="vh" role="status"></p>
     <div class="teile" aria-hidden="true"><i></i><i></i><i></i></div><ul class="legende"><li>Planung</li><li>Einrichtung</li><li>Oberfläche</li></ul>
-    <p class="klein">Gerechnet mit {SAETZE.stunde} € pro Stunde. Als Kleinunternehmen berechnen wir nach § 19 UStG keine Umsatzsteuer. Geräte und Arbeiten des Elektrobetriebs kommen dazu. Das genaue Angebot bekommen Sie nach dem Termin vor Ort.</p></div>
+    <p class="klein ohne" hidden>Ist noch keine Technik vorhanden, hängt der Aufwand stark von den Geräten und den Elektroarbeiten ab. Wir nennen Ihnen den Preis nach einem kurzen Gespräch.</p>
+    <p class="klein mit">Gerechnet mit {SAETZE.stunde} € pro Stunde. Anfahrt im Raum Stuttgart, Test, Einweisung und Korrekturen sind eingerechnet. Als Kleinunternehmen berechnen wir nach § 19 UStG keine Umsatzsteuer. Geräte und Arbeiten des Elektrobetriebs kommen dazu. Das genaue Angebot bekommen Sie nach dem Termin vor Ort.</p></div>
 </form></section>
 <style is:global>
   .preis{background:linear-gradient(170deg,#fdeae2,#ffe2c9);--chip:#f3c5b8;--chiph:#f7d5cb}[data-mode=dark] .preis{background:linear-gradient(170deg,#38203c,#4a2438);--chip:#5a3a5f;--chiph:#6c4a70}
@@ -64,7 +65,7 @@ const schritte = [{ icon: 'house', name: 'Gebäude' }, { icon: 'sliders-horizont
 </style>
 <script>
   import { $, $$, gsap, D } from '../scripts/util';
-  import { euro, richtpreis, type Auswahl } from '../lib/preise';
+  import { euro, preistext, richtpreis, type Auswahl } from '../lib/preise';
   const f = $<HTMLFormElement>('.rechner'), raeume = $<HTMLInputElement>('#raeume'), meldung = $('.meldung', f), senden = $<HTMLButtonElement>('button[type=submit]', f);
   // Ein Schritt nach dem anderen. Ohne JavaScript stehen alle untereinander.
   const schritte = $$('.schritt', f), stufen = $$('.stufen button', f), vor = $('.vor', f), zurueck = $('.zurueck-s', f), stufe = $('.stufe', f), frage = $('.frage', f), ergebnis = $<HTMLInputElement>('#ergebnis');
@@ -93,10 +94,12 @@ const schritte = [{ icon: 'house', name: 'Gebäude' }, { icon: 'sliders-horizont
   function rechnen(dauer = 0.5) {
     const a = auswahl(), p = richtpreis(a);
     raeume.labels![0].lastElementChild!.textContent = String(a.raeume);
+    // Ohne vorhandene Technik gibt es keinen Richtpreis
+    $$('.betrag:not(.gespraech),.teile,.legende,.mit', f).forEach(x => { x.hidden = p.offen; }); $$('.gespraech,.ohne', f).forEach(x => { x.hidden = !p.offen; });
     teile.forEach((x, i) => { x.style.flexGrow = String((Math.max(p.teile[i], 1) / p.summe) * 10); });
     gsap.to(gezeigt, { a: p.von, b: p.bis, duration: D(dauer), overwrite: true, onUpdate() { von.textContent = euro(gezeigt.a); bis.textContent = euro(gezeigt.b); } });
     // Vorgelesen wird erst das Ergebnis, nicht jede Zahl dazwischen
-    clearTimeout(warten); warten = window.setTimeout(() => { ansage.textContent = `Richtpreis ${euro(p.von)} bis ${euro(p.bis)} Euro`; }, 700);
+    clearTimeout(warten); warten = window.setTimeout(() => { ansage.textContent = p.offen ? 'Preis nach Gespräch' : `Richtpreis ${euro(p.von)} bis ${euro(p.bis)} Euro`; }, 700);
     return { a, p };
   }
   // Unterseiten verlinken mit passender Vorauswahl
@@ -121,7 +124,7 @@ const schritte = [{ icon: 'house', name: 'Gebäude' }, { icon: 'sliders-horizont
       location.href = '/danke/';
     } catch {
       // Nichts geht verloren: Die Anfrage lässt sich mit einem Tippen selbst verschicken
-      const inhalt = `Gebäude: ${a.gebaeude}\nRäume: ${a.raeume}\nSteuern: ${a.wuensche.join(', ') || 'noch offen'}\nVorhanden: ${a.system}\nBedienung: ${a.bedienung}\nRichtpreis: ${euro(p.von)} bis ${euro(p.bis)} €\n\n${text}\n\n${d.get('name')}`;
+      const inhalt = `Gebäude: ${a.gebaeude}\nRäume: ${a.raeume}\nSteuern: ${a.wuensche.join(', ') || 'noch offen'}\nVorhanden: ${a.system}\nBedienung: ${a.bedienung}\nRichtpreis: ${preistext(p)}\n\n${text}\n\n${d.get('name')}`;
       const link = Object.assign(document.createElement('a'), { href: `mailto:${f.dataset.mail}?subject=${encodeURIComponent('Anfrage über HausVisu')}&body=${encodeURIComponent(inhalt)}`, textContent: 'als E-Mail öffnen' });
       meldung.replaceChildren('Das Formular konnte Ihre Anfrage gerade nicht senden. Sie können sie fertig ausgefüllt ', link, '.'); meldung.hidden = false;
     } finally { senden.disabled = false; senden.firstElementChild!.textContent = 'Anfrage senden'; }
