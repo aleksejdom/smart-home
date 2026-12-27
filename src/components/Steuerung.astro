@@ -73,13 +73,13 @@ const arten = [{ m: 'licht', name: 'Licht', icon: 'lightbulb' }, { m: 'heizung',
   .strom{display:none}
   /* Tablet am Handy: Zimmer als Spalte neben dem Modell */
   [data-g=tablet] .dash{grid-template:auto auto minmax(0,1fr) auto auto/96px minmax(0,1fr)}[data-g=tablet] :is(.leiste,.gruss,.stellen,.szenen){grid-column:1/-1}
-  [data-g=tablet] .zimmer{grid-area:3/1;grid-template-columns:1fr}[data-g=tablet] .modell{grid-area:3/2;margin-inline:0 -11px}
-  [data-g=tablet] .wahl-z{min-height:44px;grid-template-columns:auto 1fr;justify-items:start;align-items:center;padding:0 8px;gap:6px}[data-g=tablet] .wahl-z .i{width:18px;height:18px}
+  [data-g=tablet] .zimmer{grid-area:3/1;grid-template-columns:1fr;grid-auto-rows:40px;align-content:center;gap:7px}[data-g=tablet] .zimmer>div{border-radius:14px}[data-g=tablet] .modell{grid-area:3/2;margin-inline:0 -11px}
+  [data-g=tablet] .wahl-z{min-height:0;height:100%;width:100%;grid-template-columns:auto 1fr;justify-items:start;align-items:center;padding:0 9px;gap:7px}[data-g=tablet] .wahl-z .i{width:18px;height:18px}
   @container(min-width:600px){
     [data-g=tablet] .dash{padding:16px 18px 18px;gap:12px;grid-template:auto auto minmax(0,1fr) 96px/184px minmax(0,1fr) 214px}
     [data-g=tablet] .gruss h3{font-size:34px}[data-g=tablet] .gruss>div{display:flex;align-items:baseline;gap:14px}[data-g=tablet] .gruss p{font-size:16px}
     [data-g=tablet] .modell{grid-area:3/2;margin:-12px -6px -6px;--quer:linear-gradient(90deg,#0000,#000 5% 95%,#0000);--hoch:linear-gradient(#0000,#000 9% 90%,#0000);-webkit-mask:var(--quer),var(--hoch);-webkit-mask-composite:source-in;mask:var(--quer) intersect,var(--hoch)}
-    [data-g=tablet] .zimmer{gap:9px}[data-g=tablet] .zimmer>div{grid-template-columns:minmax(0,1fr) 54px;border-radius:20px}
+    [data-g=tablet] .zimmer{gap:9px;grid-auto-rows:minmax(0,1fr);align-content:stretch}[data-g=tablet] .zimmer>div{grid-template-columns:minmax(0,1fr) 54px;border-radius:20px}
     [data-g=tablet] .wahl-z{grid-template:auto auto/auto 1fr;gap:0 11px;align-content:center;padding:0 0 0 14px;font-size:15px}[data-g=tablet] .wahl-z .i{grid-row:1/3;width:22px;height:22px}[data-g=tablet] .wahl-z small{display:block;font-size:13px;font-weight:400}
     [data-g=tablet] .schalter-z{display:grid;place-items:center}.schalter-z i{width:38px;height:22px;border-radius:11px;background:#ffffff38;padding:3px;transition:background .25s}.schalter-z i::before{content:"";display:block;width:16px;height:16px;border-radius:50%;background:#fff1ea;transition:transform .25s}
     .schalter-z[aria-checked=true] i{background:#ffd25e}.schalter-z[aria-checked=true] i::before{transform:translateX(16px);background:#2c1830}.zimmer>div:has([aria-pressed=true]) .schalter-z[aria-checked=true] i{background:#2c1830}.zimmer>div:has([aria-pressed=true]) .schalter-z[aria-checked=true] i::before{background:#ffd25e}.zimmer>div:has([aria-pressed=true]) .schalter-z[aria-checked=false] i{background:#2c183066}
