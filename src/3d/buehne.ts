@@ -64,7 +64,11 @@ export function buehne(el: HTMLElement, bauen: (c: Szene, T: Three) => void) {
       renderer.setPixelRatio(Math.min(devicePixelRatio, innerWidth < 700 ? 1.75 : 2));
       renderer.shadowMap.enabled = true;
       renderer.shadowMap.type = T.PCFShadowMap;
+      renderer.toneMapping = T.NeutralToneMapping;
       const neu = { renderer, scene: new T.Scene(), dirty: true } as Szene;
+      // Ein gedachter Raum mit Lichtflächen, der sich in Glas und Metall spiegelt
+      const umgebung = new T.PMREMGenerator(renderer);
+      neu.scene.environment = umgebung.fromScene(new T.RoomEnvironment(), 0.04).texture; umgebung.dispose();
       bauen(neu, T);
       renderer.domElement.setAttribute('aria-hidden', 'true');
       el.append(renderer.domElement);
@@ -94,6 +98,14 @@ export function buehne(el: HTMLElement, bauen: (c: Szene, T: Three) => void) {
     if (sichtbar && !begonnen) void start();
     else if (sichtbar && c && !bild) schleife();
   }, { rootMargin: '80px' }).observe(el);
+}
+
+/** Malt eine kleine Textur mit Canvas */
+export function textur(T: Three, b: number, h: number, malen: (x: CanvasRenderingContext2D) => void) {
+  const f = Object.assign(document.createElement('canvas'), { width: b, height: h });
+  malen(f.getContext('2d')!);
+  const t = new T.CanvasTexture(f); t.colorSpace = T.SRGBColorSpace; t.anisotropy = 4;
+  return t;
 }
 
 interface Ziehen {

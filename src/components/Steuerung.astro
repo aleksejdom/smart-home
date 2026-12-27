@@ -1,81 +1,127 @@
 ---
-// Bedienoberfläche zum Ausprobieren: Glaskacheln vor einem Abendhimmel, der mit dem Regler wandert
+// Dashboard zum Ausprobieren: läuft in einem Handy und lässt sich auf ein Tablet umschalten
 import Buehne from './Buehne.astro';
 import Icon from './Icon.astro';
 import reglerBild from '../assets/regler.webp';
-const arten = [{ m: 'heizung', name: 'Heizung', icon: 'thermometer' }, { m: 'licht', name: 'Licht', icon: 'lightbulb' }, { m: 'jalousie', name: 'Jalousien', icon: 'blinds' }];
+const arten = [{ m: 'heizung', name: 'Heizung', icon: 'thermometer', wert: '21,0°' }, { m: 'licht', name: 'Licht', icon: 'lightbulb', wert: '70 %' }, { m: 'jalousie', name: 'Jalousien', icon: 'blinds', wert: '45 %' }];
 ---
 <section class="abend pad steuerung" id="steuern">
-  <h2 class="gross steigt">Und jetzt Gerät für Gerät</h2>
-  <p class="lead">So fühlt sich eine Oberfläche von HausVisu an. Drehen, schieben, antippen. Alle Werte sind Beispiele.</p>
-  <div class="kacheln" data-staffel>
-    <div class="kachel glas grosser">
-      <div class="modi" role="group" aria-label="Was der Regler steuert">{arten.map((a, i) => <button type="button" data-m={a.m} aria-pressed={i === 0 ? 'true' : 'false'}><Icon name={a.icon} />{a.name}</button>)}</div>
-      <Buehne class="knauf k2" bild={reglerBild} alt="Großer Drehregler mit Leuchtstrichen"><p class="zahl" aria-hidden="true"><b>21,0°</b><span>angenehm</span></p></Buehne>
-      <label for="regler" class="vh">Wert des Reglers</label><input type="range" id="regler" min="0" max="1000" value="500" />
+  <div class="dazu">
+    <h2 class="gross steigt">So könnte Ihre Steuerung aussehen</h2>
+    <p class="lead">Probieren Sie es aus: Wählen Sie Heizung, Licht oder Jalousien und drehen Sie am Regler. Ihre eigene Oberfläche gestalten wir passend zu Ihren Räumen. Alle Werte sind Beispiele.</p>
+    <div class="geraete glas" role="group" aria-label="Ansicht wählen">
+      <button type="button" data-g="handy" aria-pressed="true"><Icon name="smartphone" />Handy</button><button type="button" data-g="tablet" aria-pressed="false"><Icon name="tablet" />Tablet</button>
     </div>
-    <div class="kachel glas leuchte" style="--v:.7"><label for="s-licht"><h3>Licht</h3></label>
-      <svg class="birne" viewBox="0 0 200 130" aria-hidden="true"><defs><linearGradient id="kegel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff3c4" /><stop offset="1" stop-color="#ffd25e" stop-opacity="0" /></linearGradient></defs><path class="kegel" d="M100 40-10 130h220z" fill="url(#kegel)" /><path d="M100 0v18" stroke="currentColor" stroke-width="3" /><path class="schirm" d="M62 46a38 30 0 0 1 76 0z" /></svg>
-      <input type="range" id="s-licht" min="0" max="100" value="70" /><output>70 %</output></div>
-    <div class="kachel glas" style="--j:.45"><label for="s-jal"><h3>Jalousien</h3></label>
-      <div class="fenster" aria-hidden="true"><div class="lamellen">{Array.from({ length: 9 }, () => <i></i>)}</div></div>
-      <input type="range" id="s-jal" min="0" max="100" value="45" /><output>45 % geschlossen</output></div>
-    <div class="kachel glas strom"><h3>Verbrauch heute</h3><p class="wert"><b>6,2</b> kWh</p><div class="saeulen" role="group" aria-label="Verbrauch je Tageszeit"></div></div>
-    <div class="kachel glas gehen"><h3>Haus verlassen</h3><p>Ein Tippen beim Gehen genügt.</p><button type="button" class="btn alles" aria-pressed="false"><span>Alles ausschalten</span><Icon name="power" /></button></div>
+  </div>
+  <div class="platz">
+    <div class="geraet" data-g="handy" role="group" aria-label="Beispiel für ein Dashboard">
+      <div class="schirm abend"><div class="dash">
+        <div class="leiste" aria-hidden="true"><span class="zeit">18:30</span><span><Icon name="signal" /><Icon name="wifi" /><Icon name="battery-full" /></span></div>
+        <div class="gruss"><h3>Wohnzimmer</h3><p class="lage"></p></div>
+        <div class="tasten" role="group" aria-label="Was der Regler steuert">{arten.map((a, i) =>
+          <button type="button" class="glas" data-m={a.m} aria-pressed={i === 0 ? 'true' : 'false'}><Icon name={a.icon} />
+            {a.m === 'heizung' && <svg class="bild" viewBox="0 0 120 70" aria-hidden="true"><path class="welle" d="M30 62c-12-14 12-22 0-40M60 62c-12-14 12-22 0-40M90 62c-12-14 12-22 0-40" /></svg>}
+            {a.m === 'licht' && <svg class="bild" viewBox="0 0 120 70" aria-hidden="true"><defs><linearGradient id="kegel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff3c4" /><stop offset="1" stop-color="#ffd25e" stop-opacity="0" /></linearGradient></defs><path class="kegel" d="M44 26 8 70h104L76 26z" fill="url(#kegel)" /><path d="M60 0v10" stroke="currentColor" stroke-width="2" /><path class="lampe" d="M38 27a22 18 0 0 1 44 0z" /></svg>}
+            {a.m === 'jalousie' && <span class="bild fenster" aria-hidden="true"><span class="lamellen">{Array.from({ length: 7 }, () => <i></i>)}</span></span>}
+            <span class="name">{a.name}</span><b>{a.wert}</b></button>)}</div>
+        <div class="glas drehen">
+          <Buehne class="k2" bild={reglerBild} alt="Drehregler mit Leuchtstrichen"><p class="zahl" aria-hidden="true"><b>21,0°</b><span>angenehm</span></p></Buehne>
+          <label for="regler" class="vh">Wert des Reglers</label><input type="range" id="regler" min="0" max="1000" value="500" />
+        </div>
+        <div class="glas strom"><h3>Verbrauch heute</h3><p class="wert"><b>6,2</b> kWh</p><div class="saeulen" role="group" aria-label="Verbrauch je Tageszeit"></div></div>
+        <button type="button" class="btn alles" aria-pressed="false"><span>Alles ausschalten</span><Icon name="power" /></button>
+      </div></div>
+    </div>
   </div>
 </section>
 <style is:global>
-  .steuerung{display:grid;gap:18px}
-  .kacheln{display:grid;gap:14px;margin-top:clamp(6px,2vw,32px)}
-  .kachel{border-radius:30px;padding:22px;display:flex;flex-direction:column;gap:8px;overflow:hidden;position:relative}
-  .kachel output{font-weight:500}
-  .grosser{align-items:center;gap:6px}.grosser>input{max-width:420px}
-  .modi{display:flex;max-width:100%;gap:4px;padding:4px;border-radius:26px;background:#1a0d1d73;z-index:2}
-  .modi button{min-height:46px;padding:0 clamp(8px,2.4vw,18px);border-radius:22px;display:flex;align-items:center;gap:7px;font-weight:500;font-size:clamp(13.5px,3.7vw,16px);transition:background .25s,color .25s}.modi .i{width:19px;height:19px}
-  .modi [aria-pressed=true]{background:linear-gradient(120deg,#ffd25e,#ffb98a);color:#2c1830}
-  @media(hover:hover){.modi [aria-pressed=false]:hover{background:#ffffff24}}
-  @media(max-width:350px),(min-width:1000px) and (max-width:1160px){.modi .i{display:none}}
-  .k2{aspect-ratio:1;width:100%;max-width:440px;margin:auto}
-  .leuchte::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(80% 70% at 50% 34%,#ffc45ecc,#ff8a5c55 55%,#0000 80%);opacity:calc(var(--v)*.75)}
-  .birne{width:min(100%,300px);margin:auto;height:150px;overflow:visible}.kegel{opacity:var(--v)}.schirm{fill:#fff1ea}
-  .fenster{flex:1;min-height:140px;border-radius:16px;background:radial-gradient(40% 46% at 68% 66%,#fff3c4,#ffd25e 30%,#0000 75%),linear-gradient(#7d4a86,#ff8f6b 60%,#ffd08a);overflow:hidden;box-shadow:inset 0 0 0 1px #fff1ea55}
-  .lamellen{height:100%;transform-origin:top;transform:scaleY(var(--j,.45));display:grid;gap:3px}.lamellen i{background:linear-gradient(#4b2a55,#321a3b)}
-  .saeulen{flex:1;min-height:140px;display:flex;align-items:flex-end;gap:5px}.saeulen button{flex:1;height:100%;display:flex;align-items:flex-end}
-  .saeulen i{display:block;width:100%;height:var(--h);border-radius:8px;background:linear-gradient(#ffd25e,#ff7a52 90%);opacity:.6;transition:opacity .2s}.saeulen button:is(:hover,:focus-visible,.akt) i{opacity:1}.wert b{font:400 44px/1 var(--fd)}
-  .gehen{justify-content:space-between}.alles{align-self:start}
-  @media(min-width:640px){.kacheln{grid-template-columns:repeat(2,1fr)}.gehen{grid-column:1/-1;flex-direction:row;align-items:center;flex-wrap:wrap;gap:12px 24px}.gehen .btn{align-self:center}}
-  @media(min-width:640px) and (max-width:999px){.grosser,.strom{grid-column:1/-1}}
-  @media(min-width:1000px){.kacheln{grid-template-columns:1.35fr 1fr 1fr}.grosser{grid-row:span 2;grid-column:1}.leuchte{grid-area:1/2;min-height:300px}.kachel:nth-child(3){grid-area:2/2}.strom{grid-area:1/3/3/4}}
+  .steuerung{display:grid;gap:26px}.dazu{display:grid;gap:18px;align-content:center;justify-items:start}
+  .geraete{display:flex;gap:4px;padding:4px;border-radius:27px}
+  .geraete button{min-height:46px;padding:0 20px;border-radius:23px;display:flex;align-items:center;gap:8px;font-weight:500;transition:background .25s,color .25s}
+  .geraete [aria-pressed=true]{background:linear-gradient(120deg,#ffd25e,#ffb98a);color:#2c1830}@media(hover:hover){.geraete [aria-pressed=false]:hover{background:#ffffff24}}
+  .platz{display:grid;place-items:center;margin-inline:-6px}
+  /* Gerät: Metallkante, schwarzer Rand, Schirm. Breite und Höhe wechseln beim Umschalten weich. */
+  .geraet{--gb:min(100%,318px);--gh:690px;--gr:50px;--rand:9px;width:var(--gb);height:var(--gh);padding:var(--rand);border-radius:var(--gr);position:relative;background:#0b050d;
+    box-shadow:inset 0 0 0 1.5px #000,0 0 0 2px #8d7a90,0 0 0 3.5px #e8d9d5,0 0 0 5px #6d5a72,0 50px 90px -30px #000c,0 24px 60px -34px #ffb98a80;transition:width .6s cubic-bezier(.3,.9,.3,1),height .6s cubic-bezier(.3,.9,.3,1),border-radius .6s}
+  .geraet::before,.geraet::after{content:"";position:absolute;background:linear-gradient(90deg,#6d5a72,#cbb9bd);width:4px;border-radius:3px;z-index:-1}
+  .geraet::before{right:-8px;top:150px;height:74px}.geraet::after{left:-8px;top:130px;height:46px;box-shadow:0 60px 0 #a08d9d}
+  .geraet[data-g=tablet]{--gb:100%;--gh:570px;--gr:32px;--rand:12px}
+  .geraet[data-g=tablet]::before{right:40px;top:-8px;width:52px;height:4px}.geraet[data-g=tablet]::after{display:none}
+  .schirm{height:100%;border-radius:calc(var(--gr) - var(--rand));overflow:hidden;container-type:inline-size;transition:border-radius .6s}
+  .dash{height:100%;padding:12px 11px 13px;display:grid;gap:9px;grid-template:auto auto auto minmax(0,1fr) auto auto/minmax(0,1fr);transition:opacity .18s}.wechselt .dash{opacity:0}
+  .leiste{display:flex;justify-content:space-between;align-items:center;padding:0 14px;font-size:14px;font-weight:600;line-height:22px;position:relative}.leiste span{display:flex;gap:5px}.leiste .i{width:16px;height:16px}
+  .leiste::after{content:"";position:absolute;left:50%;top:-2px;width:82px;height:24px;border-radius:12px;background:#000;translate:-50% 0}
+  [data-g=tablet] .leiste::after{width:9px;height:9px;top:-7px}
+  .gruss{padding:4px 5px 0}.gruss h3{font:400 27px/1.1 var(--fd)}.gruss p{font-size:14px}
+  .tasten{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+  .tasten button{border-radius:18px;padding:10px 9px;display:grid;justify-items:start;gap:1px;text-align:left;font-size:13px;line-height:1.3;position:relative;overflow:hidden;transition:background .25s,color .25s,transform .15s}
+  .tasten .i{width:20px;height:20px;margin-bottom:5px}.tasten b{font-weight:600;font-size:16px;white-space:nowrap}.tasten .bild{display:none}.tasten button:active{transform:scale(.97)}
+  .tasten [aria-pressed=true]{background:linear-gradient(140deg,#ffd25e,#ffb08a);color:#2c1830}
+  .drehen{border-radius:24px;padding:6px 14px 2px;display:grid;grid-template-rows:minmax(0,1fr) auto;justify-items:center}
+  .k2{height:100%;aspect-ratio:1;max-width:100%;container-type:inline-size}.k2 .zahl{color:#fff1ea;transform:none}.k2 .zahl b{font-size:19cqi}.k2 .zahl span{font-size:max(12px,6.4cqi)}
+  .strom{border-radius:20px;padding:10px 12px;display:grid;grid-template-columns:1fr auto;align-items:baseline;gap:4px 10px}.strom h3{font-size:15px}.wert{font-size:13px}.wert b{font:400 22px/1 var(--fd)}
+  .saeulen{grid-column:1/-1;height:46px;display:flex;align-items:flex-end;gap:5px}.saeulen button{flex:1;height:100%;display:flex;align-items:flex-end}
+  .saeulen i{display:block;width:100%;height:var(--h);border-radius:6px;background:linear-gradient(#ffd25e,#ff7a52 90%);opacity:.65;transition:opacity .2s}.saeulen button:is(:hover,:focus-visible,.akt) i{opacity:1}
+  .dash .alles{min-height:48px;width:100%;border-radius:18px}
+  .welle{fill:none;stroke:color-mix(in oklab,#7fd0c9,#ff7a52 calc(var(--warm)*1%));stroke-width:5;stroke-linecap:round}.tasten [aria-pressed=true] .welle{stroke:#a63c28}.kegel{opacity:var(--v,.7)}.lampe{fill:#fff1ea}
+  .fenster{border-radius:10px;background:radial-gradient(40% 46% at 68% 66%,#fff3c4,#ffd25e 30%,#0000 75%),linear-gradient(#7d4a86,#ff8f6b 60%,#ffd08a);overflow:hidden;box-shadow:inset 0 0 0 1px #fff1ea55}
+  .lamellen{height:100%;transform-origin:top;transform:scaleY(var(--j,.45));display:grid;gap:2px}.lamellen i{background:linear-gradient(#4b2a55,#321a3b)}
+  /* Tablet am Handy: Regler und Tasten nebeneinander */
+  [data-g=tablet] .dash{padding:12px;gap:10px;grid-template:auto auto minmax(0,1fr) auto auto/minmax(0,1.75fr) minmax(0,1fr)}
+  [data-g=tablet] :is(.leiste,.gruss,.strom,.alles){grid-column:1/-1}[data-g=tablet] .tasten{grid-template-columns:1fr;grid-area:3/2}[data-g=tablet] .drehen{grid-area:3/1}
+  [data-g=tablet] .tasten button{align-content:center;padding-inline:12px}
+  @container(min-width:600px){
+    [data-g=tablet] .dash{padding:18px 20px 20px;gap:14px;grid-template:auto auto minmax(0,1.15fr) minmax(0,1fr)/minmax(0,1.15fr) minmax(0,1.5fr)}
+    [data-g=tablet] .gruss{display:flex;align-items:baseline;gap:16px}[data-g=tablet] .gruss h3{font-size:36px}[data-g=tablet] .gruss p{font-size:16px}
+    [data-g=tablet] .drehen{grid-area:3/1/5/2;padding:18px 22px 10px}[data-g=tablet] .tasten{grid-area:3/2;grid-template-columns:repeat(3,1fr);gap:14px}
+    [data-g=tablet] .tasten button{border-radius:24px;padding:16px;align-content:stretch;grid-template-rows:auto minmax(0,1fr) auto auto;font-size:15px}[data-g=tablet] .tasten .bild{display:block;width:100%;height:calc(100% - 14px);min-height:0;margin-top:4px}[data-g=tablet] .tasten b{font-size:22px}
+    [data-g=tablet] .strom{grid-area:4/2;border-radius:24px;padding:16px 18px;grid-template-rows:auto minmax(0,1fr)}[data-g=tablet] .saeulen{height:100%;gap:10px}[data-g=tablet] .strom h3{font-size:18px}[data-g=tablet] .wert{font-size:16px}[data-g=tablet] .wert b{font-size:32px}
+    [data-g=tablet] .alles{grid-area:2/2;justify-self:end;width:auto}[data-g=tablet] .gruss{grid-area:2/1/3/3}
+  }
+  @media(min-width:640px){.geraet{--gb:340px;--gh:720px}.geraet[data-g=tablet]{--gh:560px}}
+  @media(min-width:1000px){.steuerung{grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:clamp(28px,4vw,72px);align-items:center}.steuerung .gross{font-size:clamp(38px,3.7vw,64px)}.platz{min-height:740px}.geraet[data-g=tablet]{--gb:min(100%,980px);--gh:620px}}
 </style>
 <script>
-  import { $, $$, gsap, D, de, druck, fuellen } from '../scripts/util';
+  import { $, $$, gsap, D, de, druck, fuellen, ruhig } from '../scripts/util';
   import { regler } from '../3d/regler';
   type Art = 'heizung' | 'licht' | 'jalousie';
-  const wurzel = $('.steuerung'), schieber = $<HTMLInputElement>('#regler'), licht = $<HTMLInputElement>('#s-licht'), jal = $<HTMLInputElement>('#s-jal');
-  const zahl = $('.k2 .zahl b'), wort = $('.k2 .zahl span'), modi = $$('.modi button', wurzel);
+  const wurzel = $('.steuerung'), geraet = $('.geraet', wurzel), schirm = $('.schirm', wurzel), schieber = $<HTMLInputElement>('#regler');
+  const zahl = $('.k2 .zahl b'), wort = $('.k2 .zahl span'), lage = $('.lage', wurzel), tasten = $$('.tasten button', wurzel);
   const v: Record<Art, number> = { heizung: 0.5, licht: 0.7, jalousie: 0.45 };
   let art: Art = 'heizung';
-  const setzen = (a: Art, p: number) => { v[a] = a === 'heizung' ? Math.round(p * 20) / 20 : p; malen(); };
-  const knauf = regler($('.k2', wurzel), p => { setzen(art, p); wach(); });
+  const setzen = (p: number) => { v[art] = art === 'heizung' ? Math.round(p * 20) / 20 : p; malen(); wach(); };
+  const knauf = regler($('.k2', wurzel), setzen);
 
   function malen() {
-    licht.value = String(v.licht * 100); jal.value = String(v.jalousie * 100); fuellen(licht); fuellen(jal);
-    licht.closest<HTMLElement>('.kachel')!.style.setProperty('--v', String(v.licht)); jal.closest<HTMLElement>('.kachel')!.style.setProperty('--j', String(v.jalousie));
     const L = Math.round(v.licht * 100), J = Math.round(v.jalousie * 100), grad = 16 + v.heizung * 10;
-    licht.nextElementSibling!.textContent = L ? L + ' %' : 'Aus';
-    jal.nextElementSibling!.textContent = J > 99 ? 'Geschlossen' : J < 1 ? 'Offen' : J + ' % geschlossen';
-    zahl.textContent = art === 'heizung' ? de(grad, 1) + '°' : (art === 'licht' ? L : J) + ' %';
-    wort.textContent = art === 'heizung' ? (grad < 19 ? 'sparsam' : grad <= 22 ? 'angenehm' : 'sehr warm')
-      : art === 'licht' ? (L < 1 ? 'aus' : L < 40 ? 'gemütlich' : L < 80 ? 'hell' : 'zum Arbeiten') : J < 1 ? 'offen' : 'geschlossen';
-    schieber.value = String(v[art] * 1000); fuellen(schieber); schieber.setAttribute('aria-valuetext', `${zahl.textContent} ${wort.textContent}`);
+    const text: Record<Art, [string, string]> = {
+      heizung: [de(grad, 1) + '°', grad < 19 ? 'sparsam' : grad <= 22 ? 'angenehm' : 'sehr warm'],
+      licht: [L ? L + ' %' : 'Aus', L < 1 ? 'Licht' : L < 40 ? 'gemütlich' : L < 80 ? 'hell' : 'zum Arbeiten'],
+      jalousie: [J > 99 ? 'Zu' : J < 1 ? 'Offen' : J + ' %', J > 0 && J < 100 ? 'geschlossen' : 'Jalousien'],
+    };
+    tasten.forEach(b => { b.lastElementChild!.textContent = text[b.dataset.m as Art][0]; });
+    [zahl.textContent, wort.textContent] = text[art];
+    lage.textContent = `${L ? 'Licht an' : 'Licht aus'}, Heizung ${text.heizung[1]}`;
+    schieber.value = String(v[art] * 1000); fuellen(schieber); schieber.setAttribute('aria-valuetext', text[art].join(' '));
     // Der Himmel hinter dem Glas antwortet auf Wärme und Drehung
-    wurzel.style.setProperty('--warm', String(Math.max(0, v.heizung - 0.35) * 150)); wurzel.style.setProperty('--drift', (v[art] - 0.5) * 16 + '%');
+    for (const e of [wurzel, schirm]) { e.style.setProperty('--warm', String(Math.max(0, v.heizung - 0.35) * 150)); e.style.setProperty('--drift', (v[art] - 0.5) * 16 + '%'); }
+    schirm.style.setProperty('--v', String(v.licht)); schirm.style.setProperty('--j', String(v.jalousie));
     knauf.setzen(v[art], art === 'heizung');
   }
-  schieber.oninput = () => { setzen(art, +schieber.value / 1000); wach(); };
-  licht.oninput = () => { setzen('licht', +licht.value / 100); wach(); };
-  jal.oninput = () => { setzen('jalousie', +jal.value / 100); wach(); };
-  modi.forEach(b => { b.onclick = () => { art = b.dataset.m as Art; modi.forEach(x => druck(x, x === b)); malen(); gsap.fromTo('.k2 .zahl', { opacity: 0 }, { opacity: 1, duration: D(0.4) }); }; });
+  schieber.oninput = () => setzen(+schieber.value / 1000);
+  tasten.forEach(b => { b.onclick = () => { art = b.dataset.m as Art; tasten.forEach(x => druck(x, x === b)); malen(); gsap.fromTo('.k2 .zahl', { opacity: 0 }, { opacity: 1, duration: D(0.4) }); }; });
+
+  // Handy oder Tablet: Inhalt kurz ausblenden, Rahmen wachsen lassen, neue Anordnung einblenden
+  const ansichten = $$('.geraete button', wurzel); let warten: number | undefined;
+  ansichten.forEach(b => {
+    b.onclick = () => {
+      ansichten.forEach(x => druck(x, x === b)); clearTimeout(warten);
+      geraet.classList.add('wechselt');
+      warten = window.setTimeout(() => { geraet.dataset.g = b.dataset.g!; warten = window.setTimeout(() => geraet.classList.remove('wechselt'), ruhig() ? 0 : 480); }, ruhig() ? 0 : 160);
+    };
+  });
+  const zeit = $('.zeit', wurzel), uhr = () => { zeit.textContent = new Date().toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' }); };
+  uhr(); setInterval(uhr, 20_000);
 
   const kwh = [0.4, 0.9, 1, 0.7, 1.7, 1.5], saeulen = $('.saeulen', wurzel), wert = $('.wert', wurzel);
   const zeitraum = (i: number) => `${i * 4} bis ${i * 4 + 4} Uhr`;
@@ -84,7 +130,7 @@ const arten = [{ m: 'heizung', name: 'Heizung', icon: 'thermometer' }, { m: 'lic
   alle.forEach((b, i) => { const s = () => { alle.forEach(x => x.classList.toggle('akt', x === b)); wert.innerHTML = `<b>${de(kwh[i], 1)}</b> kWh, ${zeitraum(i)}`; }; b.onpointerenter = b.onfocus = b.onclick = s; });
   saeulen.onpointerleave = () => { alle.forEach(x => x.classList.remove('akt')); wert.innerHTML = `<b>${de(kwh.reduce((a, b) => a + b), 1)}</b> kWh`; };
 
-  // Haus verlassen: alle Kacheln laufen gemeinsam herunter, ein zweites Tippen holt sie zurück
+  // Alles läuft gemeinsam herunter, ein zweites Tippen holt es zurück
   const aus = $('.alles', wurzel); let vorher: typeof v | null = null;
   function wach() { if (vorher) { vorher = null; druck(aus, false); aus.firstElementChild!.textContent = 'Alles ausschalten'; } }
   aus.onclick = () => {
