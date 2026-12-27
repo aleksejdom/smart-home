@@ -25,6 +25,10 @@ const vorlagen = [['familie', 'Familie'], ['beruf', 'Berufstätig'], ['buero', '
     <ul class="stufen-legende" aria-label="Die drei Stufen"><li><i data-s="2"></i><span><b>Warm</b>jemand ist da</span></li><li><i data-s="1"></i><span><b>Sparsam</b>etwas kühler</span></li><li><i data-s="0"></i><span><b>Kühl</b>niemand da</span></li></ul></div>
     </div>
     <div class="raster" role="group" aria-label="Wochenplan"></div>
+    <div class="plan-summe">
+      <p><span>Heizkosten im Jahr</span><b><span class="summe-euro">0</span> €</b></p>
+      <p class="summe-gut"><span><Icon name="piggy-bank" />Gespart im Jahr</span><b><span class="summe-spar">0</span> €</b></p>
+    </div>
     <p class="ergebnis" aria-live="polite"></p>
   </div>
   <details class="glas mehr">
@@ -61,8 +65,12 @@ const vorlagen = [['familie', 'Familie'], ['beruf', 'Berufstätig'], ['buero', '
   .vergleich i{height:14px;border-radius:7px;width:100%;--w:100%;background:linear-gradient(90deg,#ffd25e,#ff9a73) 0 0/var(--w) 100% no-repeat,#ffffff24}
   .annahme{font-weight:600}
   .spiel{display:grid;gap:clamp(18px,2vw,28px)}.spiel-kopf{display:grid;gap:8px}
+  .plan-summe{display:grid;grid-template-columns:1fr 1fr;gap:10px}.plan-summe p{display:grid;gap:4px;padding:14px 16px;border-radius:18px;background:#ffffff12;box-shadow:inset 0 0 0 1px #ffffff1f;font-size:13.5px;line-height:1.25}.plan-summe p>span{display:flex;align-items:center;gap:6px}.plan-summe .i{width:18px;height:18px}.plan-summe b{font:var(--fw) clamp(24px,2.4vw,32px)/1.1 var(--fd);font-variant-numeric:tabular-nums}.plan-summe .summe-gut{background:linear-gradient(150deg,#ffd25e,#ff9a73);color:#2a1220;box-shadow:none}
+  @media(min-width:900px){.plan-summe{grid-template-columns:repeat(2,minmax(0,260px))}}
   .plan-leiste{display:grid;gap:22px}.plan-gruppe{display:grid;gap:12px;align-content:start;min-width:0}
   .plan-schritt{display:flex;align-items:center;gap:10px;font-size:15px;font-weight:600;line-height:1.3}.plan-schritt b{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:13px;background:#ffffff24}
+  @media(max-width:899px){.spiel{gap:28px}.plan-leiste{gap:30px}.plan-gruppe{gap:14px}.stufen-legende{display:grid!important;grid-template-columns:repeat(3,auto);justify-content:space-between;gap:6px!important;font-size:12px!important}.stufen-legende li{gap:6px!important}.stufen-legende i{width:20px!important;height:20px!important;border-radius:7px!important}.stufen-legende b{font-size:14px}.spiel .ergebnis{margin-top:4px}}
+  @media(max-width:359px){.stufen-legende li{display:grid!important;grid-template-columns:auto;justify-items:start}}
   @media(max-width:420px){.vorlagen{flex-wrap:wrap!important}.vorlagen button{flex:1 1 40%!important}}
   @media(min-width:900px){.plan-leiste{grid-template-columns:auto 1fr;gap:clamp(40px,6vw,96px);padding:22px 26px;border-radius:24px;background:#ffffff0f;box-shadow:inset 0 0 0 1px #ffffff1a}.stufen-legende{gap:10px 30px!important;min-height:44px;align-items:center}}.spiel h3{font:var(--fw) clamp(24px,2.6vw,34px)/1.15 var(--fd)}
   .vorlagen{flex-wrap:nowrap;gap:6px}.vorlagen button{min-height:44px;padding:0 4px;font-size:14px;white-space:nowrap;flex:1;justify-content:center}
@@ -105,14 +113,14 @@ const vorlagen = [['familie', 'Familie'], ['beruf', 'Berufstätig'], ['buero', '
   const HEIZSPIEGEL: Record<string, number[][]> = { gas: [[127, 15.7], [123, 15.2]], oel: [[176, 16.5], [149, 14]], fern: [[96, 15.7], [103, 16.7]] }, WASSER = [24, 2.6], JE_GRAD = 0.06;
   const box = wurzel, flaeche = $<HTMLInputElement>('#flaeche'), kwh = $('.kwh', box), euro = $('.euro', box), balken = $$('.vergleich i', box), menge = $$('.vergleich b', box);
   const wert = (f: string) => $(`[data-f=${f}] [aria-pressed=true]`, box).dataset.w!, gezeigt = { kwh: 0, euro: 0, alles: 0, kosten: 0 }, sparKwh = $('.spar-kwh', box), sparGeld = $('.spar-euro', box);
-  let gesenkt = 0;
+  let gesenkt = 0; const summeEuro = $('.summe-euro', box), summeSpar = $('.summe-spar', box);
   const rechnen = () => {
     $('.bsp-grad', box).textContent = String(21 - +wert('grad')); const m2 = +flaeche.value, [v, e] = HEIZSPIEGEL[wert('quelle')][m2 > 150 ? 1 : 0], anteil = JE_GRAD * +wert('grad') * (gesenkt / 168), alles = (v - WASSER[0]) * m2;
     $('output', box).textContent = m2 + ' m²'; $('.annahme', box).textContent = `${m2} m², ${$('[data-f=quelle] [aria-pressed=true]', box).textContent}, ${wert('grad')} Grad kühler`; flaeche.setAttribute('aria-valuetext', m2 + ' Quadratmeter'); fuellen(flaeche);
     gsap.to(balken[1], { '--w': (1 - anteil) * 100 + '%', duration: D(0.5), overwrite: true });
     gsap.to(gezeigt, { kwh: alles * anteil, euro: (e - WASSER[1]) * m2 * anteil, alles, kosten: (e - WASSER[1]) * m2, duration: D(0.5), overwrite: true, onUpdate: () => {
       const spart = Math.round(gezeigt.kwh / 10) * 10, sparEuro = Math.round(gezeigt.euro / 5) * 5;
-      sparKwh.textContent = de(spart); sparGeld.textContent = de(sparEuro); kwh.textContent = de(Math.round(gezeigt.alles / 10) * 10 - spart); euro.textContent = de(Math.round(gezeigt.kosten / 5) * 5 - sparEuro);
+      sparKwh.textContent = de(spart); sparGeld.textContent = de(sparEuro); summeSpar.textContent = de(sparEuro); summeEuro.textContent = de(Math.round(gezeigt.kosten / 5) * 5 - sparEuro); kwh.textContent = de(Math.round(gezeigt.alles / 10) * 10 - spart); euro.textContent = de(Math.round(gezeigt.kosten / 5) * 5 - sparEuro);
       menge[0].textContent = de(Math.round(gezeigt.alles / 10) * 10) + ' kWh'; menge[1].textContent = de(Math.round(gezeigt.alles / 10) * 10 - Math.round(gezeigt.kwh / 10) * 10) + ' kWh';
     } });
   };

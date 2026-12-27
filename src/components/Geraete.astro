@@ -14,14 +14,20 @@ const geraete = [
 ---
 <section class="pad stapel technik abend" id="geraete">
   <div class="zwei"><h2 class="gross steigt">Systeme und Geräte, mit denen ich arbeite</h2><div><p class="lead">Sie müssen keine Technik vergleichen. Ich suche mit Ihnen die Hardware aus, die zu Ihrem Gebäude und Ihrem Budget passt.</p></div></div>
+  <div class="kachel-block">
+  <ul class="kacheln system-stapel" data-staffel>
+    {systeme.map((s, i) => <li class="glas system" style={`--i:${i}`}><span class="zeichen"><Icon name={s.icon} /></span><div><p class="art">{s.art}</p><h3>{s.name}</h3><p>{s.text}</p>{s.name === 'Home Assistant' && <Knopf href="#home-assistant" kurz>Für Altbau und Funk</Knopf>}</div></li>)}
+  </ul>
   <ul class="kacheln" data-staffel>
-    {systeme.map(s => <li class="glas system"><span class="zeichen"><Icon name={s.icon} /></span><div><p class="art">{s.art}</p><h3>{s.name}</h3><p>{s.text}</p>{s.name === 'Home Assistant' && <Knopf href="#home-assistant" kurz>Für Altbau und Funk</Knopf>}</div></li>)}
     {geraete.map(g => <li class="glas art-geraet"><span class="zeichen"><Icon name={g.icon} /></span><h3>{g.name}</h3></li>)}
     <li class="hilfe"><span class="zeichen gross-m dunkel-m"><Icon name="lightbulb" /></span><div><h3>Welche Hardware passt zu Ihnen?</h3><p>Ich prüfe, was schon vorhanden ist und was zueinander passt.<br />Sie bekommen eine Geräteliste mit Begründung.</p><Knopf href="/#anfrage">Geräteliste anfragen</Knopf></div></li>
   </ul>
+  </div>
 </section>
 <style is:global>
   .technik{background:radial-gradient(70% 80% at 0 0,#1d7c7d59,#0000 70%),radial-gradient(60% 80% at 100% 100%,#e2553d47,#0000 70%),#2a162e}
+  .kachel-block{display:grid;gap:14px}
+  @media(max-width:699px){.system-stapel{gap:14px}.system-stapel .system{position:sticky;top:calc(88px + var(--i)*16px);min-height:168px;background:linear-gradient(150deg,#2f3150,#48213f);backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:0 -10px 24px #1a0d1d80,inset 0 0 0 1px #ffffff26}}
   .kacheln{display:grid;grid-template-columns:1fr 1fr;gap:10px}.kacheln li{border-radius:24px;padding:18px;display:grid;gap:6px;align-content:start}
   .system{grid-column:1/-1}.system h3{font:var(--fw) clamp(26px,2.6vw,38px)/1.08 var(--fd);letter-spacing:-.03em;color:#ffd25e}.system{grid-template-columns:auto 1fr;gap:14px!important}.system .zeichen{margin:2px 0 0}.system>div{display:grid;gap:6px;justify-items:start}.system .btn{margin-top:8px;--b:#ffd25e;--bi:#2c1830;--bh:#fff;--bhi:#2c1830}.system .art{font-size:14px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;opacity:.85}
   .art-geraet{min-height:128px;align-content:space-between!important}.art-geraet h3{font-weight:500;font-size:17px;line-height:1.25;hyphens:auto}.art-geraet .zeichen{margin:0}
