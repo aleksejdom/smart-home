@@ -75,7 +75,7 @@ const foto = Object.values(import.meta.glob<{ default: ImageMetadata }>('../asse
   @media(min-width:900px){.fuss-in>.spalten{margin-top:clamp(30px,3.6vw,60px)}}
   @media(min-width:600px) and (max-width:899px){.spalten{grid-template-columns:1fr 1fr;column-gap:20px}.f-marke,.spalten nav{grid-column:1/-1}}
   @media(min-width:900px){.f-seiten .zug{white-space:nowrap}.spalten{grid-template-columns:1.1fr 1.4fr 1fr .8fr;gap:clamp(28px,4vw,64px);border-top:1px solid #fff1ea24;padding-top:34px;margin-top:14px}.spalten>*{padding:0;border:0}.f-teil h2{margin-bottom:10px}}
-  .wasserzeichen{display:block;width:100%;overflow:visible;margin-bottom:clamp(14px,3vw,44px);user-select:none;-webkit-user-select:none}
+  .f-ende{position:relative;z-index:1}.wasserzeichen{pointer-events:none;display:block;width:100%;overflow:visible;margin-bottom:clamp(14px,3vw,44px);user-select:none;-webkit-user-select:none}
   .wasserzeichen text{font:var(--fw) 270px/1 var(--fd);font-kerning:none;fill:#000;filter:url(#kontur)}
   @media(max-width:900px){.wasserzeichen text{filter:url(#kontur-dick)}}
   @media(max-width:900px){.fuss{padding-bottom:calc(86px + env(safe-area-inset-bottom))}}
@@ -97,24 +97,26 @@ const foto = Object.values(import.meta.glob<{ default: ImageMetadata }>('../asse
       e.preventDefault(); b.tabIndex = -1; ziel.tabIndex = 0; ziel.focus();
     };
   });
-  // Licht-Spiel: Mit der Maus (oder dem Tastaturfokus) brennt Licht nur im Fenster darunter. Danach bleibt alles aus, bis man neu startet.
-  const fuss = $('.fuss'), neu = $<HTMLButtonElement>('.licht-neu', fuss); let spielt = false, lauf = 0, maus: [number, number] | null = null;
+  // Licht-Spiel: Das Licht folgt der Maus (oder dem Tastaturfokus). Wo sie war, geht es aus und bleibt aus, bis man neu startet.
+  const fuss = $('.fuss'), neu = $<HTMLButtonElement>('.licht-neu', fuss); let spielt = false, lauf = 0, maus: [number, number] | null = null, unter: Element | null | undefined;
   const nurHier = (b?: Element | null) => fenster.forEach(x => druck(x, x === b));
+  // Das Licht wandert mit: Das verlassene Fenster geht aus, das neue an. Alle anderen bleiben, wie sie sind.
+  const wechseln = (b?: Element | null) => { if (unter && unter !== b) druck(unter, false); unter = b; if (b) druck(b, true); };
   const beginnen = () => { lauf++; if (spielt) return; spielt = true; neu.hidden = false; fuss.classList.add('spielt'); };
-  const enden = () => { if (!spielt) return; spielt = false; maus = null; unter = undefined; fuss.classList.remove('spielt'); nurHier(null); };
+  const enden = () => { if (!spielt) return; spielt = false; maus = null; fuss.classList.remove('spielt'); wechseln(null); unter = undefined; };
   const hier = (e: Event) => (e.target as Element).closest?.('button');
   // Nur echte Mausbewegung zählt. Rollt die Seite bloß unter dem ruhenden Zeiger durch, bleibt der Abend stehen.
-  let ort = '', unter: Element | null | undefined;
+  let ort = '';
   strasse.addEventListener('pointermove', e => {
     if (e.pointerType !== 'mouse') return;
     const jetzt = e.clientX + ' ' + e.clientY, bewegt = ort !== '' && jetzt !== ort; ort = jetzt;
     const b = hier(e); if (!spielt && (!bewegt || !b)) return;
-    beginnen(); maus = [e.clientX, e.clientY]; if (b !== unter) { unter = b; nurHier(b); }
+    beginnen(); maus = [e.clientX, e.clientY]; if (b !== unter) wechseln(b);
   });
   strasse.addEventListener('pointerleave', e => { ort = ''; if (e.pointerType === 'mouse' && !strasse.contains(document.activeElement)) enden(); });
   // Beim Scrollen wandert die Seite unter der Maus weiter, ohne dass der Browser es meldet
-  addEventListener('scroll', () => { if (!spielt || !maus) return; const e = document.elementFromPoint(maus[0], maus[1]); if (e && strasse.contains(e)) { unter = e.closest('button'); nurHier(unter); } else enden(); }, { passive: true });
-  strasse.addEventListener('focusin', e => { if (!(e.target as Element).matches(':focus-visible')) return; beginnen(); nurHier(e.target as Element); });
+  addEventListener('scroll', () => { if (!spielt || !maus) return; const e = document.elementFromPoint(maus[0], maus[1]); if (e && strasse.contains(e)) wechseln(e.closest('button')); else enden(); }, { passive: true });
+  strasse.addEventListener('focusin', e => { if (!(e.target as Element).matches(':focus-visible')) return; beginnen(); wechseln(e.target as Element); });
   strasse.addEventListener('focusout', e => { if (!strasse.contains(e.relatedTarget as Node) && !strasse.matches(':hover')) enden(); });
   // Der Abend: ein Teil der Fenster geht nacheinander an. Beginnt jemand zu spielen, bricht das ab.
   const abend = () => { const n = ++lauf; gsap.utils.shuffle([...fenster]).slice(0, fenster.length * 0.4).forEach((b, i) => gsap.delayedCall(D(i * 0.07), () => { if (n === lauf && !spielt) druck(b, true); })); };
