@@ -3,7 +3,7 @@
 // Zum Anpassen reicht meist die erste Zahl. Stand: Dezember 2026.
 // Alle Stunden sind Schätzungen vor dem ersten Projekt und sollen nach den ersten Aufträgen nachgezogen werden.
 export const SAETZE = {
-  stunde: 65,
+  stunde: 70,
   planung: { Wohnung: 4, Haus: 6, Unternehmen: 10 },
   // Kommt bei jedem Auftrag dazu: Anfahrt zählt zur Planung, der Rest zur Einrichtung
   rahmen: { anfahrt: 2, test: 2, einweisung: 1.5, korrekturen: 2 },
