@@ -128,3 +128,5 @@ input[type=range]:active::-webkit-slider-thumb{transform:scale(1.18)}
   @keyframes weg{to{filter:brightness(.6);transform:scale(.985)}}
   @keyframes aufgang{from{clip-path:circle(0 at 50% 100%)}to{clip-path:circle(150% at 50% 100%)}}
 }
+/* Flache Symbol-Marke: ein Stil für alle Abschnitte */
+.zeichen{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;margin-bottom:8px;color:#2c1830;background:#ffd25e;flex:none;transition:background .25s,color .25s}.zeichen.gross-m{width:96px;height:96px}.zeichen.gross-m .i{width:46px;height:46px;stroke-width:1.5}

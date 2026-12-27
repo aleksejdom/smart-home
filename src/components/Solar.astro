@@ -9,7 +9,7 @@ const ziele = [{ k: 'haus', icon: 'house', name: 'Haus' }, { k: 'speicher', icon
     <a class="link" href="/#anfrage">Für meine Anlage anfragen</a></div>
   <div class="glas solar-karte">
     <div class="wahl" role="group" aria-label="Tageszeit des Beispiels"><button type="button" data-t="mittag" aria-pressed="true"><Icon name="sun" />Mittag</button><button type="button" data-t="abend" aria-pressed="false"><Icon name="sunset" />Abend</button></div>
-    <p class="quelle-s"><span class="marke"><Icon name="solar-panel" /></span><span>Solaranlage liefert<b class="s-kw">4,2 kW</b></span></p>
+    <p class="quelle-s"><span class="zeichen"><Icon name="solar-panel" /></span><span>Solaranlage liefert<b class="s-kw">4,2 kW</b></span></p>
     <ul>{ziele.map(z => <li data-k={z.k}><Icon name={z.icon} /><span>{z.name}</span><b></b><i aria-hidden="true"><u></u></i></li>)}</ul>
     <p class="klein s-hinweis" aria-live="polite"></p>
   </div>
@@ -17,7 +17,7 @@ const ziele = [{ k: 'haus', icon: 'house', name: 'Haus' }, { k: 'speicher', icon
 <style is:global>
   .solar{background:radial-gradient(70% 90% at 0 0,#a8402f99,#0000 70%),radial-gradient(60% 90% at 100% 100%,#1d7c7d80,#0000 70%),#2c1830;align-items:center}.solar>div:first-child{justify-items:start}
   .solar-karte{border-radius:28px;padding:18px;display:grid!important;gap:16px;justify-items:stretch!important}
-  .quelle-s{display:flex;align-items:center;gap:14px}.quelle-s .marke{margin:0;flex:none}.quelle-s b{display:block;font:400 34px/1.05 var(--fd);color:#ffd25e;font-variant-numeric:tabular-nums}
+  .quelle-s{display:flex;align-items:center;gap:14px}.quelle-s .zeichen{margin:0;flex:none}.quelle-s b{display:block;font:400 34px/1.05 var(--fd);color:#ffd25e;font-variant-numeric:tabular-nums}
   .solar-karte ul{display:grid;gap:10px;width:100%}.solar-karte li{display:grid;grid-template-columns:22px 1fr auto;gap:6px 10px;align-items:center}.solar-karte li .i{width:22px;height:22px}.solar-karte li b{font-weight:500;font-variant-numeric:tabular-nums}
   .solar-karte li i{grid-column:1/-1;height:12px;border-radius:6px;background:#ffffff26;overflow:hidden}.solar-karte u{display:block;height:100%;width:0;border-radius:6px;background:linear-gradient(90deg,#ffd25e,#ff9a73);transition:width .7s cubic-bezier(.2,.8,.2,1)}
 </style>
