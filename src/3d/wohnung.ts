@@ -139,7 +139,7 @@ export function wohnung(el: HTMLElement, waehlen: (raum: number) => void) {
     const jalousien: { teil: Mesh; bild: typeof lamellenBild; hoch: number }[][] = RAEUME.map(() => []);
     const fenster = (raum: number, x: number, z: number, w: number, unten: number) => {
       const h = H - unten; if (unten) wand(x, z, w, 0.16, unten);
-      kiste(g, x, unten, z + 0.06, w, h - 0.05, 0.03, N.scheibe, 0.005); kiste(g, x, H - 0.07, z, w, 0.07, 0.16, M.weiss, 0.015); kiste(g, x + w / 2 - 0.02, unten, z + 0.04, 0.04, h - 0.05, 0.07, M.weiss, 0.01);
+      kiste(g, x + 0.01, unten + 0.012, z + 0.055, w - 0.02, h - 0.09, 0.03, N.scheibe, 0.005); kiste(g, x, H - 0.07, z, w, 0.07, 0.16, M.weiss, 0.015); kiste(g, x + w / 2 - 0.02, unten, z + 0.04, 0.04, h - 0.05, 0.07, M.weiss, 0.01);
       const bild = lamellenBild.clone(); bild.wrapT = T.RepeatWrapping; bild.needsUpdate = true;
       const form = new T.BoxGeometry(w - 0.04, 1, 0.035); form.translate(0, -0.5, 0);
       const teil = new T.Mesh(form, new T.MeshStandardMaterial({ map: bild, roughness: 0.7 })); teil.position.set(x + w / 2, H - 0.075, z + (z > 3 ? 0.12 : 0.13)); g.add(teil);
@@ -215,6 +215,8 @@ export function wohnung(el: HTMLElement, waehlen: (raum: number) => void) {
     // Rahmen um den gewählten Raum
     const rahmen: Group = new T.Group(), gelb = new T.MeshBasicMaterial({ color: '#ffd25e', toneMapped: false }), kanten = [0, 1, 2, 3].map(() => { const k = new T.Mesh(new T.BoxGeometry(1, 0.03, 1), gelb); rahmen.add(k); return k; }); g.add(rahmen);
     fertig();
+    // Glas wirft keinen Schatten und schreibt keine Tiefe, sonst flimmert es vor Rahmen und Jalousien
+    N.scheibe.depthWrite = false; g.traverse(o => { if ((o as Mesh).material === N.scheibe) { o.castShadow = false; o.receiveShadow = false; o.renderOrder = 4; } });
 
     // Filmische Belichtung: weichere Lichter, tiefere Schatten, Licht schräg von der Seite
     c.renderer.toneMapping = T.ACESFilmicToneMapping; c.renderer.toneMappingExposure = 1.05;
