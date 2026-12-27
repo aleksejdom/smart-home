@@ -25,7 +25,6 @@ const foto = Object.values(import.meta.glob<{ default: ImageMetadata }>('../asse
       <div><a class="zug" href="/impressum/">Impressum</a><a class="zug" href="/datenschutz/">Datenschutz</a></div>
     </div>
     <svg class="wasserzeichen" viewBox="0 0 1273 230" aria-hidden="true">
-      <defs><linearGradient id="kontur" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="1273" y2="0"><stop offset="0" stop-color="#ffd25e" /><stop offset="1" stop-color="#ff8a5c" /></linearGradient></defs>
       <text x="0" y="222">{SITE.name}</text></svg>
   </div>
 </footer>
@@ -46,7 +45,7 @@ const foto = Object.values(import.meta.glob<{ default: ImageMetadata }>('../asse
   @media(min-width:900px){.person{grid-template-columns:auto 1fr auto;align-items:center;padding:26px 32px;gap:28px}.portraet{width:132px;height:132px;aspect-ratio:1;border-radius:50%;object-position:46% 30%;box-shadow:0 0 0 4px #ffd25e,0 0 0 9px #ffd25e33}}
   .spalten{display:flex;flex-wrap:wrap;gap:20px clamp(28px,6vw,96px);align-items:start}.spalten :is(nav,div){display:grid;justify-items:start}.spalten address{padding:10px 0}
   .wasserzeichen{display:block;width:100%;overflow:visible;margin-bottom:clamp(14px,3vw,44px);user-select:none;-webkit-user-select:none}
-  .wasserzeichen text{font:400 290px/1 var(--fd);font-kerning:none;fill:none;stroke:url(#kontur);stroke-width:1.7;stroke-linejoin:round}
+  .wasserzeichen text{font:400 290px/1 var(--fd);font-kerning:none;fill:none;stroke:#644169;stroke-width:1.7;stroke-linejoin:round}
   @media(max-width:900px){.wasserzeichen text{stroke-width:3.4}}
   @media(max-width:900px){.fuss{padding-bottom:calc(86px + env(safe-area-inset-bottom))}}
 </style>

@@ -80,7 +80,7 @@ const schritte = [
   .schritte{position:sticky;top:min(54svh,540px);z-index:1;display:grid;background:var(--h1);margin:0 calc(var(--px)*-1);padding:0 var(--px)}
   .schritte li{grid-area:1/1;display:grid;align-content:start;justify-items:start;gap:9px;padding:14px 0 18px;opacity:0;visibility:hidden;transform:translateY(10px);transition:opacity .35s,transform .45s cubic-bezier(.2,.8,.2,1),visibility .35s}
   .schritte li.da{opacity:1;visibility:visible;transform:none}
-  .tageszeit{display:inline-flex;align-items:center;gap:8px;min-height:32px;padding:0 13px 0 10px;border-radius:16px;background:#ffd25e;color:#2c1830;font-size:15px;font-weight:500;font-variant-numeric:tabular-nums}.tageszeit .i{width:18px;height:18px}.tageszeit b{font-weight:600}
+  .tageszeit{display:inline-flex;align-items:center;gap:8px;min-height:32px;padding:0 13px 0 10px;border-radius:16px;background:#ffd25e;color:#2c1830;font-size:15px;font-weight:500;font-variant-numeric:tabular-nums}.tageszeit .i{width:18px;height:18px}.tageszeit{margin-bottom:8px}.tageszeit b{font-weight:600}
   .schritte h2{font:400 clamp(29px,4.2vw,64px)/1.03 var(--fd);letter-spacing:-.02em}.schritte li>p:last-child{max-width:27em}
   .strecken div{height:42svh}
   @media(prefers-reduced-motion:reduce){.schritte li{transition:none}}
