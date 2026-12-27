@@ -22,7 +22,7 @@ interface Props {
   versteckt?: boolean;
   mitte?: { name: string; href: string; icon: string };
 }
-const { titel, beschreibung, pfad, leistung, fragen, versteckt, mitte = { name: 'Haus', href: '/#haus', icon: 'house' } } = Astro.props;
+const { titel, beschreibung, pfad, leistung, fragen, versteckt, mitte = { name: 'Demo', href: '/#steuern', icon: 'smartphone' } } = Astro.props;
 const adresse = new URL(Astro.url.pathname, Astro.site).href;
 const start = new URL('/', Astro.site).href;
 const betrieb = `${start}#betrieb`;
