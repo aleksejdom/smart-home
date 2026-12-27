@@ -11,7 +11,7 @@ const arten = [{ m: 'licht', name: 'Licht', icon: 'lightbulb' }, { m: 'heizung',
 <section class="abend pad steuerung" id="steuern">
   <div class="dazu">
     <h2 class="gross steigt">So könnte Ihre Steuerung aussehen</h2>
-    <p class="lead">Probieren Sie es aus: Tippen Sie auf ein Zimmer und drehen Sie am Regler. Das Modell zeigt sofort, was sich ändert. Ihre eigene Oberfläche gestalten wir passend zu Ihren Räumen. Alle Werte sind Beispiele.</p>
+    <p class="lead">Probieren Sie es aus: Tippen Sie auf ein Zimmer und drehen Sie am Regler. Das Modell zeigt sofort, was sich ändert. Ihre eigene Oberfläche gestalte ich passend zu Ihren Räumen. Alle Werte sind Beispiele.</p>
     <a class="link" href="/#anfrage">Meine Oberfläche anfragen</a>
     <div class="geraete glas" role="group" aria-label="Ansicht wählen">
       <button type="button" data-g="handy" aria-pressed="true"><Icon name="smartphone" />Handy</button><button type="button" data-g="tablet" aria-pressed="false"><Icon name="tablet" />Tablet</button>
@@ -55,7 +55,7 @@ const arten = [{ m: 'licht', name: 'Licht', icon: 'lightbulb' }, { m: 'heizung',
   .leiste{display:flex;justify-content:space-between;align-items:center;padding:0 14px;font-size:14px;font-weight:600;line-height:22px;position:relative}.leiste span{display:flex;gap:5px}.leiste .i{width:16px;height:16px}
   .leiste::after{content:"";position:absolute;left:50%;top:-2px;width:82px;height:24px;border-radius:12px;background:#000;translate:-50% 0}
   [data-g=tablet] .leiste::after{width:9px;height:9px;top:-7px}
-  .gruss{padding:3px 5px 0;display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:50px}.gruss h3{font:400 23px/1.15 var(--fd);white-space:nowrap}.gruss p{font-size:13.5px}
+  .gruss{padding:3px 5px 0;display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:50px}.gruss h3{font:var(--fw) 23px/1.15 var(--fd);white-space:nowrap}.gruss p{font-size:13.5px}
   .zurueck{min-height:44px;padding:0 13px;border-radius:22px;display:flex;align-items:center;gap:6px;font-size:14px;font-weight:500;flex:none}.zurueck .i{width:17px;height:17px}
   .modell{min-height:0;margin-inline:-11px;-webkit-mask:linear-gradient(#0000,#000 9% 90%,#0000);mask:linear-gradient(#0000,#000 9% 90%,#0000)}
   .zimmer{display:grid;grid-template-columns:repeat(5,1fr);gap:5px}.zimmer>div{border-radius:16px;display:grid;overflow:hidden;transition:background .25s,color .25s}
@@ -86,7 +86,7 @@ const arten = [{ m: 'licht', name: 'Licht', icon: 'lightbulb' }, { m: 'heizung',
     [data-g=tablet] .stellen{grid-area:3/3;height:auto;grid-template:minmax(0,1fr) auto/minmax(0,1fr);gap:9px}[data-g=tablet] .tasten button{min-height:46px;font-size:15px}
     [data-g=tablet] .drehen{padding:10px 14px 2px;grid-template-rows:minmax(0,1fr) auto}[data-g=tablet] .drehen input{position:static;width:100%;height:40px;clip-path:none}
     [data-g=tablet] .szenen{grid-area:4/1/5/3;gap:10px}[data-g=tablet] .szenen button{border-radius:22px;font-size:15px;gap:6px}[data-g=tablet] .szenen .i{width:24px;height:24px}
-    [data-g=tablet] .strom{grid-area:4/3;border-radius:22px;padding:11px 14px;display:grid;grid-template:auto minmax(0,1fr)/1fr auto;align-items:baseline;gap:4px 8px}.strom h3{font-size:14px}.wert{font-size:13px;white-space:nowrap}.wert b{font:400 21px/1 var(--fd)}
+    [data-g=tablet] .strom{grid-area:4/3;border-radius:22px;padding:11px 14px;display:grid;grid-template:auto minmax(0,1fr)/1fr auto;align-items:baseline;gap:4px 8px}.strom h3{font-size:14px}.wert{font-size:13px;white-space:nowrap}.wert b{font:var(--fw) 21px/1 var(--fd)}
     .saeulen{grid-column:1/-1;height:100%;display:flex;align-items:flex-end;gap:5px}.saeulen button{flex:1;height:100%;display:flex;align-items:flex-end}
     .saeulen i{display:block;width:100%;height:var(--h);border-radius:6px;background:linear-gradient(#ffd25e,#ff7a52 90%);opacity:.65;transition:opacity .2s}.saeulen button:is(:hover,:focus-visible,.akt) i{opacity:1}
   }

@@ -28,7 +28,7 @@ const akt = (h: string) => (hier === h ? 'page' : undefined);
   [data-mode=light] .kopf{--glas:linear-gradient(140deg,#fffffff0,#fff3eccc)}[data-mode=dark] .kopf{--glas:linear-gradient(140deg,#4a2b50e6,#241029e6)}
   .kopf.fest .kopf-in{background:var(--glas);border-color:var(--glasrand);-webkit-backdrop-filter:blur(18px) saturate(1.5);backdrop-filter:blur(18px) saturate(1.5);box-shadow:0 18px 40px -26px #1a0d1dcc}
   @media(prefers-reduced-transparency:reduce){.kopf.fest .kopf-in{background:var(--glasvoll);backdrop-filter:none}}
-  .marke{font:400 28px var(--fd);text-decoration:none;margin-right:auto;min-height:44px;display:inline-flex;align-items:center}
+  .marke{font:var(--fw) 28px var(--fd);text-decoration:none;margin-right:auto;min-height:44px;display:inline-flex;align-items:center}
   .nav{display:flex;gap:26px}
   .rund{width:46px;height:46px;flex:none;display:inline-flex;align-items:center;justify-content:center;border-radius:50%;transition:background .2s}
   .rund:hover{background:var(--glaston)}
@@ -37,7 +37,7 @@ const akt = (h: string) => (hier === h ? 'page' : undefined);
   dialog{border:0;padding:0;color:inherit}dialog::backdrop{background:#0008}
   .menue{margin:0;width:100%;max-width:none;height:100dvh;max-height:none;background:linear-gradient(160deg,#ffd25e,#ffab84);color:#2c1830;padding:16px var(--px) 32px;overscroll-behavior:contain}
   .menue[open]{display:flex;flex-direction:column;justify-content:space-between;gap:20px}
-  .menue nav{display:grid;gap:4px}.menue nav a{font:400 clamp(32px,10vw,42px)/1.1 var(--fd);text-decoration:none;padding:8px 0;min-height:48px}
+  .menue nav{display:grid;gap:4px}.menue nav a{font:var(--fw) clamp(32px,10vw,42px)/1.1 var(--fd);text-decoration:none;padding:8px 0;min-height:48px}
   .menue [aria-current]{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.15em}
   .menue p a{min-height:44px;display:inline-flex;align-items:center}.zu{align-self:flex-end}
   html:has(.menue[open]){overflow:hidden}

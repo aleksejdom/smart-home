@@ -10,17 +10,17 @@ import Fragen from '../components/Fragen.astro';
 import Abschluss from '../components/Abschluss.astro';
 const beschreibung = 'Haussteuerung für Licht, Heizung und Jalousien im Raum Stuttgart. Ein Bildschirm, den die ganze Familie versteht. Mit Planung, Geräten und Richtpreis.';
 const fragen = [
-  { frage: 'Geht das auch in einem Haus, das schon steht?', antwort: 'Ja, oft Schritt für Schritt. Viele Geräte gibt es mit Funk, dann bleiben die Wände zu. Wo ohnehin renoviert wird, lohnt sich eine feste Leitung. Was bei Ihnen passt, sehen wir vor Ort.' },
+  { frage: 'Geht das auch in einem Haus, das schon steht?', antwort: 'Ja, oft Schritt für Schritt. Viele Geräte gibt es mit Funk, dann bleiben die Wände zu. Wo ohnehin renoviert wird, lohnt sich eine feste Leitung. Was bei Ihnen passt, sehe ich vor Ort.' },
   { frage: 'Kann ich das Licht noch ganz normal am Schalter bedienen?', antwort: 'Ja. Die Schalter bleiben und funktionieren wie gewohnt. Handy und Bildschirm kommen dazu.' },
-  { frage: 'Was passiert, wenn das Internet ausfällt?', antwort: 'Wir planen die Steuerung so, dass sie im Haus läuft. Licht, Heizung und Jalousien lassen sich dann weiter bedienen. Nur der Zugriff von unterwegs fehlt so lange.' },
-  { frage: 'Kann ich klein anfangen?', antwort: 'Ja. Sie können mit einem Raum oder nur mit der Heizung beginnen. Wir planen so, dass weitere Räume später dazukommen können.' },
+  { frage: 'Was passiert, wenn das Internet ausfällt?', antwort: 'Ich plane die Steuerung so, dass sie im Haus läuft. Licht, Heizung und Jalousien lassen sich dann weiter bedienen. Nur der Zugriff von unterwegs fehlt so lange.' },
+  { frage: 'Kann ich klein anfangen?', antwort: 'Ja. Sie können mit einem Raum oder nur mit der Heizung beginnen. Ich plane so, dass weitere Räume später dazukommen können.' },
   { frage: 'Was kostet eine Haussteuerung?', antwort: 'Der Preis hängt von Räumen, Wünschen und vorhandener Technik ab. Der Rechner auf der Startseite zeigt Ihnen den Richtpreis sofort, ohne dass Sie Ihre Daten angeben.' },
 ];
 ---
 <Basis titel="Haussteuerung für Licht, Heizung & Jalousien | HausVisu" beschreibung={beschreibung} pfad="Privathaus" leistung={{ name: 'Haussteuerung für Privathäuser', beschreibung }} fragen={fragen} mitte={{ name: 'Woche', href: '#woche', icon: 'calendar-days' }}>
   <section class="uheld hell">
     <div><Pfad name="Privathaus" /><Titel text="Haussteuerung, die Ihre ganze Familie versteht" />
-      <p class="lead">Mit einer Haussteuerung bedienen Sie Licht, Heizung und Jalousien an einer Stelle: am Handy, am Tablet oder am Bildschirm im Flur. Wir planen sie, richten sie ein und gestalten die Oberfläche. Im ganzen Raum Stuttgart.</p>
+      <p class="lead">Mit einer Haussteuerung bedienen Sie Licht, Heizung und Jalousien an einer Stelle: am Handy, am Tablet oder am Bildschirm im Flur. Ich plane sie, richte sie ein und gestalte die Oberfläche. Im ganzen Raum Stuttgart.</p>
       <div class="reihe"><Knopf href="/?gebaeude=Haus#preis">Preis berechnen</Knopf><a class="link" href="#alltag">Was sie im Alltag bringt</a></div></div>
     <Raumbild />
   </section>
@@ -33,15 +33,15 @@ const fragen = [
     </ul></section>
   <div id="woche"><Wochenplan titel="Wann muss es bei Ihnen warm sein?" vorlage="familie" /></div>
   <Ablauf titel="Vom ersten Gespräch bis zum ersten Tippen" schritte={[
-    { name: 'Sie erzählen', text: 'Was stört Sie heute, und was soll einfacher werden? Daraus machen wir eine kurze Liste.' },
-    { name: 'Wir kommen vorbei', text: 'Wir sehen uns Räume, Leitungen und vorhandene Geräte an.' },
+    { name: 'Sie erzählen', text: 'Was stört Sie heute, und was soll einfacher werden? Daraus mache ich eine kurze Liste.' },
+    { name: 'Ich komme vorbei', text: 'Ich sehe mir Räume, Leitungen und vorhandene Geräte an.' },
     { name: 'Sie sehen den Entwurf', text: 'Sie probieren Ihre Oberfläche aus, bevor etwas eingebaut wird.' },
-    { name: 'Wir richten ein', text: 'Ihr Elektrobetrieb baut ein, wir vernetzen und zeigen der Familie, wie es geht.' },
+    { name: 'Ich richte ein', text: 'Ihr Elektrobetrieb baut ein, ich vernetze und zeige der Familie, wie es geht.' },
   ]} />
   <Fragen titel="Fragen aus dem Wohnzimmer" fragen={fragen} />
   <Abschluss titel="Was würde das bei Ihnen kosten?" text="Wählen Sie Räume und Wünsche. Den Richtpreis sehen Sie sofort." href="/?gebaeude=Haus#preis" knopf="Preis berechnen" />
 </Basis>
 <style is:global>
   .momente{display:grid;gap:0 clamp(28px,5vw,80px)}.momente li{padding:20px 0;border-top:1.5px solid var(--linie);display:grid;gap:8px;align-content:start}
-  .momente h3{font:400 clamp(25px,2.5vw,36px)/1.12 var(--fd);letter-spacing:-.01em}@media(min-width:760px){.momente{grid-template-columns:1fr 1fr}.momente li{padding:28px 0 40px}}
+  .momente h3{font:var(--fw) clamp(25px,2.5vw,36px)/1.12 var(--fd);letter-spacing:-.01em}@media(min-width:760px){.momente{grid-template-columns:1fr 1fr}.momente li{padding:28px 0 40px}}
 </style>

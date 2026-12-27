@@ -12,8 +12,8 @@ const beschreibung = 'Gebäudeautomation für Büro, Lager und Verkauf im Raum S
 const fragen = [
   { frage: 'Was ist Gebäudeautomation?', antwort: 'Gebäudeautomation heißt, dass Heizung, Lüftung, Licht und Sonnenschutz aufeinander abgestimmt laufen. Fühler melden, was gerade los ist. Die Steuerung reagiert darauf, und eine Oberfläche zeigt alles an einer Stelle.' },
   { frage: 'Ist Gebäudeautomation für Unternehmen Pflicht?', antwort: 'Für Nichtwohngebäude mit Heizungs- oder Klimaanlagen über 70 kW ja, und zwar bis zum 31. Dezember 2029. Das gilt, soweit es technisch möglich und wirtschaftlich vertretbar ist. So steht es in § 56 des Gebäudemodernisierungsgesetzes.' },
-  { frage: 'Muss der Betrieb während der Umstellung schließen?', antwort: 'In der Regel nicht. Wir gehen Bereich für Bereich vor und legen die Termine mit Ihnen und Ihrem Elektrobetrieb fest.' },
-  { frage: 'Können wir vorhandene Technik weiter nutzen?', antwort: 'Oft ja. Beim Termin vor Ort nehmen wir auf, was vorhanden ist und welche Anschlüsse es hat. Danach wissen Sie, was bleibt und was ersetzt werden sollte.' },
+  { frage: 'Muss der Betrieb während der Umstellung schließen?', antwort: 'In der Regel nicht. Ich gehe Bereich für Bereich vor und lege die Termine mit Ihnen und Ihrem Elektrobetrieb fest.' },
+  { frage: 'Können wir vorhandene Technik weiter nutzen?', antwort: 'Oft ja. Beim Termin vor Ort nehme ich auf, was vorhanden ist und welche Anschlüsse es hat. Danach wissen Sie, was bleibt und was ersetzt werden sollte.' },
   { frage: 'Wer sieht die Daten?', antwort: 'Nur wer von Ihnen einen Zugang bekommt. Sie legen fest, ob jemand nur ansehen oder auch schalten darf.' },
 ];
 ---
@@ -32,11 +32,11 @@ const fragen = [
       <tr><th scope="row">Verbrauch</th><td data-s="Heute oft">Kommt einmal im Jahr als Summe.</td><td data-s="Danach">Steht je Bereich und Tag auf dem Bildschirm.</td></tr>
       <tr><th scope="row">Störung</th><td data-s="Heute oft">Fällt auf, wenn sich jemand beschwert.</td><td data-s="Danach">Kommt als Meldung aufs Handy.</td></tr>
     </tbody></table></section>
-  <Ablauf titel="Wir machen Schritt für Schritt mit" schritte={[
-    { name: 'Bestand aufnehmen', text: 'Wir gehen mit Ihnen durch das Gebäude und erfassen Anlagen, Zähler und Arbeitszeiten.' },
+  <Ablauf titel="Ich begleite Sie Schritt für Schritt" schritte={[
+    { name: 'Bestand aufnehmen', text: 'Ich gehe mit Ihnen durch das Gebäude und erfasse Anlagen, Zähler und Arbeitszeiten.' },
     { name: 'Energieplan', text: 'Sie bekommen eine Liste: was läuft wann, und was lässt sich absenken oder abschalten.' },
-    { name: 'Abstimmen', text: 'Wir klären Geräte, Pläne und Termine direkt mit Ihrem Elektrobetrieb.' },
-    { name: 'Einrichten', text: 'Bereich für Bereich geht in Betrieb. Danach zeigen wir Ihrem Team die Bedienung.' },
+    { name: 'Abstimmen', text: 'Ich kläre Geräte, Pläne und Termine direkt mit Ihrem Elektrobetrieb.' },
+    { name: 'Einrichten', text: 'Bereich für Bereich geht in Betrieb. Danach zeige ich Ihrem Team die Bedienung.' },
   ]} />
   <Fragen titel="Was Betriebe vorher klären möchten" fragen={fragen} />
   <Abschluss titel="Womit müssen Sie rechnen?" text="Der Rechner nennt einen Richtpreis für Planung, Einrichtung und Oberfläche. Ohne Anmeldung." href="/?gebaeude=Unternehmen#preis" knopf="Preis berechnen" />

@@ -40,12 +40,12 @@ const foto = Object.values(import.meta.glob<{ default: ImageMetadata }>('../asse
   .fuss-in{grid-row:2;border-top:6px solid #4a2b50;padding-top:clamp(28px,4vw,56px);padding-bottom:0;display:grid;gap:26px}
   .person{border-radius:30px;padding:16px 16px 26px;display:grid;gap:24px;--b:#ffd25e;--bi:#2c1830;--bh:#fff;--bhi:#2c1830;--glas:linear-gradient(140deg,#4a2b50b8,#2410298c);--glasrand:#fff1ea3d}
   /* Am Handy liegt das Foto quer über dem Text, ab Tablet rund daneben */
-  .portraet{width:100%;height:auto;aspect-ratio:16/10;border-radius:18px;object-fit:cover;object-position:50% 30%;display:grid;place-items:center;background:linear-gradient(145deg,#ffd25e,#ff8a5c);color:#2c1830;font:400 34px/1 var(--fd)}
-  .person h2{font:600 clamp(24px,2.4vw,32px)/1.15 var(--fb);letter-spacing:-.02em;margin-bottom:12px}.person p{font-size:15px;line-height:1.5}.person .reihe{gap:16px 24px}.person>div{padding-inline:4px}
+  .portraet{width:100%;height:auto;aspect-ratio:16/10;border-radius:18px;object-fit:cover;object-position:50% 30%;display:grid;place-items:center;background:linear-gradient(145deg,#ffd25e,#ff8a5c);color:#2c1830;font:var(--fw) 34px/1 var(--fd)}
+  .person h2{font:var(--fw) clamp(24px,2.4vw,32px)/1.15 var(--fd);letter-spacing:-.02em;margin-bottom:12px}.person p{font-size:15px;line-height:1.5}.person .reihe{gap:16px 24px}.person>div{padding-inline:4px}
   @media(min-width:900px){.person{grid-template-columns:auto 1fr auto;align-items:center;padding:26px 32px;gap:28px}.portraet{width:132px;height:132px;aspect-ratio:1;border-radius:50%;object-position:46% 30%;box-shadow:0 0 0 4px #ffd25e,0 0 0 9px #ffd25e33}}
   .spalten{display:flex;flex-wrap:wrap;gap:20px clamp(28px,6vw,96px);align-items:start}.spalten :is(nav,div){display:grid;justify-items:start}.spalten address{padding:10px 0}
   .wasserzeichen{display:block;width:100%;overflow:visible;margin-bottom:clamp(14px,3vw,44px);user-select:none;-webkit-user-select:none}
-  .wasserzeichen text{font:400 290px/1 var(--fd);font-kerning:none;fill:none;stroke:#644169;stroke-width:1.7;stroke-linejoin:round}
+  .wasserzeichen text{font:var(--fw) 290px/1 var(--fd);font-kerning:none;fill:none;stroke:#644169;stroke-width:1.7;stroke-linejoin:round}
   @media(max-width:900px){.wasserzeichen text{stroke-width:3.4}}
   @media(max-width:900px){.fuss{padding-bottom:calc(86px + env(safe-area-inset-bottom))}}
 </style>

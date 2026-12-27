@@ -4,13 +4,13 @@ const leistungen = [
   { icon: 'cable', name: 'Geräte vernetzen', text: 'Licht, Heizung, Jalousien und Zähler laufen in einer Oberfläche zusammen. Elektroarbeiten übernimmt ein Elektrofachbetrieb.' },
   { icon: 'layout-dashboard', name: 'Oberfläche gestalten', text: 'Ein Bildschirm für alles, gezeichnet nach Ihrem Grundriss. Für Handy, Tablet und Wandbildschirm.' },
   { icon: 'gauge', name: 'Energieplan erstellen', text: 'Sie sehen, wo Energie verbraucht wird. Daraus entsteht ein Plan, was sich wann absenken oder ausschalten lässt.' },
-  { icon: 'clipboard-list', name: 'Planen und beraten', text: 'Wir klären, was Sie wirklich brauchen, und planen Schritt für Schritt. Auch im bewohnten Haus.' },
-  { icon: 'lightbulb', name: 'Geräte aussuchen', text: 'Wir wählen Geräte, die zueinander passen, und erklären, warum. Mit KNX, Gira X1 und Home Assistant.' },
-  { icon: 'wrench', name: 'Mit dem Elektrobetrieb abstimmen', text: 'Ihr Elektrobetrieb bekommt klare Pläne von uns. Sie müssen nichts übersetzen.' },
+  { icon: 'clipboard-list', name: 'Planen und beraten', text: 'Ich kläre, was Sie wirklich brauchen, und plane Schritt für Schritt. Auch im bewohnten Haus.' },
+  { icon: 'lightbulb', name: 'Geräte aussuchen', text: 'Ich wähle Geräte, die zueinander passen, und erkläre, warum. Mit KNX, Gira X1 und Home Assistant.' },
+  { icon: 'wrench', name: 'Mit dem Elektrobetrieb abstimmen', text: 'Ihr Elektrobetrieb bekommt klare Pläne von mir. Sie müssen nichts übersetzen.' },
 ];
 ---
 <section class="pad gelb leistungen" id="leistungen">
-  <h2 class="gross steigt">Ihr Elektriker verlegt die Kabel, wir machen das Haus bedienbar</h2>
+  <h2 class="gross steigt">Ihr Elektriker verlegt die Kabel, ich mache das Haus bedienbar</h2>
   <div class="schau">
     <div class="schau-bild" aria-hidden="true">{leistungen.map((l, i) => <span class={i === 0 ? 'akt' : ''}><Icon name={l.icon} /></span>)}</div>
     <button type="button" class="pfeil" data-w="-1" aria-label="Vorherige Leistung"><Icon name="arrow-left" /></button><p aria-hidden="true">{leistungen[0].name}</p><button type="button" class="pfeil" data-w="1" aria-label="Nächste Leistung"><Icon name="arrow-right" /></button>

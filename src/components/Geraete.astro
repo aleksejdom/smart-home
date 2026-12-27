@@ -3,9 +3,9 @@
 import Icon from './Icon.astro';
 import Knopf from './Knopf.astro';
 const systeme = [
-  { name: 'KNX', art: 'Standard', text: 'Über KNX sprechen Geräte verschiedener Hersteller miteinander.' },
-  { name: 'Gira X1', art: 'Server', text: 'Macht aus KNX eine Bedienung für Handy und Bildschirm.' },
-  { name: 'Home Assistant', art: 'Software', text: 'Bringt Geräte unterschiedlicher Art auf eine gemeinsame Oberfläche.' },
+  { icon: 'network', name: 'KNX', art: 'Standard', text: 'Über KNX sprechen Geräte verschiedener Hersteller miteinander.' },
+  { icon: 'server', name: 'Gira X1', art: 'Server', text: 'Macht aus KNX eine Bedienung für Handy und Bildschirm.' },
+  { icon: 'house-wifi', name: 'Home Assistant', art: 'Software', text: 'Bringt Geräte unterschiedlicher Art auf eine gemeinsame Oberfläche.' },
 ];
 const geraete = [
   { icon: 'toggle-right', name: 'Taster und Schalter' }, { icon: 'thermometer', name: 'Heizungsregler' }, { icon: 'blinds', name: 'Jalousien' },
@@ -13,19 +13,19 @@ const geraete = [
 ];
 ---
 <section class="pad stapel technik abend" id="geraete">
-  <div class="zwei"><h2 class="gross steigt">Systeme und Geräte, mit denen wir arbeiten</h2><div><p class="lead">Sie müssen keine Technik vergleichen. Wir suchen mit Ihnen die Hardware aus, die zu Ihrem Gebäude und Ihrem Budget passt.</p></div></div>
+  <div class="zwei"><h2 class="gross steigt">Systeme und Geräte, mit denen ich arbeite</h2><div><p class="lead">Sie müssen keine Technik vergleichen. Ich suche mit Ihnen die Hardware aus, die zu Ihrem Gebäude und Ihrem Budget passt.</p></div></div>
   <ul class="kacheln" data-staffel>
-    {systeme.map(s => <li class="glas system"><p class="art">{s.art}</p><h3>{s.name}</h3><p>{s.text}</p>{s.name === 'Home Assistant' && <a class="link" href="#home-assistant">Für Altbau und Funk</a>}</li>)}
+    {systeme.map(s => <li class="glas system"><span class="zeichen"><Icon name={s.icon} /></span><div><p class="art">{s.art}</p><h3>{s.name}</h3><p>{s.text}</p>{s.name === 'Home Assistant' && <Knopf href="#home-assistant" kurz>Für Altbau und Funk</Knopf>}</div></li>)}
     {geraete.map(g => <li class="glas art-geraet"><span class="zeichen"><Icon name={g.icon} /></span><h3>{g.name}</h3></li>)}
-    <li class="hilfe"><span class="zeichen gross-m dunkel-m"><Icon name="lightbulb" /></span><div><h3>Welche Hardware passt zu Ihnen?</h3><p>Wir prüfen, was schon vorhanden ist und was zueinander passt. Sie bekommen eine Geräteliste mit Begründung.</p><Knopf href="/#anfrage">Geräte auswählen</Knopf></div></li>
+    <li class="hilfe"><span class="zeichen gross-m dunkel-m"><Icon name="lightbulb" /></span><div><h3>Welche Hardware passt zu Ihnen?</h3><p>Ich prüfe, was schon vorhanden ist und was zueinander passt. Sie bekommen eine Geräteliste mit Begründung.</p><Knopf href="/#anfrage">Geräte auswählen</Knopf></div></li>
   </ul>
 </section>
 <style is:global>
   .technik{background:radial-gradient(70% 80% at 0 0,#1d7c7d59,#0000 70%),radial-gradient(60% 80% at 100% 100%,#e2553d47,#0000 70%),#2a162e}
   .kacheln{display:grid;grid-template-columns:1fr 1fr;gap:10px}.kacheln li{border-radius:24px;padding:18px;display:grid;gap:6px;align-content:start}
-  .system{grid-column:1/-1}.system h3{font:400 clamp(30px,3.4vw,44px)/1.05 var(--fd);letter-spacing:-.02em;color:#ffd25e}.system .art{font-size:14px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;opacity:.85}
+  .system{grid-column:1/-1}.system h3{font:var(--fw) clamp(26px,2.6vw,38px)/1.08 var(--fd);letter-spacing:-.03em;color:#ffd25e}.system{grid-template-columns:auto 1fr;gap:14px!important}.system .zeichen{margin:2px 0 0}.system>div{display:grid;gap:6px;justify-items:start}.system .btn{margin-top:8px;--b:#ffd25e;--bi:#2c1830;--bh:#fff;--bhi:#2c1830}.system .art{font-size:14px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;opacity:.85}
   .art-geraet{min-height:128px;align-content:space-between!important}.art-geraet h3{font-weight:500;font-size:17px;line-height:1.25;hyphens:auto}.art-geraet .zeichen{margin:0}
-  .hilfe{grid-column:1/-1;background:linear-gradient(150deg,#ffd25e,#ffb98a);color:#2c1830;--b:#2c1830;--bi:#fff;--bh:#fff;--bhi:#2c1830;grid-template-columns:auto 1fr;gap:16px!important;align-items:start}.zeichen.dunkel-m{background:#2c1830;color:#ffd25e;margin:0}.hilfe>div{display:grid;gap:10px;justify-items:start}.hilfe h3{font:400 26px/1.12 var(--fd)}
+  .hilfe{grid-column:1/-1;background:linear-gradient(150deg,#ffd25e,#ffb98a);color:#2c1830;--b:#2c1830;--bi:#fff;--bh:#fff;--bhi:#2c1830;grid-template-columns:auto 1fr;gap:16px!important;align-items:start}.zeichen.dunkel-m{background:#2c1830;color:#ffd25e;margin:0}.hilfe>div{display:grid;gap:10px;justify-items:start}.hilfe h3{font:var(--fw) 26px/1.12 var(--fd)}
   @media(min-width:700px){.kacheln{grid-template-columns:repeat(6,1fr);gap:14px}.system{grid-column:span 2}.art-geraet{grid-column:span 1}.hilfe{padding:26px!important;align-items:center}}
   @media(min-width:700px) and (max-width:1099px){.art-geraet{grid-column:span 2}}
 </style>

@@ -11,7 +11,7 @@ const beschreibung = 'KNX Visualisierung einfach erklärt: So wird aus Ihrer KNX
 const fragen = [
   { frage: 'Was ist eine KNX Visualisierung?', antwort: 'Eine KNX Visualisierung ist eine Oberfläche für Handy, Tablet oder Wandbildschirm. Sie zeigt, was die KNX-Geräte im Gebäude melden, und schickt Ihre Befehle an sie zurück.' },
   { frage: 'Was brauche ich dafür?', antwort: 'Eine KNX-Anlage, ihre Projektdatei aus der KNX-Software ETS und ein Gerät, auf dem die Oberfläche läuft. Das kann ein Gira X1 sein oder ein kleiner Rechner mit Home Assistant und einer Schnittstelle zwischen KNX und Netzwerk.' },
-  { frage: 'Was ist, wenn ich die Projektdatei nicht habe?', antwort: 'Fragen Sie zuerst den Betrieb, der die Anlage eingerichtet hat. Ohne die Datei lässt sich die Anlage oft trotzdem erfassen, das dauert aber deutlich länger. Wir sehen uns das vor Ort an.' },
+  { frage: 'Was ist, wenn ich die Projektdatei nicht habe?', antwort: 'Fragen Sie zuerst den Betrieb, der die Anlage eingerichtet hat. Ohne die Datei lässt sich die Anlage oft trotzdem erfassen, das dauert aber deutlich länger. Ich sehe mir das vor Ort an.' },
   { frage: 'Kann ich Gira X1 und Home Assistant zusammen nutzen?', antwort: 'Ja. Beide können an derselben KNX-Leitung hängen. Der X1 kann zum Beispiel die tägliche Bedienung übernehmen und Home Assistant Geräte dazuholen, die kein KNX sprechen.' },
   { frage: 'Funktioniert das Haus ohne die Visualisierung weiter?', antwort: 'Ja. Bei KNX sprechen die Geräte direkt miteinander. Fällt der Bildschirm aus, schalten die Taster an der Wand weiter.' },
 ];
@@ -36,10 +36,10 @@ const fragen = [
     </tbody></table>
     <p class="klein">Quellen: <a href="https://partner.gira.com/en/systeme/knx-system/knx-produkte/server/x1.html" target="_blank" rel="noopener">Gira zum X1</a> und <a href="https://www.home-assistant.io/integrations/knx" target="_blank" rel="noopener">Home Assistant zu KNX</a>, Stand Dezember 2026. HausVisu ist von beiden unabhängig.</p></section>
   <Ablauf titel="Von der Projektdatei zur Oberfläche" schritte={[
-    { name: 'Datei lesen', text: 'Aus der Projektdatei sehen wir, welche Geräte es gibt und wie sie heißen.' },
-    { name: 'Räume ordnen', text: 'Wir sortieren alles nach Räumen und lassen weg, was niemand braucht.' },
+    { name: 'Datei lesen', text: 'Aus der Projektdatei sehe ich, welche Geräte es gibt und wie sie heißen.' },
+    { name: 'Räume ordnen', text: 'Ich sortiere alles nach Räumen und lasse weg, was niemand braucht.' },
     { name: 'Oberfläche zeichnen', text: 'Sie probieren den Entwurf am Handy aus und sagen, was fehlt.' },
-    { name: 'Verbinden und prüfen', text: 'Vor Ort testen wir jeden Knopf am echten Gerät.' },
+    { name: 'Verbinden und prüfen', text: 'Vor Ort teste ich jeden Knopf am echten Gerät.' },
   ]} />
   <Fragen titel="Fragen zur KNX Visualisierung" fragen={fragen} />
   <Abschluss titel="Ihr KNX ist schon da?" text="Dann wird es günstiger. Wählen Sie im Rechner „KNX“ und sehen Sie den Richtpreis." href="/#preis" knopf="Preis berechnen" />

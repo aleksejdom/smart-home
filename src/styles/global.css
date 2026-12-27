@@ -1,6 +1,7 @@
 /* Farben, Schriften und Radien. Pro Modus eigene Werte. */
 :root{
-  --fb:Geist,system-ui,sans-serif;--fd:"Geist Serif",Georgia,serif;
+  /* Überschriften: gleiche Familie wie der Fließtext, nur kräftiger */
+  --fb:Geist,system-ui,sans-serif;--fd:Geist,system-ui,sans-serif;--fw:600;
   --px:clamp(20px,5vw,72px);--py:clamp(30px,8vw,120px);--r:26px;
   --gelb:#ffd25e;--koralle:#e2553d;--rose:#f3c5b8;--aubergine:#2c1830;--petrol:#0c4a50;--creme:#fff1ea;
 }
@@ -33,10 +34,12 @@ a{color:inherit}address{font-style:normal}[hidden]{display:none!important}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .sprung{position:fixed;z-index:99;left:12px;top:-80px;padding:14px 18px;border-radius:14px;background:#2c1830;color:#fff}.sprung:focus{top:12px}
 .pad{padding:var(--py) var(--px)}
-.head{font:400 clamp(33px,10.3vw,50px)/1 var(--fd);letter-spacing:-.025em}
-.gross{font:400 clamp(33px,4.9vw,76px)/1.03 var(--fd);letter-spacing:-.02em;max-width:15em;text-wrap:balance}
-@media(min-width:600px){.head{font-size:50px}}@media(min-width:900px){.head{font-size:clamp(40px,4.85vw,90px)}}
+.head{font:var(--fw) clamp(29px,9vw,48px)/1.04 var(--fd);letter-spacing:-.035em}
+.gross{font:var(--fw) clamp(35px,4.9vw,76px)/1.06 var(--fd);letter-spacing:-.03em;max-width:15em;text-wrap:balance}
+@media(min-width:600px){.head{font-size:50px}}@media(min-width:900px){.head{font-size:clamp(38px,4.5vw,84px)}}
 .lead{font-size:clamp(17px,1.45vw,21px);max-width:34em}
+/* Handy: Fließtext einen Tick kleiner, Überschriften kräftiger, mehr Luft dazwischen */
+@media(max-width:699px){:root{--fw:700}body{font-size:16px;line-height:1.55}.lead{font-size:16.5px}.zwei{gap:16px}.stapel{gap:28px}}
 .klein{font-size:14px;opacity:.88}
 .reihe{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center}
 
@@ -85,7 +88,7 @@ input[type=range]:active::-webkit-slider-thumb{transform:scale(1.18)}
 .laden{position:absolute;left:50%;bottom:14%;width:min(200px,50%);height:6px;translate:-50% 0;background:#80608055;border-radius:3px;overflow:hidden;transition:opacity .4s;z-index:2}
 .laden i{display:block;height:100%;background:currentColor;transform:scaleX(0);transform-origin:0 0;transition:transform .2s}.stage.bereit .laden{opacity:0}
 .zahl{position:absolute;inset:0;display:grid;place-content:center;text-align:center;color:#2c1830;pointer-events:none;z-index:1;transform:translate(2%,1%)}
-.zahl b{font:400 clamp(50px,5vw,80px)/1 var(--fd);letter-spacing:-.03em}.zahl span{font-weight:500}
+.zahl b{font:var(--fw) clamp(50px,5vw,80px)/1 var(--fd);letter-spacing:-.03em}.zahl span{font-weight:500}
 
 .auf{display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .4s cubic-bezier(.2,.8,.2,1),visibility .4s}
 .auf>div{overflow:hidden}.auf p{padding:0 0 22px;max-width:44em}
@@ -100,8 +103,8 @@ input[type=range]:active::-webkit-slider-thumb{transform:scale(1.18)}
 
 /* Kopf einer Unterseite */
 .uheld{display:grid;gap:24px clamp(28px,5vw,80px);padding:10px var(--px) var(--py)}
-.uheld .head{font-size:clamp(29px,9.3vw,50px)}
-@media(min-width:960px){.uheld .head{font-size:clamp(38px,4.25vw,82px)}}
+.uheld .head{font-size:clamp(27px,8.4vw,48px)}
+@media(min-width:960px){.uheld .head{font-size:clamp(36px,4vw,78px)}}
 .uheld>div:first-child{display:grid;gap:20px;align-content:center;justify-items:start}
 .pfad ol{display:flex;flex-wrap:wrap;gap:0 8px;font-size:15px}.pfad li+li::before{content:"/";margin-right:8px;opacity:.6}.pfad a{min-height:44px;display:inline-flex;align-items:center}
 .pfad li:last-child{display:flex;align-items:center}
@@ -109,7 +112,7 @@ input[type=range]:active::-webkit-slider-thumb{transform:scale(1.18)}
 
 .tab{width:100%;border-collapse:collapse;text-align:left}.tab :is(th,td){padding:14px 16px 14px 0;border-bottom:1.5px solid var(--linie);vertical-align:top}.tab th{font-weight:600}
 @media(max-width:640px){.tab,.tab tbody,.tab tr,.tab td{display:block}.tab thead{display:block;position:absolute;left:0;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}.tab tbody th{display:block;border:0;padding:18px 0 4px;font-size:19px}.tab td{padding:6px 0;border:0}.tab td::before{content:attr(data-s) ": ";font-weight:600}.tab tr{border-bottom:1.5px solid var(--linie);padding-bottom:12px}}
-.text{max-width:44em;display:grid;gap:16px}.text h2{font:400 clamp(26px,3vw,38px)/1.15 var(--fd);margin-top:18px}.text ul{list-style:disc;padding-left:1.2em;display:grid;gap:6px}
+.text{max-width:44em;display:grid;gap:16px}.text h2{font:var(--fw) clamp(26px,3vw,38px)/1.15 var(--fd);margin-top:18px}.text ul{list-style:disc;padding-left:1.2em;display:grid;gap:6px}
 
 /* Text steigt beim Laden auf. Reines CSS, damit die Überschrift nicht auf das Skript wartet. */
 .wort{display:inline-block;overflow:clip;overflow-clip-margin:.16em;vertical-align:top}

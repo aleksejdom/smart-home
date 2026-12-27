@@ -17,7 +17,7 @@ const schritte = [
   <div class="luft" aria-hidden="true"></div>
   <div class="held">
     <Titel text="Gebäudesteuerung und Visualisierung, die auf einen Dreh hört" />
-    <p class="lead">HausVisu vernetzt Licht, Heizung und Jalousien im Raum Stuttgart. Dazu gestalten wir eine Oberfläche, mit der Sie Ihr Haus oder Ihren Betrieb am Handy steuern und den Verbrauch im Blick behalten.</p>
+    <p class="lead">HausVisu vernetzt Licht, Heizung und Jalousien im Raum Stuttgart. Dazu gestalte ich eine Oberfläche, mit der Sie Ihr Haus oder Ihren Betrieb am Handy steuern und den Verbrauch im Blick behalten.</p>
     <div class="reihe"><Knopf href="#preis">Preis berechnen</Knopf><a class="link" href="#steuern">Oberfläche ausprobieren</a></div>
   </div>
   <div class="mitlauf" id="haus">
@@ -81,7 +81,7 @@ const schritte = [
   .schritte li{grid-area:1/1;display:grid;align-content:start;justify-items:start;gap:9px;padding:14px 0 18px;opacity:0;visibility:hidden;transform:translateY(10px);transition:opacity .35s,transform .45s cubic-bezier(.2,.8,.2,1),visibility .35s}
   .schritte li.da{opacity:1;visibility:visible;transform:none}
   .tageszeit{display:inline-flex;align-items:center;gap:8px;min-height:32px;padding:0 13px 0 10px;border-radius:16px;background:#ffd25e;color:#2c1830;font-size:15px;font-weight:500;font-variant-numeric:tabular-nums}.tageszeit .i{width:18px;height:18px}.tageszeit{margin-bottom:8px}.tageszeit b{font-weight:600}
-  .schritte h2{font:400 clamp(29px,4.2vw,64px)/1.03 var(--fd);letter-spacing:-.02em}.schritte li>p:last-child{max-width:27em}
+  .schritte h2{font:var(--fw) clamp(29px,4.2vw,64px)/1.03 var(--fd);letter-spacing:-.02em}.schritte li>p:last-child{max-width:27em}
   .strecken div{height:42svh}
   @media(prefers-reduced-motion:reduce){.schritte li{transition:none}}
   @media(min-width:900px){

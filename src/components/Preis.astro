@@ -27,19 +27,19 @@ const schritte = [{ icon: 'house', name: 'Gebäude' }, { icon: 'sliders-horizont
       <div class="feld rechnen"><label for="ergebnis"><span><Icon name="shield-check" />Schutz vor Spam: Was ist <b class="frage">…</b>?</span></label><input id="ergebnis" name="ergebnis" inputmode="numeric" autocomplete="off" maxlength="3" required aria-describedby="ergebnis-f" /><p class="fehler" id="ergebnis-f" hidden>Bitte tragen Sie das richtige Ergebnis ein.</p></div>
       <div class="vh" aria-hidden="true"><label for="website">Bitte leer lassen</label><input id="website" name="website" tabindex="-1" autocomplete="off" /></div>
       <p class="meldung" role="alert" hidden></p>
-      <p class="klein">Wir nutzen Ihre Angaben nur, um Ihre Anfrage zu beantworten. Mehr dazu im <a href="/datenschutz/">Datenschutz</a>.</p>
-      <noscript><p>Zum Senden braucht das Formular JavaScript. Schreiben Sie uns sonst an <a href={`mailto:${SITE.mail}`}>{SITE.mail}</a>.</p></noscript>
+      <p class="klein">Ich nutze Ihre Angaben nur, um Ihre Anfrage zu beantworten. Mehr dazu im <a href="/datenschutz/">Datenschutz</a>.</p>
+      <noscript><p>Zum Senden braucht das Formular JavaScript. Schreiben Sie mir sonst an <a href={`mailto:${SITE.mail}`}>{SITE.mail}</a>.</p></noscript>
     </div>
     <div class="weiter"><button type="button" class="zurueck-s" hidden><Icon name="arrow-left" />Zurück</button><p class="stufe" aria-live="polite">Schritt 1 von 4</p><button type="button" class="btn vor"><span>Weiter</span><Icon name="arrow-right" /></button><button class="btn" type="submit" hidden><span>Anfrage senden</span><Icon name="arrow-right" /></button></div>
   </div>
   <div class="summe dunkel"><p>Ihr Richtpreis</p><p class="betrag"><span class="von">0</span> bis <span class="bis">0</span> €</p><p class="betrag gespraech" hidden>Preis nach Gespräch</p><p class="vh" role="status"></p>
     <div class="teile" aria-hidden="true"><i></i><i></i><i></i></div><ul class="legende"><li>Planung</li><li>Einrichtung</li><li>Oberfläche</li></ul>
-    <p class="klein ohne" hidden>Ist noch keine Technik vorhanden, hängt der Aufwand stark von den Geräten und den Elektroarbeiten ab. Wir nennen Ihnen den Preis nach einem kurzen Gespräch.</p>
-    <p class="klein mit">Gerechnet mit {SAETZE.stunde} € pro Stunde. Anfahrt im Raum Stuttgart, Test, Einweisung und Korrekturen sind eingerechnet. Als Kleinunternehmen berechnen wir nach § 19 UStG keine Umsatzsteuer. Geräte und Arbeiten des Elektrobetriebs kommen dazu. Das genaue Angebot bekommen Sie nach dem Termin vor Ort.</p></div>
+    <p class="klein ohne" hidden>Ist noch keine Technik vorhanden, hängt der Aufwand stark von den Geräten und den Elektroarbeiten ab. Ich nenne Ihnen den Preis nach einem kurzen Gespräch.</p>
+    <p class="klein mit">Gerechnet mit {SAETZE.stunde} € pro Stunde. Anfahrt im Raum Stuttgart, Test, Einweisung und Korrekturen sind eingerechnet. Als Kleinunternehmer berechne ich nach § 19 UStG keine Umsatzsteuer. Geräte und Arbeiten des Elektrobetriebs kommen dazu. Das genaue Angebot bekommen Sie nach dem Termin vor Ort.</p></div>
 </form></section>
 <style is:global>
   .preis{background:linear-gradient(170deg,#fdeae2,#ffe2c9);--chip:#f3c5b8;--chiph:#f7d5cb}[data-mode=dark] .preis{background:linear-gradient(170deg,#38203c,#4a2438);--chip:#5a3a5f;--chiph:#6c4a70}
-  .rechner{display:grid;gap:22px clamp(28px,4vw,64px)}.schritt{display:grid;gap:20px;align-content:start}.felder{gap:14px}.felder h3{font:400 26px/1.15 var(--fd)}.rechner [tabindex="-1"]{outline:none}
+  .rechner{display:grid;gap:22px clamp(28px,4vw,64px)}.schritt{display:grid;gap:20px;align-content:start}.felder{gap:14px}.felder h3{font:var(--fw) 26px/1.15 var(--fd)}.rechner [tabindex="-1"]{outline:none}
   .karte{border-radius:30px;padding:16px;display:grid;gap:20px;align-content:start;--glas:#ffffff8c;--glasrand:#ffffffc0}[data-mode=dark] .karte{--glas:linear-gradient(140deg,#4a2b50b8,#2410298c);--glasrand:#fff1ea3d}
   .js .schritt:not(.da){display:none}
   .stufen{display:grid;grid-template-columns:repeat(4,1fr);position:relative;isolation:isolate}.stufen::before{content:"";position:absolute;z-index:-1;left:12.5%;right:12.5%;top:21px;height:2px;background:var(--linie)}
@@ -56,7 +56,7 @@ const schritte = [{ icon: 'house', name: 'Gebäude' }, { icon: 'sliders-horizont
   .feld input:not([type=range]),textarea{width:100%;min-height:52px;padding:12px 16px;border-radius:16px;border:1.5px solid var(--feldrand);background:var(--feld);font-size:17px}textarea{resize:vertical;display:block}
   .feld input[aria-invalid=true]{border-color:currentColor;border-width:3px}.fehler,.meldung{font-weight:500}.fehler{font-size:15px;padding-top:6px}
   .summe{border-radius:28px;padding:clamp(20px,2.5vw,32px);background:radial-gradient(90% 90% at 100% 0,#a8402f,#0000 70%),radial-gradient(80% 90% at 0 100%,#0c5a60,#0000 75%),#2c1830;display:grid;gap:12px}
-  .betrag{font:400 clamp(34px,4.2vw,56px)/1.05 var(--fd);font-variant-numeric:tabular-nums}
+  .betrag{font:var(--fw) clamp(34px,4.2vw,56px)/1.05 var(--fd);font-variant-numeric:tabular-nums}
   .teile{display:flex;gap:4px;height:26px}.teile i{flex:1;border-radius:7px;transition:flex-grow .5s cubic-bezier(.2,.8,.2,1)}
   :is(.teile i,.legende li):nth-child(1){--k:#ffd25e}:is(.teile i,.legende li):nth-child(2){--k:#ffb199}:is(.teile i,.legende li):nth-child(3){--k:#7fd0c9}.teile i,.legende li::before{background:var(--k)}
   .legende{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:15px}.legende li::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:7px}
