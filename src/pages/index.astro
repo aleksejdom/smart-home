@@ -1,0 +1,33 @@
+---
+import Basis from '../layouts/Basis.astro';
+import Tageslauf from '../components/Tageslauf.astro';
+import Steuerung from '../components/Steuerung.astro';
+import Wochenplan from '../components/Wochenplan.astro';
+import Zielgruppen from '../components/Zielgruppen.astro';
+import Leistungen from '../components/Leistungen.astro';
+import Ablauf from '../components/Ablauf.astro';
+import Fragen from '../components/Fragen.astro';
+import Preis from '../components/Preis.astro';
+const fragen = [
+  { frage: 'Müssen dafür Wände geöffnet werden?', antwort: 'Das hängt vom Gebäude ab. Manchmal reichen vorhandene Leitungen, manchmal passt Funk besser. Wir klären das beim Termin vor Ort.' },
+  { frage: 'Was kostet eine Gebäudesteuerung mit Visualisierung?', antwort: 'Der Rechner auf dieser Seite nennt Ihnen sofort einen Richtpreis. Er rechnet mit 65 € pro Stunde für Planung, Einrichtung und Oberfläche. Geräte und Arbeiten des Elektrobetriebs kommen dazu.' },
+  { frage: 'Kann mein Elektriker dabei sein?', antwort: 'Ja. Wir stimmen Planung, Geräte und Termine direkt mit Ihrem Elektrobetrieb ab.' },
+  { frage: 'Mit welchen Systemen arbeiten Sie?', antwort: 'Mit KNX, dem Gira X1 und Home Assistant. KNX ist ein Standard, über den Geräte verschiedener Hersteller miteinander sprechen. Gira X1 und Home Assistant machen daraus eine Bedienung für Handy und Bildschirm.' },
+  { frage: 'In welcher Region arbeiten Sie?', antwort: 'Im Raum Stuttgart in Baden-Württemberg. Den ersten Termin machen wir bei Ihnen vor Ort.' },
+];
+---
+<Basis titel="Gebäudesteuerung & Visualisierung in Stuttgart | HausVisu" beschreibung="Gebäudesteuerung mit schöner Visualisierung: Licht, Heizung und Jalousien im Raum Stuttgart am Handy steuern. Richtpreis in einer Minute berechnen." fragen={fragen}>
+  <Tageslauf />
+  <Steuerung />
+  <Wochenplan />
+  <Zielgruppen />
+  <Leistungen />
+  <Ablauf titel="So kommt Ihr Haus dahin" schritte={[
+    { name: 'Kennenlernen', text: 'Sie erzählen, was Sie steuern möchten. Wir sagen, was davon sinnvoll ist.' },
+    { name: 'Vor Ort ansehen', text: 'Wir prüfen Leitungen, Geräte und Räume bei Ihnen im Raum Stuttgart.' },
+    { name: 'Planen', text: 'Sie bekommen Geräteliste, Energieplan und einen ersten Entwurf Ihrer Oberfläche.' },
+    { name: 'Einrichten', text: 'Wir vernetzen alles, stimmen uns mit dem Elektrobetrieb ab und zeigen Ihnen die Bedienung.' },
+  ]} />
+  <Fragen titel="Was andere vorher wissen möchten" fragen={fragen} />
+  <Preis />
+</Basis>

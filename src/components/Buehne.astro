@@ -1,0 +1,12 @@
+---
+// Platz für eine 3D-Szene: Vorschaubild und Ladebalken, bis das Modell bereit ist
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+interface Props { bild: ImageMetadata; alt: string; class: string; zuerst?: boolean; breite?: number }
+const { bild, alt, class: klasse, zuerst, breite = 900 } = Astro.props;
+---
+<div class={`stage ${klasse}`}>
+  <Image class="poster" src={bild} alt={alt} width={breite} height={breite} loading={zuerst ? 'eager' : 'lazy'} fetchpriority={zuerst ? 'high' : 'auto'} />
+  <div class="laden" role="progressbar" aria-label="3D-Modell lädt" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i></i></div>
+  <slot />
+</div>

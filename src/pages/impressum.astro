@@ -1,0 +1,14 @@
+---
+import Basis from '../layouts/Basis.astro';
+import Pfad from '../components/Pfad.astro';
+import { SITE } from '../data/site';
+---
+<Basis titel="Impressum und Kontakt zu Aleksej Domowets | HausVisu" beschreibung="Impressum von HausVisu, Aleksej Domowets, Arnoldstr. 16 in 70378 Stuttgart. Hier finden Sie Anschrift, Telefon, E-Mail und alle Pflichtangaben." pfad="Impressum">
+  <div class="pad"><div class="text"><Pfad name="Impressum" /><h1 class="head">Impressum</h1>
+    <p>{SITE.inhaber}<br />{SITE.name}<br />{SITE.strasse}<br />{SITE.plz} {SITE.ort}<br />Deutschland</p>
+    <h2>Kontakt</h2><p>Telefon: <a href={SITE.telefonLink}>{SITE.telefon}</a><br />E-Mail: <a href={`mailto:${SITE.mail}`}>{SITE.mail}</a></p>
+    <h2>Umsatzsteuer</h2><p>Als Kleinunternehmer im Sinne von § 19 UStG berechnen wir keine Umsatzsteuer.</p>
+    <h2>Verantwortlich für den Inhalt</h2><p>Nach § 18 Abs. 2 MStV: {SITE.inhaber}, Anschrift wie oben.</p>
+    <h2>Verbraucherschlichtung</h2><p>Wir sind nicht bereit oder verpflichtet, an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen.</p>
+  </div></div>
+</Basis>

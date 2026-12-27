@@ -1,0 +1,9 @@
+---
+// Letzter Abschnitt einer Unterseite: ein Schritt, der zum Preis führt
+import Knopf from './Knopf.astro';
+import { SITE } from '../data/site';
+interface Props { titel: string; text: string; href: string; knopf: string }
+const { titel, text, href, knopf } = Astro.props;
+---
+<section class="pad gelb abschluss"><h2 class="gross steigt">{titel}</h2><div><p class="lead">{text}</p><div class="reihe"><Knopf href={href}>{knopf}</Knopf><a class="link" href={SITE.telefonLink}>{SITE.telefon} anrufen</a></div></div></section>
+<style is:global>.abschluss{display:grid;gap:22px 64px}.abschluss>div{display:grid;gap:22px;align-content:end}@media(min-width:900px){.abschluss{grid-template-columns:1.3fr 1fr}}</style>

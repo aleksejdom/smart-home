@@ -1,0 +1,29 @@
+---
+import Icon from './Icon.astro';
+import { SITE } from '../data/site';
+interface Props { mitte: { name: string; href: string; icon: string } }
+const { mitte } = Astro.props;
+---
+<nav class="schnell glas dunkel" aria-label="Schnellleiste">
+  <a href={SITE.telefonLink}><Icon name="phone" /><span>Anrufen</span></a>
+  <a href={SITE.whatsapp} target="_blank" rel="noopener"><Icon name="message-circle" /><span>WhatsApp</span></a>
+  <a href={mitte.href}><Icon name={mitte.icon} /><span>{mitte.name}</span></a>
+  <a class="heiss" href="/#preis"><Icon name="calculator" /><span>Preis</span></a>
+</nav>
+<style is:global>
+  .schnell{--glas:linear-gradient(140deg,#4a2b50e0,#241029e6);position:fixed;z-index:15;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));display:none;grid-template-columns:repeat(4,1fr);padding:6px;border-radius:26px;transform:translateY(140%);visibility:hidden;transition:transform .4s cubic-bezier(.2,.8,.2,1),visibility .4s}
+  .schnell a{min-height:54px;display:grid;place-items:center;align-content:center;gap:2px;font-size:13px;font-weight:500;text-decoration:none;border-radius:20px;transition:transform .15s}
+  .schnell .heiss{background:linear-gradient(140deg,#ffd25e,#ffab84);color:#2c1830}.schnell a:active{transform:scale(.94)}
+  .schnell.da{transform:none;visibility:visible}@media(max-width:900px){.schnell{display:grid}}
+</style>
+<script>
+  import { $ } from '../scripts/util';
+  // Die Leiste kommt, wenn der erste Knopf aus dem Bild ist, und macht beim Ausfüllen Platz für die Tastatur
+  const leiste = $('.schnell'), knopf = $('main .btn');
+  let oben = true, tippt = false;
+  const zeigen = () => leiste.classList.toggle('da', !oben && !tippt);
+  if (knopf) new IntersectionObserver(([e]) => { oben = e.isIntersecting || e.boundingClientRect.top > 0; zeigen(); }).observe(knopf);
+  const feld = (e: Event) => (e.target as Element).matches('textarea,input:not([type=range],[type=radio],[type=checkbox])');
+  addEventListener('focusin', e => { tippt = feld(e); zeigen(); });
+  addEventListener('focusout', () => { tippt = false; zeigen(); });
+</script>

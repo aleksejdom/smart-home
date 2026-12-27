@@ -1,0 +1,8 @@
+---
+// Lucide-Icons, werden beim Bauen direkt in die Seite geschrieben
+import { readFileSync } from 'node:fs';
+interface Props { name: string }
+const { name } = Astro.props;
+const innen = readFileSync(`node_modules/lucide-static/icons/${name}.svg`, 'utf8').match(/<svg[^>]*>([\s\S]*)<\/svg>/)![1].replace(/\s+/g, ' ');
+---
+<svg class="i" viewBox="0 0 24 24" aria-hidden="true" set:html={innen} />

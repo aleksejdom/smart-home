@@ -1,0 +1,28 @@
+---
+import Knopf from './Knopf.astro';
+---
+<section class="pad stapel fuer">
+  <div class="reiter" role="tablist" aria-label="Für wen"><button role="tab" type="button" id="r1" aria-controls="f1" aria-selected="true">Zuhause</button><button role="tab" type="button" id="r2" aria-controls="f2" aria-selected="false" tabindex="-1">Unternehmen</button><i class="pille"></i></div>
+  <div class="zwei" role="tabpanel" id="f1" aria-labelledby="r1"><h2 class="gross">Weniger Schalter, mehr Feierabend</h2><div><p>Sie bedienen Licht, Heizung und Jalousien an einer Stelle. Am Handy, am Tablet oder am Bildschirm im Flur.</p><ul class="haken"><li>Ein Tippen beim Gehen schaltet alles aus</li><li>Sie sehen, welcher Raum gerade heizt</li><li>Die Familie versteht es ohne Anleitung</li></ul><Knopf href="/privathaus/">Haussteuerung ansehen</Knopf></div></div>
+  <div class="zwei" role="tabpanel" id="f2" aria-labelledby="r2" hidden><h2 class="gross">Alle Bereiche, ein Bildschirm</h2><div><p>Büro, Lager und Verkauf liegen nebeneinander. Sie erkennen sofort, wo außerhalb der Arbeitszeit etwas läuft.</p><ul class="haken"><li>Verbrauch je Bereich statt einer Summe am Jahresende</li><li>Meldung, wenn nachts noch etwas läuft</li><li>Planung auch für die Pflicht über 70&nbsp;kW</li></ul><Knopf href="/unternehmen/">Gebäudeautomation ansehen</Knopf></div></div>
+</section>
+<style is:global>
+  .fuer{background:linear-gradient(200deg,var(--bg),var(--bg2))}
+  .reiter{display:inline-flex;position:relative;isolation:isolate;padding:5px;border-radius:30px;background:var(--chip);justify-self:start;max-width:100%}
+  .reiter button{min-height:48px;padding:0 clamp(12px,3vw,24px);font-weight:500;border-radius:25px;line-height:1.2;transition:color .3s}.reiter [aria-selected=true]{color:var(--oni)}
+  .pille{position:absolute;z-index:-1;top:5px;bottom:5px;left:0;width:10px;border-radius:25px;background:var(--on)}
+</style>
+<script>
+  import { $, $$, gsap, D } from '../scripts/util';
+  const wurzel = $('.fuer'), reiter = $$('[role=tab]', wurzel), pille = $('.pille', wurzel);
+  const zeigen = (k: number, bewegt = true) => {
+    reiter.forEach((b, i) => {
+      b.setAttribute('aria-selected', String(i === k)); b.tabIndex = i === k ? 0 : -1;
+      const p = document.getElementById(b.getAttribute('aria-controls')!)!; p.hidden = i !== k;
+      if (i === k && bewegt) gsap.fromTo(p.children, { x: k ? 40 : -40, opacity: 0 }, { x: 0, opacity: 1, duration: D(0.5), stagger: D(0.06), ease: 'power3.out', clearProps: 'all' });
+    });
+    gsap.to(pille, { x: reiter[k].offsetLeft, width: reiter[k].offsetWidth, duration: D(bewegt ? 0.45 : 0), ease: 'power3.out' });
+  };
+  reiter.forEach((b, i) => { b.onclick = () => zeigen(i); b.onkeydown = e => { if (/Arrow(Left|Right)/.test(e.key)) { zeigen(1 - i); reiter[1 - i].focus(); } }; });
+  new ResizeObserver(() => zeigen(reiter.findIndex(b => b.getAttribute('aria-selected') === 'true'), false)).observe($('.reiter', wurzel));
+</script>

@@ -1,0 +1,33 @@
+---
+import Icon from './Icon.astro';
+const leistungen = [
+  { icon: 'cable', name: 'Geräte vernetzen', text: 'Licht, Heizung, Jalousien und Zähler sprechen danach dieselbe Sprache. Wir richten das bei Ihnen vor Ort ein.' },
+  { icon: 'panels-top-left', name: 'Oberfläche gestalten', text: 'Ein Bildschirm für alles, gezeichnet nach Ihrem Grundriss. Für Handy, Tablet und Wandbildschirm.' },
+  { icon: 'gauge', name: 'Energieplan erstellen', text: 'Sie sehen, wo Energie verbraucht wird. Daraus entsteht ein Plan, was sich wann absenken oder ausschalten lässt.' },
+  { icon: 'clipboard-list', name: 'Planen und beraten', text: 'Wir klären, was Sie wirklich brauchen, und planen Schritt für Schritt. Auch im bewohnten Haus.' },
+  { icon: 'lightbulb', name: 'Geräte aussuchen', text: 'Wir wählen Geräte, die zueinander passen, und erklären, warum. Mit KNX, Gira X1 und Home Assistant.' },
+  { icon: 'wrench', name: 'Mit dem Elektrobetrieb abstimmen', text: 'Ihr Elektrobetrieb bekommt klare Pläne von uns. Sie müssen nichts übersetzen.' },
+];
+---
+<section class="pad gelb leistungen" id="leistungen">
+  <div class="rad"><svg viewBox="0 0 400 400" aria-hidden="true"><defs><linearGradient id="teller" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fffaf0" /><stop offset="1" stop-color="#ffe3c2" /></linearGradient></defs><circle cx="200" cy="200" r="150" fill="url(#teller)" /><circle cx="200" cy="200" r="188" class="ring" /><g class="zeiger"><rect x="194" y="58" width="12" height="54" rx="6" /></g></svg><div class="rad-icons">{leistungen.map(l => <Icon name={l.icon} />)}</div></div>
+  <div class="stapel"><h2 class="gross steigt">Alles aus einer Hand, vom Kabel bis zum Bildschirm</h2>
+    <div class="punkte" data-klapp="immer">{leistungen.map((l, i) => <div><button type="button" aria-expanded={i === 0 ? 'true' : 'false'} aria-controls={`l${i}`}>{l.name}</button><div class="auf" id={`l${i}`}><div><p>{l.text}</p></div></div></div>)}</div>
+    <a class="link" href="/knx-visualisierung/">KNX Visualisierung einfach erklärt</a>
+  </div>
+</section>
+<style is:global>
+  .leistungen{display:grid;gap:22px clamp(28px,6vw,96px);align-items:center;overflow:clip}.leistungen .link{justify-self:start}
+  .rad{position:relative;width:min(100%,260px);aspect-ratio:1;justify-self:center;cursor:pointer}.rad>svg{width:100%;display:block}.ring{fill:none;stroke:#2c183030;stroke-width:10}.zeiger{fill:#e2553d}
+  .rad-icons{position:absolute;inset:0;display:grid;place-items:center}.rad-icons .i{grid-area:1/1;width:27%;height:27%;stroke-width:1.25;opacity:0;scale:.6;transition:opacity .35s,scale .5s cubic-bezier(.3,1.5,.5,1)}.rad-icons .akt{opacity:1;scale:1}
+  .punkte{border-top:1.5px solid var(--linie)}.punkte>div{border-bottom:1.5px solid var(--linie)}
+  .punkte button{width:100%;min-height:58px;text-align:left;font-weight:500;font-size:19px;transition:padding .35s}.punkte button:is(:hover,[aria-expanded=true]){padding-left:12px}.punkte [aria-expanded=true]{font-weight:600}.punkte .auf p{padding-left:12px}
+  @media(min-width:900px){.leistungen{grid-template-columns:1fr 1.1fr}.rad{width:min(100%,500px)}}
+</style>
+<script>
+  import { $, $$, gsap, D } from '../scripts/util';
+  const punkte = $$('.punkte button'), icons = $$('.rad-icons .i');
+  const waehlen = (i: number) => { icons.forEach((s, x) => s.classList.toggle('akt', x === i)); gsap.to('.rad .zeiger', { rotation: -100 + i * 40, svgOrigin: '200 200', duration: D(0.7), ease: 'back.out(1.5)' }); };
+  punkte.forEach((b, i) => b.addEventListener('click', () => waehlen(i))); waehlen(0);
+  $('.rad').onclick = () => punkte[(punkte.findIndex(b => b.getAttribute('aria-expanded') === 'true') + 1) % punkte.length].click();
+</script>

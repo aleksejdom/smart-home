@@ -1,0 +1,17 @@
+---
+interface Props { titel: string; schritte: { name: string; text: string }[] }
+const { titel, schritte } = Astro.props;
+---
+<section class="pad stapel ablauf" id="ablauf">
+  <h2 class="gross steigt">{titel}</h2>
+  <div class="weg"><svg viewBox="0 0 1200 60" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="welle"><stop stop-color="#e2553d" /><stop offset="1" stop-color="#ff9f45" /></linearGradient></defs><path d="M0 30C150-20 200 80 350 30S600-20 700 30 950 80 1200 30" /></svg>
+    <ol data-staffel>{schritte.map(s => <li><h3>{s.name}</h3><p>{s.text}</p></li>)}</ol></div>
+</section>
+<style is:global>
+  .weg svg{display:none;fill:none;stroke:url(#welle);stroke-width:5}.weg ol{display:grid;gap:20px}.weg li{display:grid;gap:6px;align-content:start;padding-left:22px;border-left:5px solid #e2553d}
+  @media(min-width:900px){.weg svg{display:block;width:100%;height:60px;overflow:visible;margin-bottom:30px}.weg ol{grid-template-columns:repeat(4,1fr);gap:28px}.weg li{padding:0;border:0}}
+</style>
+<script>
+  import { $, gsap, ruhig } from '../scripts/util';
+  if (!ruhig()) gsap.fromTo($('.weg path'), { strokeDasharray: 1400, strokeDashoffset: 1400 }, { strokeDashoffset: 0, ease: 'none', scrollTrigger: { trigger: '.weg', start: 'top 85%', end: 'top 30%', scrub: 0.5 } });
+</script>

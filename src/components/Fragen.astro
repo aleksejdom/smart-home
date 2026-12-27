@@ -1,0 +1,15 @@
+---
+import Icon from './Icon.astro';
+interface Props { titel: string; fragen: { frage: string; antwort: string }[] }
+const { titel, fragen } = Astro.props;
+---
+<section class="pad stapel fragen" id="fragen">
+  <h2 class="gross steigt">{titel}</h2>
+  <div class="liste" data-klapp>{fragen.map((f, i) => <div><h3><button type="button" aria-expanded={i === 0 ? 'true' : 'false'} aria-controls={`frage${i}`}><span>{f.frage}</span><Icon name="plus" /></button></h3><div class="auf" id={`frage${i}`}><div><p>{f.antwort}</p></div></div></div>)}</div>
+</section>
+<style is:global>
+  .ablauf+.fragen{padding-top:0}
+  .liste{max-width:920px;border-top:1.5px solid var(--linie)}.liste>div{border-bottom:1.5px solid var(--linie)}
+  .liste button{width:100%;min-height:64px;padding:14px 0;display:flex;justify-content:space-between;align-items:center;gap:18px;text-align:left;font:600 19px/1.3 var(--fb)}
+  .liste .i{transition:transform .35s}.liste [aria-expanded=true]>.i{transform:rotate(45deg)}
+</style>

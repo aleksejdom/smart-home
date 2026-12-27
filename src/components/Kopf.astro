@@ -1,0 +1,75 @@
+---
+import Icon from './Icon.astro';
+import Knopf from './Knopf.astro';
+import { NAV, SITE } from '../data/site';
+const hier = Astro.url.pathname;
+const akt = (h: string) => (hier === h ? 'page' : undefined);
+---
+<a class="sprung" href="#inhalt">Zum Inhalt springen</a>
+<header class="kopf">
+  <div class="kopf-in">
+    <a class="marke" href="/" aria-current={akt('/')}>{SITE.name}</a>
+    <nav class="nav" aria-label="Hauptnavigation">{NAV.map(n => <a class="zug" href={n.href} aria-current={akt(n.href)}>{n.name}</a>)}</nav>
+    <Knopf href="/#preis" kurz>Preis berechnen</Knopf>
+    <button type="button" class="rund modus" aria-label="Zwischen hell und dunkel wechseln"><Icon name="sun-moon" /></button>
+    <button type="button" class="rund burger" aria-expanded="false" aria-controls="menue" aria-label="Menü öffnen"><Icon name="menu" /></button>
+  </div>
+</header>
+<dialog class="menue" id="menue" aria-label="Menü">
+  <button class="rund zu" type="button" aria-label="Menü schließen"><Icon name="x" /></button>
+  <nav>{[{ name: 'Startseite', href: '/' }, ...NAV, { name: 'Preis berechnen', href: '/#preis' }].map(n => <a href={n.href} aria-current={akt(n.href)}>{n.name}</a>)}</nav>
+  <p><a href={SITE.telefonLink}>{SITE.telefon}</a><br /><a href={`mailto:${SITE.mail}`}>{SITE.mail}</a></p>
+</dialog>
+<style is:global>
+  /* Der Header weicht beim Herunterscrollen und kommt beim Hochscrollen zurück */
+  .kopf{position:sticky;top:0;z-index:20;height:76px;padding:8px max(10px,calc(var(--px) - 22px));transition:transform .35s cubic-bezier(.2,.8,.2,1);pointer-events:none}
+  .kopf.weg{transform:translateY(-120%)}.kopf.weg .kopf-in{box-shadow:none}
+  .kopf-in{pointer-events:auto;height:60px;display:flex;align-items:center;gap:6px 26px;padding:0 8px 0 22px;border-radius:30px;border:1px solid #0000;transition:background .3s,border-color .3s,box-shadow .3s}
+  [data-mode=light] .kopf{--glas:linear-gradient(140deg,#fffffff0,#fff3eccc)}[data-mode=dark] .kopf{--glas:linear-gradient(140deg,#4a2b50e6,#241029e6)}
+  .kopf.fest .kopf-in{background:var(--glas);border-color:var(--glasrand);-webkit-backdrop-filter:blur(18px) saturate(1.5);backdrop-filter:blur(18px) saturate(1.5);box-shadow:0 18px 40px -26px #1a0d1dcc}
+  @media(prefers-reduced-transparency:reduce){.kopf.fest .kopf-in{background:var(--glasvoll);backdrop-filter:none}}
+  .marke{font:400 28px var(--fd);text-decoration:none;margin-right:auto;min-height:44px;display:inline-flex;align-items:center}
+  .nav{display:flex;gap:26px}
+  .rund{width:46px;height:46px;flex:none;display:inline-flex;align-items:center;justify-content:center;border-radius:50%;transition:background .2s}
+  .rund:hover{background:var(--glaston)}
+  .kopf .btn{border-radius:23px}.kopf .modus{margin-left:-14px}.burger{display:none}
+  @media(max-width:980px){.nav,.kopf .btn{display:none}.burger{display:inline-flex}.kopf-in{gap:2px;padding-left:16px}}
+  dialog{border:0;padding:0;color:inherit}dialog::backdrop{background:#0008}
+  .menue{margin:0;width:100%;max-width:none;height:100dvh;max-height:none;background:linear-gradient(160deg,#ffd25e,#ffab84);color:#2c1830;padding:16px var(--px) 32px;overscroll-behavior:contain}
+  .menue[open]{display:flex;flex-direction:column;justify-content:space-between;gap:20px}
+  .menue nav{display:grid;gap:4px}.menue nav a{font:400 clamp(32px,10vw,42px)/1.1 var(--fd);text-decoration:none;padding:8px 0;min-height:48px}
+  .menue [aria-current]{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.15em}
+  .menue p a{min-height:44px;display:inline-flex;align-items:center}.zu{align-self:flex-end}
+  html:has(.menue[open]){overflow:hidden}
+</style>
+<script>
+  import { $, $$, gsap, D } from '../scripts/util';
+  const kopf = $('.kopf'), menue = $<HTMLDialogElement>('#menue'), burger = $('.burger'), wurzel = document.documentElement;
+
+  // Kleine Bewegungen zählen nicht, sonst zappelt der Header
+  let zuletzt = scrollY, weg = 0;
+  const lage = () => {
+    const y = Math.max(0, scrollY), d = y - zuletzt; zuletzt = y;
+    weg = Math.sign(d) === Math.sign(weg) ? weg + d : d;
+    kopf.classList.toggle('fest', y > 24);
+    if (y < 80 || weg < -24) kopf.classList.remove('weg');
+    else if (weg > 12 && !kopf.matches(':focus-within')) kopf.classList.add('weg');
+  };
+  addEventListener('scroll', lage, { passive: true }); lage();
+  kopf.addEventListener('focusin', () => kopf.classList.remove('weg'));
+
+  $('.modus').onclick = () => {
+    const neu = wurzel.dataset.mode === 'dark' ? 'light' : 'dark';
+    wurzel.dataset.mode = neu;
+    try { localStorage.setItem('modus', neu); } catch { /* ohne Speicher gilt die Wahl nur für diese Seite */ }
+  };
+
+  burger.onclick = () => {
+    menue.showModal(); burger.setAttribute('aria-expanded', 'true');
+    gsap.from(menue, { yPercent: -100, duration: D(0.45), ease: 'expo.out', clearProps: 'all' });
+    gsap.from($$('nav a', menue), { x: -30, opacity: 0, duration: D(0.4), delay: D(0.12), stagger: D(0.05), clearProps: 'all' });
+  };
+  menue.onclose = () => { burger.setAttribute('aria-expanded', 'false'); burger.focus({ preventScroll: true }); };
+  $('.zu', menue).onclick = () => menue.close();
+  $$('a', menue).forEach(a => a.addEventListener('click', () => menue.close()));
+</script>

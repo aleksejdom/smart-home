@@ -1,0 +1,29 @@
+---
+---
+<section class="pad gelb pflicht" id="check">
+  <div class="stapel"><h2 class="gross steigt">Pflicht oder nicht? In zwei Angaben geklärt</h2>
+    <p>Große Nichtwohngebäude brauchen bis zum 31. Dezember 2029 eine Gebäudeautomation. Entscheidend ist die Leistung der Heizung oder Klimaanlage. Sie steht auf dem Typenschild.</p></div>
+  <div class="pflicht-in">
+    <fieldset><legend>Wofür wird das Gebäude genutzt?</legend><div class="wahl"><button type="button" data-n="gewerbe" aria-pressed="true">Büro, Handel, Betrieb</button><button type="button" data-n="wohnen" aria-pressed="false">Wohnen</button></div></fieldset>
+    <div><label for="kw">Leistung der Heizung oder Klimaanlage <output>95 kW</output></label><input type="range" id="kw" min="10" max="300" step="5" value="95" /><div class="skala" aria-hidden="true"><span>10</span><span style="left:20.7%">70</span><span>300</span></div></div>
+    <p class="pflicht-antwort" aria-live="polite"></p>
+    <p class="klein">Grundlage ist <a href="https://www.gesetze-im-internet.de/geg/__56.html" target="_blank" rel="noopener">§ 56 Gebäudemodernisierungsgesetz</a>, Stand Dezember 2026. Das ist eine erste Einordnung, keine Rechtsberatung.</p>
+  </div>
+</section>
+<style is:global>
+  .pflicht{display:grid;gap:24px clamp(28px,6vw,96px);--chip:#ffffff59;--chiph:#ffffff80;--on:#2c1830;--oni:#fff;--t1:#2c1830;--t0:#2c183040}.pflicht-in{display:grid;gap:20px;align-content:start}
+  .pflicht legend,.pflicht label{font-weight:500;margin-bottom:8px;display:flex;justify-content:space-between;gap:12px}
+  .skala{position:relative;display:flex;justify-content:space-between;font-size:14px;padding:0 8px}.skala span:nth-child(2){position:absolute;font-weight:600;translate:-50% 0}
+  .pflicht-antwort{font:400 clamp(25px,2.6vw,38px)/1.15 var(--fd);letter-spacing:-.02em;min-height:3.4em}
+  @media(min-width:900px){.pflicht{grid-template-columns:1.1fr 1fr}}
+</style>
+<script>
+  import { $, $$, druck, istAn } from '../scripts/util';
+  const wurzel = $('.pflicht'), kw = $<HTMLInputElement>('#kw'), nutzung = $$('.wahl button', wurzel);
+  const rechnen = () => {
+    const wert = +kw.value, wohnen = istAn(nutzung[1]); $('output', wurzel).textContent = wert + ' kW'; kw.setAttribute('aria-valuetext', wert + ' Kilowatt');
+    $('.pflicht-antwort', wurzel).textContent = wohnen ? 'Für Wohngebäude gilt diese Pflicht nicht. Einen Überblick über den Verbrauch bekommen Sie trotzdem.'
+      : wert > 70 ? 'Voraussichtlich ja, bis Ende 2029. Ausgenommen ist, was technisch nicht machbar oder wirtschaftlich nicht vertretbar ist.' : 'Bis 70 kW gilt diese Pflicht nicht. Einen Überblick über den Verbrauch bekommen Sie trotzdem.';
+  };
+  nutzung.forEach(b => { b.onclick = () => { nutzung.forEach(x => druck(x, x === b)); rechnen(); }; }); kw.oninput = rechnen; rechnen();
+</script>

@@ -1,0 +1,6 @@
+---
+import Icon from './Icon.astro';
+interface Props { href: string; icon?: string; kurz?: boolean }
+const { href, icon = 'arrow-right', kurz } = Astro.props;
+---
+<a class:list={['btn', { kurz }]} href={href}><span><slot /></span><Icon name={icon} /></a>

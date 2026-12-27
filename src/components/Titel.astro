@@ -1,0 +1,6 @@
+---
+// Hauptüberschrift, deren Wörter nacheinander aufsteigen
+interface Props { text: string }
+const woerter = Astro.props.text.split(' ');
+---
+<h1 class="head">{woerter.map((w, n) => <><span class="wort" style={`--n:${n}`}><span>{w}</span></span>{' '}</>)}</h1>

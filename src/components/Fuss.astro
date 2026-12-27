@@ -1,0 +1,61 @@
+---
+import { NAV, SITE } from '../data/site';
+---
+<footer class="fuss">
+  <div class="daemmerung"><svg class="scheibe" viewBox="0 0 1200 460" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <defs><linearGradient id="sonne" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffb35c" /><stop offset=".55" stop-color="#e2553d" /></linearGradient></defs>
+    <g class="striche"></g><g class="sonne"><circle cx="600" cy="560" r="400" fill="url(#sonne)" /><rect x="590" y="186" width="20" height="84" rx="10" /></g></svg></div>
+  <div class="strasse" role="group" aria-label="Fenster zum Anknipsen"></div>
+  <div class="pad fuss-in">
+    <p class="gross">Machen Sie das Licht an.</p>
+    <div class="spalten">
+      <nav aria-label="Footer">{[{ name: 'Startseite', href: '/' }, ...NAV, { name: 'Leistungen', href: '/#leistungen' }, { name: 'Preis berechnen', href: '/#preis' }].map(n => <a class="zug" href={n.href}>{n.name}</a>)}</nav>
+      <div><a class="zug" href={SITE.telefonLink}>{SITE.telefon}</a><a class="zug" href={`mailto:${SITE.mail}`}>{SITE.mail}</a><a class="zug" href={SITE.whatsapp} target="_blank" rel="noopener">WhatsApp</a></div>
+      <address>{SITE.name}<br />{SITE.inhaber}<br />{SITE.strasse}<br />{SITE.plz} {SITE.ort}</address>
+      <div><a class="zug" href="/impressum/">Impressum</a><a class="zug" href="/datenschutz/">Datenschutz</a></div>
+    </div>
+    <p class="wasserzeichen" aria-hidden="true">{SITE.name}</p>
+  </div>
+</footer>
+<style is:global>
+  .fuss{background:linear-gradient(180deg,#5b2a4a 0,#2c1830 38%,#1a0d1d);color:#fff1ea;overflow:hidden;position:relative;display:grid;grid-template-columns:minmax(0,1fr)}
+  [data-mode=dark] .fuss{background:linear-gradient(180deg,#4a2140 0,#1f1024 38%,#130816)}
+  .daemmerung{height:clamp(270px,38vw,560px);position:relative;grid-area:1/1}
+  .scheibe{position:absolute;inset:0;width:100%;height:100%;display:block}.sonne rect{fill:#ffd25e}
+  .striche line{stroke:#ffd25e;stroke-width:4;stroke-linecap:round;opacity:.25}.striche line.an{opacity:1}
+  .strasse{display:flex;align-items:flex-end;gap:clamp(4px,.8vw,12px);padding:0 var(--px);position:relative;grid-area:1/1;align-self:end}
+  .block{flex:var(--c);display:grid;grid-template-columns:repeat(var(--c),1fr);gap:clamp(4px,.7vw,10px);padding:clamp(6px,1vw,14px);background:linear-gradient(#5a3561,#3a2040);border-radius:10px 10px 0 0}
+  .block button{aspect-ratio:1;min-height:0;border-radius:4px;background:#2c1830;transition:background .35s,box-shadow .35s}.block button[aria-pressed=true]{background:#ffd25e;box-shadow:0 0 18px #ffb35c88}
+  .fuss-in{grid-row:2;border-top:6px solid #4a2b50;padding-top:clamp(28px,4vw,56px);padding-bottom:0;display:grid;gap:26px}
+  .spalten{display:flex;flex-wrap:wrap;gap:20px clamp(28px,6vw,96px);align-items:start}.spalten :is(nav,div){display:grid;justify-items:start}.spalten address{padding:10px 0}
+  .wasserzeichen{font:400 clamp(84px,24.5vw,440px)/.8 var(--fd);letter-spacing:-.05em;color:#ffd25e;background:linear-gradient(90deg,#ffd25e,#ff8a5c);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;margin:0 -.5em -.07em -.05em;padding-left:.05em;white-space:nowrap}
+  @media(max-width:900px){.fuss{padding-bottom:calc(86px + env(safe-area-inset-bottom))}}
+</style>
+<script>
+  import { $, $$, gsap, ScrollTrigger, D, druck, istAn, ruhig } from '../scripts/util';
+  const strasse = $('.strasse');
+  const haeuser = innerWidth < 700 ? [[2, 3], [3, 4], [2, 2]] : [[3, 3], [4, 5], [2, 3], [5, 4], [3, 2], [4, 4]];
+  let nr = 0;
+  strasse.innerHTML = haeuser.map(([c, r]) => `<div class="block" style="--c:${c}">${Array.from({ length: c * r }, () => `<button type="button" aria-pressed="false" aria-label="Fenster ${++nr}"></button>`).join('')}</div>`).join('');
+  const fenster = $$('button', strasse);
+  // Mit der Tastatur zählt die Straße als ein Element: Tab geht weiter, Pfeile wandern durch die Fenster
+  fenster.forEach((b, i) => {
+    b.tabIndex = i ? -1 : 0;
+    b.onclick = () => druck(b, !istAn(b));
+    b.onkeydown = e => {
+      const zu = { ArrowRight: i + 1, ArrowDown: i + 1, ArrowLeft: i - 1, ArrowUp: i - 1 }[e.key];
+      const ziel = zu != null && fenster[zu]; if (!ziel) return;
+      e.preventDefault(); b.tabIndex = -1; ziel.tabIndex = 0; ziel.focus();
+    };
+    if (matchMedia('(hover:hover)').matches) b.onpointerenter = () => druck(b, true);
+  });
+  ScrollTrigger.create({ trigger: strasse, start: 'top 85%', once: true, onEnter: () => gsap.utils.shuffle([...fenster]).slice(0, fenster.length * 0.4).forEach((b, i) => gsap.delayedCall(D(i * 0.07), () => druck(b, true))) });
+
+  // Der Regler geht beim Scrollen wie die Abendsonne auf
+  const N = 41, striche = $<SVGGElement>('.striche');
+  striche.innerHTML = Array.from({ length: N }, (_, i) => { const a = Math.PI + (Math.PI * i) / (N - 1), c = Math.cos(a), s = Math.sin(a); return `<line x1="${600 + c * 440}" y1="${560 + s * 440}" x2="${600 + c * 482}" y2="${560 + s * 482}"/>`; }).join('');
+  const linien = $$<SVGLineElement>('line', striche);
+  const drehen = (p: number) => { gsap.set('.sonne', { rotation: -55 + p * 100, svgOrigin: '600 560' }); linien.forEach((l, i) => l.classList.toggle('an', i / (N - 1) <= (35 + p * 100) / 180)); };
+  drehen(ruhig() ? 0.7 : 0);
+  if (!ruhig()) ScrollTrigger.create({ trigger: '.fuss', start: 'top bottom', end: 'bottom bottom', onUpdate: s => drehen(s.progress) });
+</script>

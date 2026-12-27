@@ -1,0 +1,58 @@
+---
+interface Props { titel?: string; vorlage?: 'familie' | 'beruf' | 'buero' }
+const { titel = 'Heizen Sie nur, wenn jemand da ist', vorlage = 'beruf' } = Astro.props;
+const vorlagen = [['familie', 'Familie'], ['beruf', 'Berufstätig'], ['buero', 'Büro'], ['immer', 'Immer an']];
+---
+<section class="pad woche dunkel" data-vorlage={vorlage}>
+  <div class="woche-kopf"><h2 class="gross steigt">{titel}</h2><p>Tippen Sie auf die Felder oder ziehen Sie mit der Maus darüber. Helle Felder heizen, dunkle sind abgesenkt.</p></div>
+  <div class="wahl vorlagen" role="group" aria-label="Vorlagen">{vorlagen.map(([w, n]) => <button type="button" data-w={w}>{n}</button>)}</div>
+  <div class="raster" role="group" aria-label="Wochenplan"></div>
+  <p class="ergebnis" aria-live="polite"></p>
+</section>
+<style is:global>
+  .woche{background:radial-gradient(70% 90% at 100% 0,#1d7c7d66,#0000 70%),radial-gradient(60% 90% at 0 100%,#7c365c80,#0000 70%),var(--petrol);display:grid;gap:20px}
+  .woche-kopf{display:grid;gap:14px 64px}.vorlagen button{min-height:46px}
+  .raster{display:grid;grid-template-columns:18px repeat(7,minmax(0,1fr));gap:2px;margin-inline:-12px;user-select:none;-webkit-user-select:none;touch-action:pan-y}
+  .raster b{font-weight:500;font-size:14px;display:grid;place-items:center}
+  .raster button{height:46px;border-radius:10px;background:#04262acc;transition:background .25s,transform .25s}.raster button:active{transform:scale(.9)}
+  .raster button[aria-pressed=true]{background:linear-gradient(150deg,#ffd25e,#ff9a73)}
+  .ergebnis{font:400 clamp(25px,2.9vw,42px)/1.15 var(--fd);letter-spacing:-.02em}
+  @media(min-width:601px){.raster{margin:0;gap:5px;grid-template-columns:2.4em repeat(7,minmax(0,1fr))}}
+  @media(min-width:900px){.woche-kopf{grid-template-columns:1.4fr 1fr;align-items:end}.raster{grid-auto-flow:column;grid-template-columns:auto;grid-template-rows:auto repeat(7,46px);grid-auto-columns:minmax(0,1fr)}}
+</style>
+<script>
+  import { $, $$, gsap, D, druck, istAn } from '../scripts/util';
+  const wurzel = $('.woche'), raster = $('.raster', wurzel), ergebnis = $('.ergebnis', wurzel), breit = matchMedia('(min-width:900px)');
+  const ZEIT = ['0 bis 6', '6 bis 8', '8 bis 12', '12 bis 16', '16 bis 19', '19 bis 22', '22 bis 24'], STUNDEN = [6, 2, 4, 4, 3, 3, 2], AB = [0, 6, 8, 12, 16, 19, 22], TAG = ['Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa', 'So'];
+  const WERKTAG: Record<string, number[]> = { familie: [0, 1, 0, 1, 1, 1, 0], beruf: [0, 1, 0, 0, 1, 1, 0], buero: [0, 1, 1, 1, 1, 0, 0], immer: [1, 1, 1, 1, 1, 1, 1] };
+  const WOCHENENDE: Record<string, number[]> = { familie: [0, 0, 1, 1, 1, 1, 0], beruf: [0, 0, 1, 1, 1, 1, 0], buero: [0, 0, 0, 0, 0, 0, 0], immer: [1, 1, 1, 1, 1, 1, 1] };
+  const zeile = new Map<Element, number>();
+  const felder = TAG.map(t => ZEIT.map((z, y) => { const b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-label', `${t}, ${z} Uhr heizen`); druck(b, false); zeile.set(b, y); return b; }));
+  const legen = () => {
+    const schild = (t: string | number) => Object.assign(document.createElement('b'), { textContent: String(t) });
+    if (breit.matches) raster.replaceChildren(schild(''), ...AB.map(t => schild(t + ' Uhr')), ...felder.flatMap((f, x) => [schild(TAG[x]), ...f]));
+    else raster.replaceChildren(schild(''), ...TAG.map(schild), ...ZEIT.flatMap((_, y) => [schild(AB[y]), ...felder.map(f => f[y])]));
+  };
+  // Quer am Rechner liegen die Tage als Zeilen
+  legen(); breit.addEventListener('change', legen);
+  const zaehlen = () => {
+    const h = felder.flat().reduce((a, b) => a + (istAn(b) ? 0 : STUNDEN[zeile.get(b)!]), 0);
+    ergebnis.textContent = h ? `In ${h} von 168 Stunden pro Woche läuft die Heizung abgesenkt.` : 'Die Heizung läuft rund um die Uhr. Schalten Sie Felder aus.';
+  };
+  const vorlagen = $$('.vorlagen button', wurzel);
+  const nehmen = (n: string, langsam = false) => {
+    vorlagen.forEach(b => druck(b, b.dataset.w === n));
+    felder.forEach((f, x) => f.forEach((b, y) => { const an = (x > 4 ? WOCHENENDE : WERKTAG)[n][y]; if (langsam) gsap.delayedCall(D((x + y) * 0.035), () => { druck(b, an); zaehlen(); }); else druck(b, an); }));
+    zaehlen();
+  };
+  vorlagen.forEach(b => { b.onclick = () => nehmen(b.dataset.w!, true); });
+  nehmen(wurzel.dataset.vorlage!);
+
+  // Mit der Maus malt man über mehrere Felder, am Handy tippt man. So bleibt das Scrollen frei.
+  let malen: boolean | null = null, gemalt: Element | null = null;
+  const faerben = (b: Element | null) => { if (b && zeile.has(b)) { druck(b, malen); zaehlen(); vorlagen.forEach(x => druck(x, false)); } };
+  raster.addEventListener('pointerdown', e => { const b = (e.target as Element).closest('button'); if (b && e.pointerType === 'mouse') { malen = !istAn(b); faerben(b); gemalt = b; } });
+  raster.addEventListener('pointerover', e => { if (malen !== null && e.pointerType === 'mouse') faerben((e.target as Element).closest('button')); });
+  addEventListener('pointerup', () => { malen = null; });
+  raster.addEventListener('click', e => { const b = (e.target as Element).closest('button'); if (!b) return; if (gemalt === b) { gemalt = null; return; } gemalt = null; malen = !istAn(b); faerben(b); malen = null; });
+</script>

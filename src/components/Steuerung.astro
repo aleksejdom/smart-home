@@ -1,0 +1,96 @@
+---
+// Bedienoberfläche zum Ausprobieren: Glaskacheln vor einem Abendhimmel, der mit dem Regler wandert
+import Buehne from './Buehne.astro';
+import Icon from './Icon.astro';
+import reglerBild from '../assets/regler.webp';
+const arten = [{ m: 'heizung', name: 'Heizung', icon: 'thermometer' }, { m: 'licht', name: 'Licht', icon: 'lightbulb' }, { m: 'jalousie', name: 'Jalousien', icon: 'blinds' }];
+---
+<section class="abend pad steuerung" id="steuern">
+  <h2 class="gross steigt">Und jetzt Gerät für Gerät</h2>
+  <p class="lead">So fühlt sich eine Oberfläche von HausVisu an. Drehen, schieben, antippen. Alle Werte sind Beispiele.</p>
+  <div class="kacheln" data-staffel>
+    <div class="kachel glas grosser">
+      <div class="modi" role="group" aria-label="Was der Regler steuert">{arten.map((a, i) => <button type="button" data-m={a.m} aria-pressed={i === 0 ? 'true' : 'false'}><Icon name={a.icon} />{a.name}</button>)}</div>
+      <Buehne class="knauf k2" bild={reglerBild} alt="Großer Drehregler mit Leuchtstrichen"><p class="zahl" aria-hidden="true"><b>21,0°</b><span>angenehm</span></p></Buehne>
+      <label for="regler" class="vh">Wert des Reglers</label><input type="range" id="regler" min="0" max="1000" value="500" />
+    </div>
+    <div class="kachel glas leuchte" style="--v:.7"><label for="s-licht"><h3>Licht</h3></label>
+      <svg class="birne" viewBox="0 0 200 130" aria-hidden="true"><defs><linearGradient id="kegel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff3c4" /><stop offset="1" stop-color="#ffd25e" stop-opacity="0" /></linearGradient></defs><path class="kegel" d="M100 40-10 130h220z" fill="url(#kegel)" /><path d="M100 0v18" stroke="currentColor" stroke-width="3" /><path class="schirm" d="M62 46a38 30 0 0 1 76 0z" /></svg>
+      <input type="range" id="s-licht" min="0" max="100" value="70" /><output>70 %</output></div>
+    <div class="kachel glas" style="--j:.45"><label for="s-jal"><h3>Jalousien</h3></label>
+      <div class="fenster" aria-hidden="true"><div class="lamellen">{Array.from({ length: 9 }, () => <i></i>)}</div></div>
+      <input type="range" id="s-jal" min="0" max="100" value="45" /><output>45 % geschlossen</output></div>
+    <div class="kachel glas strom"><h3>Verbrauch heute</h3><p class="wert"><b>6,2</b> kWh</p><div class="saeulen" role="group" aria-label="Verbrauch je Tageszeit"></div></div>
+    <div class="kachel glas gehen"><h3>Haus verlassen</h3><p>Ein Tippen beim Gehen genügt.</p><button type="button" class="btn alles" aria-pressed="false"><span>Alles ausschalten</span><Icon name="power" /></button></div>
+  </div>
+</section>
+<style is:global>
+  .steuerung{display:grid;gap:18px}
+  .kacheln{display:grid;gap:14px;margin-top:clamp(6px,2vw,32px)}
+  .kachel{border-radius:30px;padding:22px;display:flex;flex-direction:column;gap:8px;overflow:hidden;position:relative}
+  .kachel output{font-weight:500}
+  .grosser{align-items:center;gap:6px}.grosser>input{max-width:420px}
+  .modi{display:flex;max-width:100%;gap:4px;padding:4px;border-radius:26px;background:#1a0d1d73;z-index:2}
+  .modi button{min-height:46px;padding:0 clamp(8px,2.4vw,18px);border-radius:22px;display:flex;align-items:center;gap:7px;font-weight:500;font-size:clamp(13.5px,3.7vw,16px);transition:background .25s,color .25s}.modi .i{width:19px;height:19px}
+  .modi [aria-pressed=true]{background:linear-gradient(120deg,#ffd25e,#ffb98a);color:#2c1830}
+  @media(hover:hover){.modi [aria-pressed=false]:hover{background:#ffffff24}}
+  @media(max-width:350px),(min-width:1000px) and (max-width:1160px){.modi .i{display:none}}
+  .k2{max-width:440px;margin:auto}
+  .leuchte::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(80% 70% at 50% 34%,#ffc45ecc,#ff8a5c55 55%,#0000 80%);opacity:calc(var(--v)*.75)}
+  .birne{width:min(100%,300px);margin:auto;height:150px;overflow:visible}.kegel{opacity:var(--v)}.schirm{fill:#fff1ea}
+  .fenster{flex:1;min-height:140px;border-radius:16px;background:radial-gradient(40% 46% at 68% 66%,#fff3c4,#ffd25e 30%,#0000 75%),linear-gradient(#7d4a86,#ff8f6b 60%,#ffd08a);overflow:hidden;box-shadow:inset 0 0 0 1px #fff1ea55}
+  .lamellen{height:100%;transform-origin:top;transform:scaleY(var(--j,.45));display:grid;gap:3px}.lamellen i{background:linear-gradient(#4b2a55,#321a3b)}
+  .saeulen{flex:1;min-height:140px;display:flex;align-items:flex-end;gap:5px}.saeulen button{flex:1;height:100%;display:flex;align-items:flex-end}
+  .saeulen i{display:block;width:100%;height:var(--h);border-radius:8px;background:linear-gradient(#ffd25e,#ff7a52 90%);opacity:.6;transition:opacity .2s}.saeulen button:is(:hover,:focus-visible,.akt) i{opacity:1}.wert b{font:400 44px/1 var(--fd)}
+  .gehen{justify-content:space-between}.alles{align-self:start}
+  @media(min-width:640px){.kacheln{grid-template-columns:repeat(2,1fr)}.gehen{grid-column:1/-1;flex-direction:row;align-items:center;flex-wrap:wrap;gap:12px 24px}.gehen .btn{align-self:center}}
+  @media(min-width:640px) and (max-width:999px){.grosser,.strom{grid-column:1/-1}}
+  @media(min-width:1000px){.kacheln{grid-template-columns:1.35fr 1fr 1fr}.grosser{grid-row:span 2;grid-column:1}.leuchte{grid-area:1/2;min-height:300px}.kachel:nth-child(3){grid-area:2/2}.strom{grid-area:1/3/3/4}}
+</style>
+<script>
+  import { $, $$, gsap, D, de, druck, fuellen } from '../scripts/util';
+  import { regler } from '../3d/regler';
+  type Art = 'heizung' | 'licht' | 'jalousie';
+  const wurzel = $('.steuerung'), schieber = $<HTMLInputElement>('#regler'), licht = $<HTMLInputElement>('#s-licht'), jal = $<HTMLInputElement>('#s-jal');
+  const zahl = $('.k2 .zahl b'), wort = $('.k2 .zahl span'), modi = $$('.modi button', wurzel);
+  const v: Record<Art, number> = { heizung: 0.5, licht: 0.7, jalousie: 0.45 };
+  let art: Art = 'heizung';
+  const setzen = (a: Art, p: number) => { v[a] = a === 'heizung' ? Math.round(p * 20) / 20 : p; malen(); };
+  const knauf = regler($('.k2', wurzel), p => { setzen(art, p); wach(); });
+
+  function malen() {
+    licht.value = String(v.licht * 100); jal.value = String(v.jalousie * 100); fuellen(licht); fuellen(jal);
+    licht.closest<HTMLElement>('.kachel')!.style.setProperty('--v', String(v.licht)); jal.closest<HTMLElement>('.kachel')!.style.setProperty('--j', String(v.jalousie));
+    const L = Math.round(v.licht * 100), J = Math.round(v.jalousie * 100), grad = 16 + v.heizung * 10;
+    licht.nextElementSibling!.textContent = L ? L + ' %' : 'Aus';
+    jal.nextElementSibling!.textContent = J > 99 ? 'Geschlossen' : J < 1 ? 'Offen' : J + ' % geschlossen';
+    zahl.textContent = art === 'heizung' ? de(grad, 1) + '°' : (art === 'licht' ? L : J) + ' %';
+    wort.textContent = art === 'heizung' ? (grad < 19 ? 'sparsam' : grad <= 22 ? 'angenehm' : 'sehr warm')
+      : art === 'licht' ? (L < 1 ? 'aus' : L < 40 ? 'gemütlich' : L < 80 ? 'hell' : 'zum Arbeiten') : J < 1 ? 'offen' : 'geschlossen';
+    schieber.value = String(v[art] * 1000); fuellen(schieber); schieber.setAttribute('aria-valuetext', `${zahl.textContent} ${wort.textContent}`);
+    // Der Himmel hinter dem Glas antwortet auf Wärme und Drehung
+    wurzel.style.setProperty('--warm', String(Math.max(0, v.heizung - 0.35) * 150)); wurzel.style.setProperty('--drift', (v[art] - 0.5) * 16 + '%');
+    knauf.setzen(v[art], art === 'heizung');
+  }
+  schieber.oninput = () => { setzen(art, +schieber.value / 1000); wach(); };
+  licht.oninput = () => { setzen('licht', +licht.value / 100); wach(); };
+  jal.oninput = () => { setzen('jalousie', +jal.value / 100); wach(); };
+  modi.forEach(b => { b.onclick = () => { art = b.dataset.m as Art; modi.forEach(x => druck(x, x === b)); malen(); gsap.fromTo('.k2 .zahl', { opacity: 0 }, { opacity: 1, duration: D(0.4) }); }; });
+
+  const kwh = [0.4, 0.9, 1, 0.7, 1.7, 1.5], saeulen = $('.saeulen', wurzel), wert = $('.wert', wurzel);
+  const zeitraum = (i: number) => `${i * 4} bis ${i * 4 + 4} Uhr`;
+  saeulen.innerHTML = kwh.map((k, i) => `<button type="button" aria-label="${zeitraum(i)}: ${de(k, 1)} kWh"><i style="--h:${(k / 1.7) * 100}%"></i></button>`).join('');
+  const alle = $$('button', saeulen);
+  alle.forEach((b, i) => { const s = () => { alle.forEach(x => x.classList.toggle('akt', x === b)); wert.innerHTML = `<b>${de(kwh[i], 1)}</b> kWh, ${zeitraum(i)}`; }; b.onpointerenter = b.onfocus = b.onclick = s; });
+  saeulen.onpointerleave = () => { alle.forEach(x => x.classList.remove('akt')); wert.innerHTML = `<b>${de(kwh.reduce((a, b) => a + b), 1)}</b> kWh`; };
+
+  // Haus verlassen: alle Kacheln laufen gemeinsam herunter, ein zweites Tippen holt sie zurück
+  const aus = $('.alles', wurzel); let vorher: typeof v | null = null;
+  function wach() { if (vorher) { vorher = null; druck(aus, false); aus.firstElementChild!.textContent = 'Alles ausschalten'; } }
+  aus.onclick = () => {
+    const ziel = vorher ?? { heizung: 0.1, licht: 0, jalousie: 1 }, merken = vorher ? null : { ...v };
+    gsap.to(v, { ...ziel, duration: D(0.9), ease: 'power2.inOut', onUpdate: malen, onComplete: malen });
+    vorher = merken; druck(aus, merken); aus.firstElementChild!.textContent = merken ? 'Wieder einschalten' : 'Alles ausschalten';
+  };
+  malen();
+</script>

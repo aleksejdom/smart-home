@@ -1,0 +1,9 @@
+---
+import Basis from '../layouts/Basis.astro';
+import Titel from '../components/Titel.astro';
+import Knopf from '../components/Knopf.astro';
+import { NAV } from '../data/site';
+---
+<Basis versteckt titel="Hier brennt kein Licht: Seite nicht gefunden | HausVisu" beschreibung="Diese Seite gibt es bei HausVisu nicht oder nicht mehr. Von hier kommen Sie zurück zur Startseite und zu allen Themen der Gebäudesteuerung.">
+  <section class="uheld hell"><div><Titel text="Hier brennt kein Licht" /><p class="lead">Diese Seite gibt es nicht oder nicht mehr. Eine Tür weiter sind Sie richtig.</p><Knopf href="/">Zur Startseite</Knopf></div><ul class="haken" style="align-self:center">{NAV.map(n => <li><a class="zug" href={n.href}>{n.name}</a></li>)}</ul></section>
+</Basis>

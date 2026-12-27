@@ -1,0 +1,35 @@
+{
+  "name": "hausvisu",
+  "type": "module",
+  "version": "1.0.0",
+  "private": true,
+  "engines": {
+    "node": ">=22.23.4"
+  },
+  "scripts": {
+    "dreid": "node scripts/dreid-buendeln.mjs",
+    "dev": "npm run dreid && astro dev",
+    "build": "npm run dreid && astro build",
+    "check": "npm run dreid && astro check",
+    "start": "node ./dist/server/entry.mjs"
+  },
+  "dependencies": {
+    "@astrojs/node": "^11.2.2",
+    "@astrojs/sitemap": "^3.7.8",
+    "@fontsource/geist": "^6.0.1",
+    "@fontsource/geist-serif": "^6.0.1",
+    "astro": "^7.5.3",
+    "gsap": "^3.15.1",
+    "nodemailer": "^11.4.1"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@types/node": "^22.20.8",
+    "@types/nodemailer": "^8.0.2",
+    "@types/three": "^0.188.0",
+    "esbuild": "^0.28.2",
+    "lucide-static": "^1.96.0",
+    "three": "^0.188.0",
+    "typescript": "^6.0.3"
+  }
+}

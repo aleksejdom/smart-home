@@ -1,0 +1,58 @@
+---
+// Ein Wohnzimmer, das auf vier Knöpfe hört. Zeigt, was eine Szene ist, ohne das Wort zu brauchen.
+import Icon from './Icon.astro';
+const szenen = [{ s: 'morgen', name: 'Aufstehen', icon: 'sunrise' }, { s: 'weg', name: 'Alle weg', icon: 'door-open' }, { s: 'film', name: 'Filmabend', icon: 'clapperboard' }, { s: 'nacht', name: 'Schlafen', icon: 'moon' }];
+---
+<div class="raumbild abend" data-s="film">
+  <svg viewBox="0 0 800 640" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Gezeichnetes Wohnzimmer mit Fenster, Lampe und Sofa">
+    <defs>
+      <linearGradient id="rw" x1="0" y1="0" x2="0" y2="1"><stop class="w1" /><stop offset="1" class="w2" /></linearGradient>
+      <linearGradient id="rh" x1="0" y1="0" x2="0" y2="1"><stop class="h1" /><stop offset="1" class="h2" /></linearGradient>
+      <radialGradient id="rl"><stop stop-color="#ffe9a8" stop-opacity=".95" /><stop offset=".45" stop-color="#ffb35c" stop-opacity=".45" /><stop offset="1" stop-color="#ff8a5c" stop-opacity="0" /></radialGradient>
+      <linearGradient id="rs" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#f0694f" /><stop offset="1" stop-color="#a8324a" /></linearGradient>
+      <clipPath id="rf"><rect x="90" y="80" width="330" height="250" rx="16" /></clipPath>
+    </defs>
+    <rect width="800" height="640" fill="url(#rw)" /><rect y="470" width="800" height="170" class="boden" />
+    <g clip-path="url(#rf)"><rect x="90" y="80" width="330" height="250" fill="url(#rh)" /><circle class="gestirn" cx="300" cy="200" r="34" /><path class="huegel" d="M90 300c70-50 130-50 190-18s100 10 140-22v80H90z" />
+      <g class="rollo">{Array.from({ length: 9 }, (_, i) => <rect x="90" y={80 + i * 28} width="330" height="25" />)}</g></g>
+    <rect x="90" y="80" width="330" height="250" rx="16" fill="none" stroke="#fff1ea" stroke-opacity=".7" stroke-width="6" />
+    <circle class="schein" cx="620" cy="205" r="300" fill="url(#rl)" />
+    <path d="M620 210v290M575 500h90" stroke="#1f1024" stroke-width="8" stroke-linecap="round" /><path class="lampe" d="M560 215l24-80h72l24 80z" />
+    <ellipse cx="330" cy="535" rx="290" ry="30" fill="#0003" />
+    <g fill="url(#rs)"><rect x="120" y="370" width="410" height="110" rx="34" /><rect x="90" y="410" width="80" height="110" rx="30" /><rect x="480" y="410" width="80" height="110" rx="30" /><rect x="140" y="440" width="370" height="76" rx="22" /></g><rect x="180" y="392" width="92" height="70" rx="18" fill="#ffd25e" transform="rotate(-8 226 427)" />
+  </svg>
+  <div class="tafel glas">
+    <p class="tafel-kopf"><span>Wohnzimmer</span><b aria-live="polite">Filmabend</b></p>
+    <dl><div><dt>Licht</dt><dd data-w="licht">20 %</dd></div><div><dt>Heizung</dt><dd data-w="heizung">21 °C</dd></div><div><dt>Jalousie</dt><dd data-w="jal">zu</dd></div></dl>
+    <div class="tafel-knoepfe" role="group" aria-label="Was gerade passiert">{szenen.map(s => <button type="button" data-s={s.s} aria-pressed={s.s === 'film' ? 'true' : 'false'}><Icon name={s.icon} />{s.name}</button>)}</div>
+  </div>
+</div>
+<style is:global>
+  .raumbild{border-radius:36px;min-height:clamp(520px,66vh,680px);display:flex;align-items:flex-end;padding:14px;--w1:#5b2f57;--w2:#2b1430;--h1:#241036;--h2:#c2563f;--jal:1;--schein:.5;--gx:120px}
+  .raumbild::before{display:none}.raumbild>svg{position:absolute;inset:0;width:100%;height:calc(100% - 130px);z-index:-1;background:linear-gradient(var(--w1),var(--w2))}
+  .raumbild[data-s=morgen]{--w1:#f6b79f;--w2:#d9787a;--h1:#8fd0d6;--h2:#ffe3a6;--jal:0;--schein:.25}
+  .raumbild[data-s=weg]{--w1:#8aa7a8;--w2:#4c5f6d;--h1:#79b9c4;--h2:#e8f1e4;--jal:.5;--schein:0}
+  .raumbild[data-s=nacht]{--w1:#1e1330;--w2:#0d0a1c;--h1:#0a0d2a;--h2:#1c3a55;--jal:.88;--schein:0}
+  .raumbild :is(.w1,.w2,.h1,.h2){transition:stop-color .8s}.w1{stop-color:var(--w1)}.w2{stop-color:var(--w2)}.h1{stop-color:var(--h1)}.h2{stop-color:var(--h2)}
+  .boden{fill:#1a0d1d;opacity:.42}.huegel{fill:#0c4a50;opacity:.7}.gestirn{fill:#fff6d8;transition:transform .9s cubic-bezier(.2,.8,.2,1)}
+  .raumbild[data-s=film] .gestirn{transform:translateY(180px)}.raumbild[data-s=weg] .gestirn{transform:translate(20px,-70px)}.raumbild[data-s=nacht] .gestirn{transform:translate(-120px,-50px)}
+  .rollo{transform-origin:0 80px;transform:scaleY(var(--jal));transition:transform .9s cubic-bezier(.2,.8,.2,1);fill:#f7dfd8}
+  .schein{opacity:var(--schein);transition:opacity .8s;transform-origin:620px 205px}.lampe{fill:color-mix(in oklab,#ffe9a8 calc(var(--schein)*200%),#7d5a80);transition:fill .8s}
+  .tafel{width:100%;border-radius:26px;padding:16px;display:grid;gap:12px}.tafel-kopf{display:flex;justify-content:space-between;gap:12px;font-weight:500}.tafel-kopf b{font-weight:600}
+  .tafel dl{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.tafel dt{font-size:14px}.tafel dd{font:400 clamp(24px,2.6vw,34px)/1.1 var(--fd)}
+  .tafel-knoepfe{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}.tafel-knoepfe button{min-height:52px;padding:6px 10px;border-radius:17px;background:var(--chip);display:flex;align-items:center;justify-content:center;gap:8px;font-weight:500;font-size:15px;transition:background .3s,color .3s,transform .15s}
+  .tafel-knoepfe button:active{transform:scale(.96)}.tafel-knoepfe [aria-pressed=true]{background:linear-gradient(120deg,#ffd25e,#ffb98a);color:#2c1830}
+  @media(hover:hover){.tafel-knoepfe [aria-pressed=false]:hover{background:var(--chiph)}}
+  @media(min-width:1200px){.tafel{padding:20px 22px}.tafel-knoepfe{grid-template-columns:repeat(4,1fr)}.tafel-knoepfe button{flex-direction:column;gap:4px;padding:10px 4px}}
+</style>
+<script>
+  import { $, $$, druck, gsap, D } from '../scripts/util';
+  const bild = $('.raumbild'), knoepfe = $$('.tafel-knoepfe button', bild), feld = (n: string) => $(`[data-w=${n}]`, bild);
+  const WERTE: Record<string, [number, number, string]> = { morgen: [10, 21, 'offen'], weg: [0, 17, 'halb zu'], film: [20, 21, 'zu'], nacht: [0, 18, 'fast zu'] };
+  const jetzt = { licht: 20, heizung: 21 };
+  knoepfe.forEach(b => { b.onclick = () => {
+    const s = b.dataset.s!, [licht, heizung, jal] = WERTE[s];
+    bild.dataset.s = s; knoepfe.forEach(x => druck(x, x === b)); $('.tafel-kopf b', bild).textContent = b.textContent!.trim(); feld('jal').textContent = jal;
+    gsap.to(jetzt, { licht, heizung, duration: D(0.8), overwrite: true, onUpdate() { feld('licht').textContent = Math.round(jetzt.licht) ? Math.round(jetzt.licht) + ' %' : 'aus'; feld('heizung').textContent = Math.round(jetzt.heizung) + ' °C'; } });
+  }; });
+</script>
