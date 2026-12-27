@@ -50,9 +50,8 @@ const foto = Object.values(import.meta.glob<{ default: ImageMetadata }>('../asse
   /* Am Handy liegt das Foto quer über dem Text, ab Tablet rund daneben */
   .portraet{width:100%;height:auto;aspect-ratio:16/10;border-radius:18px;object-fit:cover;object-position:50% 30%;display:grid;place-items:center;background:linear-gradient(145deg,#ffd25e,#ff8a5c);color:#2c1830;font:var(--fw) 34px/1 var(--fd)}
   .person h2{font:var(--fw) clamp(24px,2.4vw,32px)/1.15 var(--fd);letter-spacing:-.02em;margin-bottom:12px}.person p{font-size:15px;line-height:1.5;text-wrap:pretty}.person .reihe{gap:16px 24px}.person>div{padding-inline:4px}
-  @media(min-width:900px){.person{grid-template-columns:auto 1fr auto;align-items:center;padding:26px 32px;gap:28px}.portraet{width:132px;height:132px;aspect-ratio:1;border-radius:50%;object-position:46% 30%;box-shadow:0 0 0 4px #ffd25e,0 0 0 9px #ffd25e33}}
-  @media(min-width:1100px){.fuss-in{grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:clamp(40px,5vw,88px);align-items:center}.fuss-in>*{grid-column:1/-1}.fuss-in>.gross,.fuss-in>.person{grid-column:auto}.person{grid-template-columns:auto 1fr;gap:22px 28px}.person .reihe{grid-column:2}.person{align-items:start}.person .portraet{margin-top:9px}}
-  @media(min-width:900px){.fuss-in>.spalten{margin-top:clamp(24px,3vw,48px)}}
+  @media(min-width:900px){.person{grid-template-columns:auto 1fr auto;align-items:center;padding:26px 32px;gap:28px}.portraet{width:132px;height:132px;aspect-ratio:1;border-radius:50%;object-position:46% 30%;}}
+  @media(min-width:1100px){.fuss-in{grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:clamp(40px,5vw,88px);align-items:center}.fuss-in>*{grid-column:1/-1}.fuss-in>.gross,.fuss-in>.person{grid-column:auto}.person{grid-template-columns:auto 1fr;gap:22px 28px}.person .reihe{grid-column:2}.person{align-items:start;column-gap:40px}.person>div:not(.reihe){padding-top:10px}}
   /* Fußbereich: Marke, drei Teile mit Überschrift, Schlusszeile. Am Handy untereinander mit Trennlinien */
   .spalten{display:grid;gap:0;margin-top:8px}.spalten>*{padding:22px 0;border-top:1px solid #fff1ea24}
   .f-logo{display:inline-flex;align-items:center;gap:10px;min-height:44px;font:700 26px/1 var(--fd);letter-spacing:-.02em;text-decoration:none}.f-logo svg{width:28px;height:28px;flex:none}
@@ -62,6 +61,7 @@ const foto = Object.values(import.meta.glob<{ default: ImageMetadata }>('../asse
   .f-seiten{display:grid;grid-template-columns:1fr 1fr;column-gap:20px}.f-teil address{font-style:normal;line-height:1.55;padding-top:6px}
   .f-ende{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:4px 20px;border-top:1px solid #fff1ea24;padding-top:10px;font-size:15px}.f-ende p:last-child{display:flex;gap:22px}.f-ende p:first-child{opacity:.75}
   .fuss-in>.spalten,.fuss-in>.f-ende{margin-block:-8px 0}
+  @media(min-width:900px){.fuss-in>.spalten{margin-top:clamp(30px,3.6vw,60px)}}
   @media(min-width:600px) and (max-width:899px){.spalten{grid-template-columns:1fr 1fr;column-gap:20px}.f-marke,.spalten nav{grid-column:1/-1}}
   @media(min-width:900px){.f-seiten .zug{white-space:nowrap}.spalten{grid-template-columns:1.1fr 1.4fr 1fr .8fr;gap:clamp(28px,4vw,64px);border-top:1px solid #fff1ea24;padding-top:34px;margin-top:14px}.spalten>*{padding:0;border:0}.f-teil h2{margin-bottom:10px}}
   .wasserzeichen{display:block;width:100%;overflow:visible;margin-bottom:clamp(14px,3vw,44px);user-select:none;-webkit-user-select:none}
