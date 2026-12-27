@@ -76,19 +76,18 @@ export function regler(el: HTMLElement, gedreht: (p: number) => void) {
 
   // Drehen geht auch, solange das 3D-Modell noch lädt oder fehlt
   const winkel = (e: PointerEvent) => { const b = el.getBoundingClientRect(); return Math.atan2(e.clientY - b.top - b.height / 2, e.clientX - b.left - b.width / 2); };
+  // Direkt über der Mitte springt der Winkel, dort zählt die Bewegung nicht
+  const mitte = (e: PointerEvent) => { const b = el.getBoundingClientRect(); return Math.hypot(e.clientX - b.left - b.width / 2, e.clientY - b.top - b.height / 2) < b.width * 0.1; };
   let zuletzt = 0;
   ziehen(el, {
     anfang: e => { zuletzt = winkel(e); },
     // Tippen springt direkt an die Stelle
     tippen: e => { let a = winkel(e) - Math.PI * 0.75; while (a < 0) a += Math.PI * 2; const p = a / BOGEN; gedreht(p <= 1 ? p : p < 1.165 ? 1 : 0); },
-    bewegen: (dx, _dy, e) => {
-      let d: number;
-      if (e.pointerType === 'touch') d = dx / 260;
-      else {
-        const a = winkel(e); d = a - zuletzt; zuletzt = a;
-        if (d > Math.PI) d -= 2 * Math.PI; if (d < -Math.PI) d += 2 * Math.PI;
-        d /= BOGEN;
-      }
+    bewegen: (_dx, _dy, e) => {
+      // Maus und Daumen führen den Knauf im Kreis, wie an einem echten Drehregler
+      const a = winkel(e); let d = a - zuletzt; zuletzt = a;
+      if (d > Math.PI) d -= 2 * Math.PI; if (d < -Math.PI) d += 2 * Math.PI;
+      d = mitte(e) ? 0 : d / BOGEN;
       gedreht(Math.max(0, Math.min(1, s.p + d)));
     },
   });

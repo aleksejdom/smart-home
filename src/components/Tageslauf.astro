@@ -134,16 +134,17 @@ const schritte = [
   zeit.oninput = () => stellen(+zeit.value);
   drehen(); stellen(20, 'start');
 
-  // Zeiger mit der Maus im Kreis führen, am Handy waagerecht wischen. Tippen springt zur nächsten Tageszeit.
+  // Zeiger mit Maus oder Daumen im Kreis führen. Tippen springt zur nächsten Tageszeit.
   let roh = 0, zuletzt = 0;
   const winkel = (e: PointerEvent) => { const b = uhr.getBoundingClientRect(); return Math.atan2(e.clientY - b.top - b.height / 2, e.clientX - b.left - b.width / 2); };
   ziehen(uhr as unknown as HTMLElement, {
     anfang: e => { roh = +zeit.value; zuletzt = winkel(e); },
     tippen: () => stellen(Object.values(UHR).find(t => t > +zeit.value) ?? UHR.morgen),
-    bewegen: (dx, _dy, e) => {
+    bewegen: (_dx, _dy, e) => {
       const a = winkel(e); let d = a - zuletzt; zuletzt = a;
       if (d > Math.PI) d -= 2 * Math.PI; if (d < -Math.PI) d += 2 * Math.PI;
-      roh = Math.max(0, Math.min(24, roh + (e.pointerType === 'touch' ? dx / 11 : (d / Math.PI) * 6)));
+      const b = uhr.getBoundingClientRect(), nah = Math.hypot(e.clientX - b.left - b.width / 2, e.clientY - b.top - b.height / 2) < b.width * 0.1;
+      if (!nah) roh = Math.max(0, Math.min(24, roh + (d / Math.PI) * 6));
       stellen(roh);
     },
   });
