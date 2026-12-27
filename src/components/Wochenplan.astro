@@ -57,16 +57,18 @@ const vorlagen = [['familie', 'Familie'], ['beruf', 'Berufstätig'], ['buero', '
   .annahme{font-weight:600}
   .spiel{display:grid;gap:12px}.spiel-kopf{display:grid;gap:4px}.spiel h3{font:var(--fw) clamp(24px,2.6vw,34px)/1.15 var(--fd)}
   .vorlagen{flex-wrap:nowrap;gap:6px}.vorlagen button{min-height:44px;padding:0 4px;font-size:14px;white-space:nowrap;flex:1;justify-content:center}
-  .raster{display:grid;grid-template-columns:18px repeat(7,minmax(0,1fr));gap:2px;margin-inline:-8px;user-select:none;-webkit-user-select:none;touch-action:pan-y}
-  .raster b{font-weight:500;font-size:13.5px;display:grid;place-items:center}
+  .raster{display:grid;grid-template-columns:auto repeat(7,minmax(0,1fr));gap:2px;margin-inline:-6px;user-select:none;-webkit-user-select:none;touch-action:pan-y}
+  .raster b{font-weight:500;font-size:13.5px;display:grid;place-items:center}@media(max-width:899px){.raster b:nth-child(8n+1){justify-items:end;padding-right:5px;font-size:12.5px;white-space:nowrap;opacity:.9}}
   .raster button{height:38px;border-radius:9px;background:#04262acc;transition:background .25s,transform .25s}.raster button:active{transform:scale(.9)}
   .raster button[aria-pressed=true]{background:linear-gradient(150deg,#ffd25e,#ff9a73)}
+  /* Gelbe Felder tragen ein Heizkörper-Symbol, damit klar ist: Hier wird geheizt */
+  .raster button{display:grid;place-items:center}.raster button::after{content:"";width:17px;height:17px;background:#2c1830;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2224%22 height=%2224%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22 %3E %3Cpath d=%22M11 8c2-3-2-3 0-6%22 /%3E %3Cpath d=%22M15.5 8c2-3-2-3 0-6%22 /%3E %3Cpath d=%22M6 10h.01%22 /%3E %3Cpath d=%22M6 14h.01%22 /%3E %3Cpath d=%22M10 16v-4%22 /%3E %3Cpath d=%22M14 16v-4%22 /%3E %3Cpath d=%22M18 16v-4%22 /%3E %3Cpath d=%22M20 6a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h3%22 /%3E %3Cpath d=%22M5 20v2%22 /%3E %3Cpath d=%22M19 20v2%22 /%3E %3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2224%22 height=%2224%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22 %3E %3Cpath d=%22M11 8c2-3-2-3 0-6%22 /%3E %3Cpath d=%22M15.5 8c2-3-2-3 0-6%22 /%3E %3Cpath d=%22M6 10h.01%22 /%3E %3Cpath d=%22M6 14h.01%22 /%3E %3Cpath d=%22M10 16v-4%22 /%3E %3Cpath d=%22M14 16v-4%22 /%3E %3Cpath d=%22M18 16v-4%22 /%3E %3Cpath d=%22M20 6a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h3%22 /%3E %3Cpath d=%22M5 20v2%22 /%3E %3Cpath d=%22M19 20v2%22 /%3E %3C/svg%3E") center/contain no-repeat;opacity:0;scale:.5;transition:opacity .25s,scale .3s}.raster button[aria-pressed=true]::after{opacity:.8;scale:1}
   .ergebnis{font-weight:500;font-size:17px}
   .mehr{border-radius:22px;padding:0 18px}.mehr summary{min-height:54px;display:flex;justify-content:space-between;align-items:center;gap:12px;font-weight:500;cursor:pointer;list-style:none}.mehr summary::-webkit-details-marker{display:none}.mehr summary .i{transition:transform .3s}.mehr[open] summary .i{transform:rotate(180deg)}
   .annahmen{display:grid;gap:16px;padding:6px 0 16px}.annahmen>div{display:grid;gap:8px;align-content:start}.annahmen label{display:flex;justify-content:space-between}.annahmen output{font-weight:600}.annahmen input{width:100%;height:46px}
   .quelle{font-size:14px;line-height:1.5;padding-bottom:18px;max-width:80em}.quelle a{text-decoration:underline;text-underline-offset:3px}
   @media(min-width:900px){.mehr{max-width:760px}.annahmen{gap:24px!important}}
-  @media(min-width:601px){.raster{margin:0;gap:5px;grid-template-columns:2.4em repeat(7,minmax(0,1fr))}.raster button{height:44px}.vorlagen button{flex:none;padding:0 18px}.annahmen{grid-template-columns:1.2fr 1fr 1fr;gap:32px}}
+  @media(min-width:601px){.raster{margin:0;gap:5px}.raster button{height:44px}.vorlagen button{flex:none;padding:0 18px}.annahmen{grid-template-columns:1.2fr 1fr 1fr;gap:32px}}
   @media(min-width:900px){.ersparnis dd b{font-size:clamp(30px,3.4vw,56px)}.woche{gap:30px}.woche-kopf{grid-template-columns:1.15fr 1fr;align-items:center}.ersparnis{padding:26px 30px;gap:16px}.raster{grid-auto-flow:column;grid-template-columns:auto;grid-template-rows:auto repeat(7,40px);grid-auto-columns:minmax(0,1fr)}.raster button{height:auto}.mehr{padding:0 30px}}
 </style>
 <script>
@@ -80,7 +82,7 @@ const vorlagen = [['familie', 'Familie'], ['beruf', 'Berufstätig'], ['buero', '
   const legen = () => {
     const schild = (t: string | number) => Object.assign(document.createElement('b'), { textContent: String(t) });
     if (breit.matches) raster.replaceChildren(schild(''), ...AB.map(t => schild(t + ' Uhr')), ...felder.flatMap((f, x) => [schild(TAG[x]), ...f]));
-    else raster.replaceChildren(schild(''), ...TAG.map(schild), ...ZEIT.flatMap((_, y) => [schild(AB[y]), ...felder.map(f => f[y])]));
+    else raster.replaceChildren(schild('ab'), ...TAG.map(schild), ...ZEIT.flatMap((_, y) => [schild(AB[y] + ' Uhr'), ...felder.map(f => f[y])]));
   };
   // Quer am Rechner liegen die Tage als Zeilen
   legen(); breit.addEventListener('change', legen);
