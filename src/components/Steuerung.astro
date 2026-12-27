@@ -21,7 +21,7 @@ const arten = [{ m: 'licht', name: 'Licht', icon: 'lightbulb' }, { m: 'heizung',
     <div class="geraet" data-g="handy" role="group" aria-label="Beispiel für ein Dashboard">
       <div class="schirm abend"><div class="dash">
         <div class="leiste" aria-hidden="true"><span class="zeit">18:30</span><span><Icon name="signal" /><Icon name="wifi" /><Icon name="battery-full" /></span></div>
-        <div class="gruss"><div><h3>Ganzes Haus</h3><p class="lage"></p></div><button type="button" class="zurueck glas" hidden><Icon name="house" />Übersicht</button></div>
+        <div class="gruss"><div><h3>Ganzes Haus</h3><p class="lage"></p></div><span class="knoepfe"><button type="button" class="zurueck glas" hidden><Icon name="house" />Übersicht</button><button type="button" class="sparknopf glas" aria-haspopup="dialog"><Icon name="piggy-bank" /><span>Gespart</span></button></span></div>
         <Buehne class="modell" bild={wohnungBild} alt="Wohnung mit Terrasse von oben, in mehreren Räumen brennt Licht" />
         <div class="zimmer" role="group" aria-label="Zimmer wählen">{zimmer.map(z => <div class="glas"><button type="button" class="wahl-z" aria-pressed="false"><Icon name={z.icon} /><span>{z.name}</span><small></small></button><button type="button" class="schalter-z" role="switch" aria-checked="false" aria-label={`Licht ${z.name}`}><i></i></button></div>)}</div>
         <div class="stellen">
@@ -33,6 +33,12 @@ const arten = [{ m: 'licht', name: 'Licht', icon: 'lightbulb' }, { m: 'heizung',
         </div>
         <div class="szenen" role="group" aria-label="Szenen">{szenen.map(x => <button type="button" class="glas" data-s={x.s} aria-pressed={x.s === 'abend' ? 'true' : 'false'}><Icon name={x.icon} /><span>{x.name}</span></button>)}</div>
         <div class="glas strom"><h3>Verbrauch heute</h3><p class="wert"><b>6,2</b> kWh</p><div class="saeulen" role="group" aria-label="Verbrauch je Tageszeit"></div></div>
+      </div>
+      <div class="spar" role="dialog" aria-labelledby="spar-titel" hidden>
+        <div class="spar-kopf"><div><h3 id="spar-titel">Gespart</h3><p>Energie je Monat, Beispielwerte</p></div><button type="button" class="spar-zu glas"><Icon name="x" />Schließen</button></div>
+        <dl class="spar-summe"><div class="glas"><dt>Dieses Jahr</dt><dd><b class="s-kwh"></b> kWh</dd></div><div class="glas"><dt>Das sind</dt><dd><b class="s-euro"></b> €</dd></div></dl>
+        <div class="glas spar-bild"><p class="spar-monat" aria-live="polite"></p><div class="spar-saeulen" role="group" aria-label="Ersparnis je Monat"></div></div>
+        <p class="spar-hinweis"><Icon name="leaf" /><span></span></p>
       </div></div>
     </div>
   </div>
@@ -56,6 +62,19 @@ const arten = [{ m: 'licht', name: 'Licht', icon: 'lightbulb' }, { m: 'heizung',
   .leiste::after{content:"";position:absolute;left:50%;top:-2px;width:82px;height:24px;border-radius:12px;background:#000;translate:-50% 0}
   [data-g=tablet] .leiste::after{width:9px;height:9px;top:-7px}
   .gruss{padding:3px 5px 0;display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:50px}.gruss h3{font:var(--fw) 23px/1.15 var(--fd);white-space:nowrap}.gruss p{font-size:13.5px}
+  .knoepfe{display:flex;gap:6px;flex:none}.sparknopf{min-height:44px;min-width:44px;padding:0 13px;border-radius:22px;display:flex;align-items:center;justify-content:center;gap:6px;font-size:14px;font-weight:500}.sparknopf .i{width:18px;height:18px;color:#ffd25e}
+  .zurueck:not([hidden])+.sparknopf{padding:0}.zurueck:not([hidden])+.sparknopf span{display:none}@container(min-width:600px){.zurueck:not([hidden])+.sparknopf{padding:0 13px}.zurueck:not([hidden])+.sparknopf span{display:inline}}
+  /* Statistik: liegt als eigene Ansicht über dem Dashboard */
+  .schirm{position:relative}.spar{position:absolute;inset:44px 0 0;padding:10px 14px 16px;display:grid;grid-template-rows:auto auto minmax(0,1fr) auto;gap:10px;background:#1d1024f2;-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);border-radius:22px 22px 0 0}
+  .spar-kopf{display:flex;justify-content:space-between;align-items:center;gap:10px}.spar-kopf h3{font:var(--fw) 23px/1.15 var(--fd)}.spar-kopf p{font-size:13.5px;line-height:1.3}
+  .spar-zu{min-height:44px;padding:0 13px;border-radius:22px;display:flex;align-items:center;gap:6px;font-size:14px;font-weight:500;flex:none}.spar-zu .i{width:17px;height:17px}
+  .spar-summe{display:grid;grid-template-columns:1fr 1fr;gap:8px}.spar-summe>div{border-radius:18px;padding:11px 11px;display:grid;gap:2px}.spar-summe dt{font-size:13px}.spar-summe dd{font-size:14px;white-space:nowrap}.spar-summe b{font:var(--fw) clamp(20px,7.4cqi,26px)/1.1 var(--fd);color:#ffd25e}
+  .spar-bild{border-radius:20px;padding:13px 12px 10px;display:grid;grid-template-rows:auto minmax(0,1fr);gap:10px;min-height:0}.spar-monat{font-size:14px;line-height:1.3}.spar-monat b{font-weight:600;color:#ffd25e}
+  .spar-saeulen{display:flex;gap:3px;min-height:0}.spar-saeulen button{flex:1;min-width:0;display:grid;grid-template-rows:minmax(0,1fr) auto;gap:5px;font-size:11px;line-height:1.2;border-radius:8px}
+  .spar-saeulen span{display:flex;align-items:flex-end;min-height:0}.spar-saeulen i{display:block;width:100%;height:var(--h);min-height:4px;border-radius:6px;background:linear-gradient(#ffd25e,#ff7a52 90%);opacity:.55;transform-origin:50% 100%;transition:opacity .2s}
+  .spar-saeulen [aria-pressed=true] i{opacity:1}.spar-saeulen [aria-pressed=true]{color:#ffd25e;font-weight:600}@media(hover:hover){.spar-saeulen button:hover i{opacity:.85}}
+  .spar-hinweis{display:flex;gap:8px;align-items:flex-start;font-size:13px;line-height:1.35}.spar-hinweis .i{width:17px;height:17px;flex:none;color:#ffd25e;margin-top:1px}
+  @container(min-width:600px){.spar{padding:14px 22px 20px;gap:14px;grid-template:auto minmax(0,1fr) auto/230px minmax(0,1fr)}.spar-kopf,.spar-hinweis{grid-column:1/-1}.spar-summe{grid-template-columns:1fr;align-content:start;gap:12px}.spar-summe b{font-size:34px}.spar-saeulen{gap:10px}.spar-saeulen button{font-size:13px}.spar-monat{font-size:16px}}
   .zurueck{min-height:44px;padding:0 13px;border-radius:22px;display:flex;align-items:center;gap:6px;font-size:14px;font-weight:500;flex:none}.zurueck .i{width:17px;height:17px}
   .modell{min-height:0;margin-inline:-11px;-webkit-mask:linear-gradient(#0000,#000 9% 90%,#0000);mask:linear-gradient(#0000,#000 9% 90%,#0000)}
   .zimmer{display:grid;grid-template-columns:repeat(5,1fr);gap:5px}.zimmer>div{border-radius:16px;display:grid;overflow:hidden;transition:background .25s,color .25s}
@@ -162,6 +181,26 @@ const arten = [{ m: 'licht', name: 'Licht', icon: 'lightbulb' }, { m: 'heizung',
   const alle = $$('button', saeulen);
   alle.forEach((b, i) => { const s = () => { alle.forEach(x => x.classList.toggle('akt', x === b)); wert.innerHTML = `<b>${de(kwh[i], 1)}</b> kWh, ${zeitraum(i)}`; }; b.onpointerenter = b.onfocus = b.onclick = s; });
   saeulen.onpointerleave = () => { alle.forEach(x => x.classList.remove('akt')); wert.innerHTML = `<b>${de(kwh.reduce((a, b) => a + b), 1)}</b> kWh`; };
+
+  // Statistik „Gespart“: Beispielwerte je Monat, passend zum Heizplan (1.320 kWh und 170 € im Jahr)
+  const MONATE = ['Januar', 'Februar', 'März', 'April', 'Mai', 'Juni', 'Juli', 'August', 'September', 'Oktober', 'November', 'Dezember'];
+  const GESPART = [230, 200, 160, 90, 30, 10, 10, 10, 40, 120, 190, 230], euro = (k: number) => Math.round((k * 170) / 1320);
+  const spar = $('.spar', wurzel), dash = $('.dash', wurzel), auf = $('.sparknopf', wurzel), zu = $('.spar-zu', wurzel), balken = $('.spar-saeulen', wurzel), monat = $('.spar-monat', wurzel);
+  const summe = GESPART.reduce((a, b) => a + b);
+  $('.s-kwh', spar).textContent = de(summe); $('.s-euro', spar).textContent = de(euro(summe));
+  $('.spar-hinweis span', spar).textContent = `Im Schnitt ${de(Math.round(summe / 12))} kWh im Monat. Im Winter spart der Heizplan am meisten.`;
+  balken.innerHTML = GESPART.map((k, i) => `<button type="button" aria-pressed="false" aria-label="${MONATE[i]}: ${k} kWh, ${euro(k)} €"><span><i style="--h:${(k / 230) * 100}%"></i></span>${MONATE[i][0]}</button>`).join('');
+  const monate = $$('button', balken);
+  const zeigeMonat = (i: number) => { monate.forEach((b, n) => druck(b, n === i)); monat.innerHTML = `${MONATE[i]}: <b>${GESPART[i]} kWh</b> gespart, das sind <b>${euro(GESPART[i])} €</b>`; };
+  monate.forEach((b, i) => { b.onclick = () => zeigeMonat(i); });
+  zeigeMonat(new Date().getMonth());
+  const statistik = (offen: boolean) => {
+    spar.hidden = !offen; dash.inert = offen;
+    if (offen) { zu.focus({ preventScroll: true }); gsap.fromTo(spar, { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: D(0.35), ease: 'power2.out' }); gsap.fromTo($$('i', balken), { scaleY: 0 }, { scaleY: 1, duration: D(0.6), stagger: D(0.03), ease: 'power3.out' }); }
+    else auf.focus({ preventScroll: true });
+  };
+  auf.onclick = () => statistik(true); zu.onclick = () => statistik(false);
+  spar.onkeydown = e => { if (e.key === 'Escape') statistik(false); };
 
   malen();
 </script>
