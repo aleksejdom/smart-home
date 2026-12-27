@@ -4,8 +4,6 @@ import { baukasten } from './baukasten';
 import { buehne, textur, ziehen } from './buehne';
 import { gsap, D } from '../scripts/util';
 // Foto-Texturen mit Normal Maps von Poly Haven (CC0), auf 512 px verkleinert
-import holzD from '../assets/texturen/holz-d.webp?url';
-import holzN from '../assets/texturen/holz-n.webp?url';
 import marmorD from '../assets/texturen/marmor-d.webp?url';
 import marmorN from '../assets/texturen/marmor-n.webp?url';
 import moebelD from '../assets/texturen/moebel-d.webp?url';
@@ -13,6 +11,10 @@ import moebelN from '../assets/texturen/moebel-n.webp?url';
 import putzN from '../assets/texturen/putz-n.webp?url';
 import rasenD from '../assets/texturen/rasen-d.webp?url';
 import rasenN from '../assets/texturen/rasen-n.webp?url';
+import steinD from '../assets/texturen/stein-d.webp?url';
+import steinN from '../assets/texturen/stein-n.webp?url';
+import asphaltD from '../assets/texturen/asphalt-d.webp?url';
+import asphaltN from '../assets/texturen/asphalt-n.webp?url';
 import stoffN from '../assets/texturen/stoff-n.webp?url';
 
 export interface Werte { heizung: number; licht: number; jalousie: number }
@@ -57,40 +59,76 @@ export function wohnung(el: HTMLElement, waehlen: (raum: number) => void) {
     for (const m of [M.rot, M.rotdunkel, M.gelb, M.petrol, M.teppich, M.teppich2]) { m.normalMap = foto(stoffN, 3, 3); m.normalScale = new T.Vector2(0.9, 0.9); }
     for (const [m, farbe] of [[M.holz, '#f3cfa8'], [M.nuss, '#b98462']] as const) { m.map = foto(moebelD, 1, 1, true); m.normalMap = foto(moebelN, 1, 1); m.color.set(farbe); }
 
-    const N = { wand: new T.MeshStandardMaterial({ color: '#fbeee8', roughness: 0.9, normalMap: foto(putzN, 2, 1), normalScale: new T.Vector2(0.7, 0.7) }), stein: stoff('#d9c6c4', 0.9), hof: stoff('#8d7a8c', 0.95), rasen: belegt('#b4dc8c', 1, rasenD, rasenN, 7, 5, 1.2), kappe: stoff('#6a4a6e', 0.7), stahl: stoff('#b9bcc6', 0.3, 0.9), hecke: stoff('#4b7a4d', 0.9), deck: belegt('#e2bd97', 0.7, holzD, holzN, 2, 4, 1.4), fliese: belegt('#dfeff0', 0.26, marmorD, marmorN, 2, 3), kueche: belegt('#fff4ec', 0.3, marmorD, marmorN, 2, 2), auto: lack('#f7f1ef', 0.3), wasser: lack('#27b3c4', 0.05, { emissive: '#18b7c9', emissiveIntensity: 0.15, map: wasserBild }), scheibe: new T.MeshPhysicalMaterial({ color: '#cfe6f2', roughness: 0.05, transparent: true, opacity: 0.22 }) };
+    M.kante.color.set('#dcd6d2');
+    const N = { wand: new T.MeshStandardMaterial({ color: '#fbeee8', roughness: 0.9, normalMap: foto(putzN, 2, 1), normalScale: new T.Vector2(0.7, 0.7) }), stein: stoff('#d6d0ca', 0.9), hof: belegt('#8a8690', 0.9, asphaltD, asphaltN, 2, 2, 1.2), rasen: belegt('#86b565', 1, rasenD, rasenN, 7, 5, 1.2), kappe: stoff('#f3ece6', 0.7), sofa: stoff('#d9d2ca', 0.95), sand: stoff('#d8c7b0', 0.9), stahl: stoff('#b9bcc6', 0.3, 0.9), hecke: stoff('#4b7a4d', 0.9), deck: belegt('#f4ede4', 0.62, steinD, steinN, 0.9, 1.55, 1.1), fliese: belegt('#dfeff0', 0.26, marmorD, marmorN, 2, 3), kueche: belegt('#fff4ec', 0.3, marmorD, marmorN, 2, 2), auto: lack('#f7f1ef', 0.3), wasser: lack('#27b3c4', 0.05, { emissive: '#18b7c9', emissiveIntensity: 0.15, map: wasserBild }), scheibe: new T.MeshPhysicalMaterial({ color: '#cfe6f2', roughness: 0.05, transparent: true, opacity: 0.22 }) };
     // Grundstück: Platte, Rasen, Einfahrt, Hecken, Bäume
     kiste(g, -0.9, -0.42, -0.9, 14.1, 0.3, 10.5, M.kante, 0.09); kiste(g, -0.7, -0.14, -0.7, 13.7, 0.1, 10.1, N.rasen, 0.04);
     kiste(g, 0, -0.1, 6.2, 2.9, 0.09, 3.1, N.hof, 0.02); for (let i = 0; i < 4; i++) kiste(g, 3.35, -0.08, 6.5 + i * 0.68, 0.95, 0.07, 0.52, N.stein, 0.03);
-    for (let i = 0; i < 26; i++) kugel(g, -0.42 + i * 0.52, 0.12, -0.42, 0.29, i % 3 ? N.hecke : M.blatt, 1.05);
-    for (let i = 1; i < 19; i++) { kugel(g, 12.72, 0.12, -0.42 + i * 0.52, 0.29, i % 3 ? N.hecke : M.blatt, 1.05); if (i < 12) kugel(g, -0.42, 0.1, -0.42 + i * 0.52, 0.24, i % 3 ? M.blatt : N.hecke, 1.05); }
-    // Baum: Stamm mit Ästen, Krone aus vielen kleinen, unregelmäßigen Blattbüscheln in drei Grüntönen
-    const laub = [stoff('#4f8a4a', 1), stoff('#6fa85c', 1), stoff('#3d7242', 1)]; for (const m of [...laub, M.blatt, M.blatt2, N.hecke]) { m.normalMap = foto(rasenN, 2, 2); m.normalScale = new T.Vector2(1.6, 1.6); }
-    const rinde = new T.MeshStandardMaterial({ color: '#8a6a52', roughness: 1, map: foto(moebelD, 1, 3, true), normalMap: foto(rasenN, 1, 3), normalScale: new T.Vector2(1.2, 1.2) });
-    const baum = (x: number, z: number, r: number) => {
-      const hoch = 0.55 + r * 0.9; { const st = new T.CylinderGeometry(0.035 + r * 0.05, 0.07 + r * 0.09, hoch, 12); legen(g, rinde, st, x, -0.1 + hoch / 2, z); }
-      for (let k = 0; k < 4; k++) { const w = k * 1.7 + r * 5, ast = new T.CylinderGeometry(0.012, 0.03 + r * 0.02, r * 0.9, 7); ast.translate(0, r * 0.45, 0); ast.rotateZ(0.75); ast.rotateY(w); legen(g, rinde, ast, x, hoch * 0.72 - 0.1, z); }
-      for (let k = 0; k < 64; k++) {
-        // Punkte in einer runden Krone, außen dichter, unten etwas flacher
-        const w = zufall() * Math.PI * 2, h = zufall() * 2 - 1, kreis = Math.sqrt(1 - h * h), weit = 0.45 + 0.55 * Math.cbrt(zufall());
-        const gr = r * (0.2 + zufall() * 0.16), b = new T.SphereGeometry(gr, 9, 7), ort = b.attributes.position;
-        for (let v = 0; v < ort.count; v++) { const f = 1 + (Math.sin(ort.getX(v) * 37 + k) + Math.cos(ort.getZ(v) * 41 + k * 2) + Math.sin(ort.getY(v) * 29)) * 0.09; ort.setXYZ(v, ort.getX(v) * f, ort.getY(v) * f * 0.85, ort.getZ(v) * f); }
-        b.computeVertexNormals();
-        legen(g, laub[k % 3], b, x + Math.cos(w) * kreis * weit * r * 0.95, hoch + r * 0.55 + h * weit * r * (h < 0 ? 0.55 : 0.8), z + Math.sin(w) * kreis * weit * r * 0.95);
+    // Bepflanzung am Rand: Palmen, Fächerbüsche und rote Stauden, von unten warm angestrahlt
+    const blatt = (color: string) => new T.MeshStandardMaterial({ color, roughness: 0.75, side: T.DoubleSide, normalMap: foto(rasenN, 1, 1), normalScale: new T.Vector2(0.8, 0.8) });
+    const laub = [blatt('#55873a'), blatt('#6f9f45'), blatt('#3f6f33')], rotlaub = [blatt('#c22f3a'), blatt('#e25a45')];
+    const rinde = new T.MeshStandardMaterial({ color: '#9a8468', roughness: 1, map: foto(moebelD, 1, 4, true), normalMap: foto(rasenN, 1, 4), normalScale: new T.Vector2(1.4, 1.4) });
+    /** Palmwedel: gefiedertes Blatt, das erst steigt und dann nach außen hängt */
+    const wedel = (m: MeshStandardMaterial, x: number, y: number, z: number, lang: number, breit: number, steig: number, dreh: number) => {
+      const f = new T.PlaneGeometry(1, 1, 14, 2), o = f.attributes.position;
+      for (let v = 0; v < o.count; v++) {
+        const t = o.getX(v) + 0.5, q = o.getY(v) * 2, zacke = Math.round(t * 14) % 2 ? 1 : 0.5, w = Math.sin(Math.PI * Math.min(1, t * 0.92 + 0.06)) ** 0.6 * (q ? zacke : 1);
+        o.setXYZ(v, t * lang * (1 - 0.12 * t), lang * (steig * t - 0.95 * t * t) - Math.abs(q) * breit * 0.32 * w, (q * breit * w) / 2);
       }
+      f.computeVertexNormals(); f.rotateY(dreh); legen(g, m, f, x, y, z);
     };
-    baum(5.6, 8.1, 0.52); baum(11.4, 8.2, 0.62); baum(8.6, 8.7, 0.4);
-    for (let i = 0; i < 9; i++) kugel(g, 4.9 + i * 0.42, 0.02, 6.62, 0.15 + (i % 3) * 0.02, [M.rot, M.blatt2, M.gelb][i % 3]);
-    // Auto an der Wallbox
-    boden(g, 0.8, 6.75, 1.15, 2.3); kiste(g, 0.8, 0.1, 6.75, 1.12, 0.3, 2.25, N.auto, 0.14); kiste(g, 0.89, 0.34, 7.15, 0.94, 0.28, 1.3, M.schwarz, 0.13); kiste(g, 0.95, 0.585, 7.35, 0.82, 0.05, 0.85, N.auto, 0.02);
-    for (const x of [0.78, 1.8]) for (const z of [7.17, 8.52]) { const r = new T.CylinderGeometry(0.2, 0.2, 0.14, 24); r.rotateZ(Math.PI / 2); legen(g, M.schwarz, r, x + 0.07, 0.12, z); }
-    for (const x of [0.88, 1.6]) kiste(g, x, 0.26, 8.97, 0.24, 0.06, 0.05, M.rot, 0.02);
+    const garten: [number, number][] = [];
+    const palme = (x: number, z: number, hoch: number, neig = 0.25, wohin = 0) => {
+      const st = new T.CylinderGeometry(0.045, 0.085, hoch, 10, 10), o = st.attributes.position; st.translate(0, hoch / 2, 0);
+      for (let v = 0; v < o.count; v++) { const t = o.getY(v) / hoch, dick = 1 + Math.sin(t * 34) * 0.09 + (t < 0.12 ? (0.12 - t) * 3 : 0); o.setXYZ(v, o.getX(v) * dick + neig * t * t * Math.cos(wohin), o.getY(v), o.getZ(v) * dick - neig * t * t * Math.sin(wohin)); }
+      st.computeVertexNormals(); legen(g, rinde, st, x, -0.06, z);
+      const ox = x + neig * Math.cos(wohin), oz = z - neig * Math.sin(wohin), oy = hoch - 0.08;
+      kugel(g, ox, oy, oz, 0.085, rinde, 1.2);
+      for (let k = 0; k < 15; k++) { const unten = k % 3 === 2; wedel(laub[k % 3], ox, oy, oz, hoch * (0.5 + zufall() * 0.14) * (unten ? 0.9 : 1), 0.3, unten ? 0.25 + zufall() * 0.15 : 0.6 + zufall() * 0.45, (k / 15) * Math.PI * 2 + zufall() * 0.3); }
+      garten.push([x, z]);
+    };
+    /** Fächerbusch ohne Stamm */
+    const busch = (x: number, z: number, gr = 1) => { for (let k = 0; k < 9; k++) wedel(laub[(k + 1) % 3], x, -0.04, z, (0.42 + zufall() * 0.16) * gr, 0.16 * gr, 0.9 + zufall() * 0.7, (k / 9) * Math.PI * 2 + zufall() * 0.4); };
+    /** Staude mit spitzen Blättern, rot oder grün */
+    const staude = (x: number, z: number, farben: MeshStandardMaterial[], gr = 1) => {
+      for (let k = 0; k < 16; k++) { const lang = (0.3 + zufall() * 0.16) * gr, sp = new T.ConeGeometry(0.03 * gr, lang, 5); sp.translate(0, lang / 2, 0); sp.rotateZ(-(0.15 + (k % 4) * 0.27)); sp.rotateY((k / 16) * Math.PI * 2 + zufall() * 0.5); legen(g, farben[k % farben.length], sp, x, -0.04, z); }
+    };
+    // hinten, links, rechts
+    [[1.6, 1.5], [5.2, 1.75], [8.6, 1.45], [11.3, 1.8]].forEach(([x, h], i) => palme(x, -0.42, h, 0.22, 1.2 + i * 0.3));
+    for (let i = 0; i < 24; i++) { const x = -0.3 + i * 0.56; if (i % 6 === 2) staude(x, -0.4, rotlaub, 0.9); else if (i % 2) busch(x, -0.42, 0.85 + (i % 3) * 0.1); else staude(x, -0.42, laub, 1); }
+    [[0.9, 1.55], [3.4, 1.8], [5.5, 1.4]].forEach(([z, h]) => palme(-0.42, z, h, 0.3, Math.PI));
+    for (let i = 0; i < 11; i++) { const z = 0.2 + i * 0.55; if (i % 2) busch(-0.42, z, 0.8); else staude(-0.44, z, i % 4 ? laub : rotlaub, 0.9); }
+    [[0.6, 1.7], [2.9, 1.45], [5.1, 1.85], [6.9, 1.5]].forEach(([z, h]) => palme(12.72, z, h, 0.3, 0));
+    for (let i = 0; i < 17; i++) { const z = -0.1 + i * 0.52; if (i % 3 === 1) staude(12.7, z, rotlaub, 1.05); else if (i % 3) busch(12.72, z, 0.9); else staude(12.74, z, laub, 1); }
+    // vorn im Rasen
+    palme(5.5, 8.3, 1.7, 0.3, -1.2); palme(8.7, 8.8, 1.45, 0.25, -1.8); palme(11.5, 8.4, 1.9, 0.35, -0.6); palme(12.3, 7.7, 1.4, 0.25, 0.2);
+    for (const [x, z] of [[10.6, 8.9], [12.2, 8.9], [7.6, 9], [6.3, 8.9]]) staude(x, z, rotlaub, 1.15); for (const [x, z] of [[9.7, 8.6], [11.9, 9.1], [4.8, 8.9], [7, 8.4]]) busch(x, z, 1);
+    for (let i = 0; i < 9; i++) (i % 3 === 1 ? busch(4.9 + i * 0.42, 6.62, 0.6) : staude(4.9 + i * 0.42, 6.62, i % 3 ? laub : rotlaub, 0.7));
+    // Zwei Autos in der Einfahrt: Karosserie aus dem Seitenprofil gezogen, Scheiben, Räder, Lichter
+    const scheibe = stoff('#0b0f15', 0.38), reifen = stoff('#16141a', 0.85), felge = stoff('#c9ccd4', 0.3, 1), vorn = new T.MeshBasicMaterial({ color: '#fff6dc' }), hinten = new T.MeshBasicMaterial({ color: '#ff3b30' });
+    const profil = (punkte: number[][], breit: number, x: number, z: number, m: MeshStandardMaterial, kante = 0.05) => {
+      const f = new T.Shape(); punkte.forEach(([a, b, c, d], i) => (i ? (c === undefined ? f.lineTo(a, b) : f.quadraticCurveTo(a, b, c, d)) : f.moveTo(a, b)));
+      const k = new T.ExtrudeGeometry(f, { depth: breit - kante * 2, bevelEnabled: true, bevelThickness: kante, bevelSize: kante * 0.8, bevelSegments: 5, curveSegments: 14 });
+      k.rotateY(-Math.PI / 2); legen(g, m, k, x + breit - kante, 0, z);
+    };
+    const auto = (x: number, z: number, farbe: MeshStandardMaterial, hoch = 0) => {
+      const B = 1.06, d = 0.72 + hoch; boden(g, x, z, B, 2.3);
+      profil([[0.03, 0.17], [0.01, 0.3], [0, 0.4, 0.1, 0.45], [0.66, 0.52], [0.7, 0.53, 0.74, 0.55], [1.04, d - 0.02], [1.1, d + 0.02, 1.2, d + 0.02], [1.78, d + 0.01], [1.9, d, 1.96, d - 0.06], [2.14, 0.54], [2.24, 0.52, 2.26, 0.44], [2.27, 0.17]], B, x, z, farbe);
+      // Seitenfenster etwas breiter als die Karosserie, Front- und Heckscheibe etwas schmaler und länger
+      profil([[0.86, 0.56], [1.1, d - 0.04], [1.8, d - 0.05], [2.02, 0.56]], B + 0.012, x - 0.006, z, scheibe, 0.02);
+      profil([[0.7, 0.56], [1.03, d + 0.02], [1.1, d - 0.02], [1.85, d - 0.02], [1.95, d + 0.016], [2.18, 0.56]], B - 0.16, x + 0.08, z, scheibe, 0.02);
+      for (const a of [x - 0.01, x + B - 0.15]) for (const b of [z + 0.42, z + 1.82]) { const r = new T.CylinderGeometry(0.2, 0.2, 0.16, 28); r.rotateZ(Math.PI / 2); legen(g, reifen, r, a + 0.08, 0.14, b); const n = new T.CylinderGeometry(0.11, 0.11, 0.17, 20); n.rotateZ(Math.PI / 2); legen(g, felge, n, a + 0.08, 0.14, b); }
+      for (const a of [x + 0.09, x + B - 0.33]) { kiste(g, a, 0.36, z - 0.012, 0.24, 0.06, 0.03, vorn, 0.01); kiste(g, a, 0.4, z + 2.262, 0.24, 0.05, 0.03, hinten, 0.01); }
+      kiste(g, x + 0.3, 0.22, z - 0.01, B - 0.6, 0.1, 0.03, M.schwarz, 0.01);
+    };
+    auto(0.22, 6.72, N.auto, 0.03); auto(1.62, 6.78, lack('#17161c', 0.22));
     kiste(g, 0.35, 0.4, 6.24, 0.22, 0.34, 0.09, M.schwarz, 0.03); kiste(g, 0.4, 0.6, 6.33, 0.12, 0.035, 0.01, M.gelb, 0.004);
 
     // Böden
     const flaechen: Mesh[] = [], platte = (i: number, m: MeshStandardMaterial) => {
       const [x, z, w, d] = RAEUME[i], p = new T.Mesh(new T.BoxGeometry(w, 0.05, d), m); p.position.set(x + w / 2, -0.02, z + d / 2); p.receiveShadow = true; g.add(p); flaechen[i] = p;
     };
-    const holz = belegt('#ffe2c8', 0.5, holzD, holzN, 3, 2, 1.1);
+    const holz = belegt('#fbf4ea', 0.4, steinD, steinN, 1.6, 0.8, 0.9); for (const m of [N.sofa, N.sand]) { m.normalMap = foto(stoffN, 3, 3); m.normalScale = new T.Vector2(0.9, 0.9); }
     platte(0, holz); platte(1, N.kueche); platte(2, holz); platte(3, N.fliese); platte(4, N.deck); kiste(g, 0, -0.045, 3, 2.2, 0.05, 3.2, N.stein, 0.005);
     kiste(g, -0.2, -0.12, -0.2, 9, 0.08, 6.6, M.kante, 0.03);
 
@@ -112,9 +150,9 @@ export function wohnung(el: HTMLElement, waehlen: (raum: number) => void) {
     wand(3.35, 0, 0.1, 3); wand(5.35, 0, 0.1, 3); wand(0, 2.95, 1.3, 0.1); wand(2.1, 2.95, 1.7, 0.1); wand(4.6, 2.95, 1.1, 0.1); wand(2.15, 3, 0.1, 1.1); wand(2.15, 5, 0.1, 1.2);
 
     // Wohnen
-    belag(3.05, 3.7, 2.9, 1.95, stoffbild(teppichBild('#f6e3d8', '#e9c9b8', '#c9705a'))); belag(6.2, 3.75, 2.1, 1.75, stoffbild(teppichBild('#2f7a79', '#1d5f62', '#8fd0c6'))); boden(g, 3.3, 5.05, 2.3, 0.9);
-    kiste(g, 3.3, 0.06, 5.05, 2.3, 0.18, 0.9, M.rotdunkel, 0.06); kiste(g, 3.3, 0.08, 5.7, 2.3, 0.52, 0.25, M.rot, 0.1); for (const x of [3.3, 5.42]) kiste(g, x, 0.08, 5.05, 0.18, 0.36, 0.9, M.rot, 0.08);
-    for (const x of [3.49, 4.46]) { kiste(g, x, 0.21, 5.05, 0.95, 0.15, 0.7, M.rot, 0.07); kiste(g, x + 0.04, 0.32, 5.55, 0.87, 0.26, 0.19, M.rot, 0.08); } kiste(g, 3.55, 0.34, 5.4, 0.32, 0.26, 0.13, M.gelb, 0.06); kiste(g, 5.02, 0.34, 5.4, 0.32, 0.26, 0.13, M.petrol, 0.06);
+    belag(3.05, 3.7, 2.9, 1.95, stoffbild(teppichBild('#efe9e2', '#ddd5cc', '#b9aea2'))); belag(6.2, 3.75, 2.1, 1.75, stoffbild(teppichBild('#9a9591', '#827d7a', '#cfc9c3'))); boden(g, 3.3, 5.05, 2.3, 0.9);
+    kiste(g, 3.3, 0.06, 5.05, 2.3, 0.18, 0.9, N.sofa, 0.06); kiste(g, 3.3, 0.08, 5.7, 2.3, 0.52, 0.25, N.sofa, 0.1); for (const x of [3.3, 5.42]) kiste(g, x, 0.08, 5.05, 0.18, 0.36, 0.9, N.sofa, 0.08);
+    for (const x of [3.49, 4.46]) { kiste(g, x, 0.21, 5.05, 0.95, 0.15, 0.7, N.sofa, 0.07); kiste(g, x + 0.04, 0.32, 5.55, 0.87, 0.26, 0.19, N.sofa, 0.08); } kiste(g, 3.55, 0.34, 5.4, 0.32, 0.26, 0.13, M.gelb, 0.06); kiste(g, 5.02, 0.34, 5.4, 0.32, 0.26, 0.13, M.petrol, 0.06);
     boden(g, 4.05, 4.2, 0.8, 0.55); rund(g, 4.45, 0.2, 4.45, 0.4, 0.4, 0.045, M.holz); rund(g, 4.45, 0.02, 4.45, 0.05, 0.2, 0.18, M.nuss); kiste(g, 4.3, 0.245, 4.32, 0.24, 0.025, 0.16, M.petrol, 0.01);
     kiste(g, 3.5, 0.05, 3.08, 1.9, 0.24, 0.34, M.nuss, 0.03); kiste(g, 3.8, 0.36, 3.12, 1.3, 0.62, 0.04, M.schwarz, 0.015); { const p = new T.PlaneGeometry(1.24, 0.56); legen(g, M.tafel, p, 4.45, 0.67, 3.165); }
     tisch(g, 6.5, 4.15, 1.5, 0.85, 0.42, M.holz); for (const x of [6.65, 7.4]) { stuhl(g, x, 3.72, M.petrol, -1); stuhl(g, x, 5.08, M.petrol, 1); } rund(g, 7.25, 0.48, 4.57, 0.15, 0.09, 0.06, M.weiss); kugel(g, 7.21, 0.56, 4.55, 0.055, M.rot); kugel(g, 7.31, 0.56, 4.6, 0.055, M.gelb);
@@ -132,7 +170,7 @@ export function wohnung(el: HTMLElement, waehlen: (raum: number) => void) {
     // Schlafen
     boden(g, 0.8, 0.15, 1.8, 2.2); kiste(g, 0.78, 0.04, 0.03, 1.84, 0.6, 0.1, M.nuss, 0.04); kiste(g, 0.84, 0.05, 0.12, 1.72, 0.17, 2.1, M.nuss, 0.04); kiste(g, 0.86, 0.19, 0.14, 1.68, 0.17, 2.05, M.weiss, 0.07);
     for (const x of [0.94, 1.74]) kiste(g, x, 0.33, 0.2, 0.7, 0.15, 0.42, M.weiss, 0.074); kiste(g, 1.14, 0.38, 0.5, 0.34, 0.13, 0.26, M.gelb, 0.064); kiste(g, 1.92, 0.38, 0.5, 0.34, 0.13, 0.26, M.petrol, 0.064); for (const [x, z] of [[0.88, 0.16], [2.5, 0.16], [0.88, 2.14], [2.5, 2.14]]) rund(g, x, 0, z, 0.03, 0.022, 0.07, M.nuss); kiste(g, 0.82, 0.21, 0.78, 1.76, 0.19, 1.42, M.rot, 0.07); kiste(g, 0.83, 0.34, 0.7, 1.74, 0.08, 0.3, M.hell, 0.04); kiste(g, 0.81, 0.36, 1.72, 1.78, 0.06, 0.32, M.gelb, 0.03);
-    kiste(g, 0.28, 0.03, 0.08, 0.38, 0.32, 0.36, M.holz); kiste(g, 2.76, 0.03, 0.08, 0.38, 0.32, 0.36, M.holz); kiste(g, 0.03, 0.03, 1.2, 0.4, 0.98, 1.6, M.hell, 0.03); belag(0.7, 2.05, 2.1, 0.8, stoffbild(teppichBild('#2f7a79', '#1d5f62', '#8fd0c6'))); for (const x of [0.47, 2.95]) { rund(g, x, 0.35, 0.26, 0.03, 0.05, 0.05, M.nuss); rund(g, x, 0.4, 0.26, 0.06, 0.09, 0.11, M.gelb); } kiste(g, 1.3, 0.4, 1.05, 0.5, 0.03, 0.34, M.hell, 0.01);
+    kiste(g, 0.28, 0.03, 0.08, 0.38, 0.32, 0.36, M.holz); kiste(g, 2.76, 0.03, 0.08, 0.38, 0.32, 0.36, M.holz); kiste(g, 0.03, 0.03, 1.2, 0.4, 0.98, 1.6, M.hell, 0.03); belag(0.7, 2.05, 2.1, 0.8, stoffbild(teppichBild('#9a9591', '#827d7a', '#cfc9c3'))); for (const x of [0.47, 2.95]) { rund(g, x, 0.35, 0.26, 0.03, 0.05, 0.05, M.nuss); rund(g, x, 0.4, 0.26, 0.06, 0.09, 0.11, M.gelb); } kiste(g, 1.3, 0.4, 1.05, 0.5, 0.03, 0.34, M.hell, 0.01);
     // Bad
     // Badewanne mit Rand, Wasser und Armatur
     boden(g, 3.5, 0.1, 0.8, 1.6); ring(g, 3.5, 0.02, 0.1, 0.8, 1.6, 0.44, 0.075, M.weiss, 0.24); kiste(g, 3.56, 0.02, 0.16, 0.68, 0.1, 1.48, M.weiss, 0.01); kiste(g, 3.57, 0.3, 0.17, 0.66, 0.02, 1.46, N.wasser, 0.004);
@@ -149,8 +187,16 @@ export function wohnung(el: HTMLElement, waehlen: (raum: number) => void) {
     rund(g, 11.2, 0, 5.75, 0.3, 0.22, 0.16, M.schwarz); rund(g, 11.2, 0.15, 5.75, 0.26, 0.26, 0.02, M.gelb); for (const z of [3.5, 5.3]) { kiste(g, 12.05, 0, z - 2.9 > 0 ? z : z, 0.3, 0.32, 0.3, M.pflaume, 0.03); kugel(g, 12.2, 0.48, z + 0.15, 0.2, M.blatt2, 1.1); }
     tisch(g, 9.15, 4.2, 0.85, 1.1, 0.4, M.holz); stuhl(g, 9.4, 3.78, M.gelb, -1); stuhl(g, 9.4, 5.36, M.gelb, 1); pflanze(g, 9, 3.42, 1); pflanze(g, 12.1, 5.7, 1.1);
     const markise = new T.Group(); markise.position.set(8.7, 1.02, 3.55); markise.rotation.z = -0.1; g.add(markise);
-    for (let i = 0; i < 9; i++) kiste(markise, 0, 0, i * 0.28, 1.9, 0.03, 0.28, i % 2 ? M.weiss : M.rot, 0.005);
+    for (let i = 0; i < 9; i++) kiste(markise, 0, 0, i * 0.28, 1.9, 0.03, 0.28, i % 2 ? M.weiss : N.sand, 0.005);
 
+    // Poolstrahler unter Wasser und Gartenstrahler vor den Palmen
+    const poolschein = new T.MeshBasicMaterial({ map: schein, color: '#b9f6ff', transparent: true, opacity: 0, blending: T.AdditiveBlending, depthWrite: false });
+    { const f = [[9.75, 1], [9.75, 1.8], [9.75, 2.6], [11.65, 1], [11.65, 1.8], [11.65, 2.6]].map(([x, z]) => { const p = new T.PlaneGeometry(1.5, 1.1); p.rotateX(-Math.PI / 2); p.translate(x + (x < 10 ? 0.55 : -0.55), 0.052, z); return p; }); const n = new T.Mesh(T.mergeGeometries(f), poolschein); n.renderOrder = 3; g.add(n); }
+    const poollicht = new T.PointLight('#6fe6f5', 0, 5, 1.4); poollicht.position.set(10.7, 0.7, 1.8); g.add(poollicht);
+    const gartenschein = new T.MeshBasicMaterial({ map: schein, transparent: true, opacity: 0, blending: T.AdditiveBlending, depthWrite: false });
+    { const f = garten.map(([x, z]) => { const p = new T.PlaneGeometry(1.7, 1.7); p.rotateX(-Math.PI / 2); p.translate(x, -0.03, z); return p; }); const n = new T.Mesh(T.mergeGeometries(f), gartenschein); n.renderOrder = 3; g.add(n); }
+    garten.forEach(([x, z]) => rund(g, x + 0.22, -0.05, z + 0.18, 0.035, 0.045, 0.07, M.schwarz));
+    const strahler = [[11.9, 8.1], [6.9, 8.6], [12.3, 3.2], [-0.2, 2.3]].map(([x, z]) => { const l = new T.PointLight('#ffb866', 0, 4.2, 1.3); l.position.set(x, 0.35, z); g.add(l); return l; });
     const kantenStoff = new T.MeshBasicMaterial({ map: kantenBild, transparent: true, opacity: 0.3, depthWrite: false }); RAEUME.slice(0, 4).forEach(([x, z, w, d]) => { belag(x, z, w, d, kantenStoff, 0.012).receiveShadow = false; });
     // Licht je Raum: warmer Schein auf dem Boden, Lampenpunkte, ein echtes Licht für die Möbel
     const teppich = textur(T, 128, 128, x => { x.shadowColor = '#ffb65c'; x.shadowBlur = 40; x.shadowOffsetX = 300; x.fillRect(-270, 30, 68, 68); });
@@ -168,20 +214,20 @@ export function wohnung(el: HTMLElement, waehlen: (raum: number) => void) {
 
     // Filmische Belichtung: weichere Lichter, tiefere Schatten, Licht schräg von der Seite
     c.renderer.toneMapping = T.ACESFilmicToneMapping; c.renderer.toneMappingExposure = 1.05;
-    const himmel = new T.HemisphereLight('#d8d2ff', '#6b4560', 0.5), sonne = new T.DirectionalLight('#b9b4ff', 0.7), hell = { v: 0 };
+    const himmel = new T.HemisphereLight('#cfd2ff', '#4b3a52', 0.5), sonne = new T.DirectionalLight('#b9b4ff', 0.7), hell = { v: 0 };
     sonne.position.set(-5, 12, 10); sonne.target.position.set(6, 0, 4); sonne.castShadow = true; sonne.shadow.mapSize.setScalar(innerWidth < 700 ? 1024 : 2048); sonne.shadow.radius = 6; sonne.shadow.blurSamples = 16; sonne.shadow.normalBias = 0.03; sonne.shadow.bias = -0.0006;
     Object.assign(sonne.shadow.camera, { left: -11, right: 11, top: 10, bottom: -10, far: 40 }); c.scene.add(himmel, sonne, sonne.target);
-    const nacht = new T.Color('#8f9dff'), mittag = new T.Color('#fff0dc'), kalt = new T.Color('#1fa3b4'), warm = new T.Color('#ff5a36'), heizsicht = { v: 0 };
-    const beleuchten = () => { himmel.intensity = 0.2 + hell.v * 0.75; sonne.intensity = 1.5 + hell.v * 2; sonne.color.lerpColors(nacht, mittag, hell.v); c.scene.environmentIntensity = 0.16 + hell.v * 0.4; c.dirty = true; };
+    const nacht = new T.Color('#7f8fff'), mittag = new T.Color('#fff0dc'), kalt = new T.Color('#1fa3b4'), warm = new T.Color('#ff5a36'), heizsicht = { v: 0 };
+    const beleuchten = () => { const dunkel = 1 - hell.v; himmel.intensity = 0.13 + hell.v * 0.8; sonne.intensity = 1.05 + hell.v * 2.4; gartenschein.opacity = dunkel * 0.6; strahler.forEach(l => { l.intensity = dunkel * 5; }); malen(); sonne.color.lerpColors(nacht, mittag, hell.v); c.scene.environmentIntensity = 0.12 + hell.v * 0.45; c.dirty = true; };
     const malen = () => {
       raeume.forEach((r, i) => {
-        r.boden.opacity = r.v.licht * 0.22; r.licht.intensity = r.v.licht * 12; r.punkte.forEach(p => { p.opacity = r.v.licht * 0.85; });
+        r.boden.opacity = r.v.licht * 0.26; r.licht.intensity = r.v.licht * 14; r.punkte.forEach(p => { p.opacity = r.v.licht * 0.85; });
         r.heiz.color.lerpColors(kalt, warm, Math.max(0, Math.min(1, (r.v.heizung - 0.15) / 0.6))); r.heiz.opacity = i === 4 ? 0 : heizsicht.v * 0.5;
         jalousien[i].forEach(({ teile, hoch }) => teile.forEach((l, k) => { l.position.y = H - 0.09 - (k + 0.3) * (hoch / teile.length) * Math.max(r.v.jalousie, 0.1); }));
       });
-      markise.scale.x = Math.max(0.06, raeume[4].v.jalousie); N.wasser.emissiveIntensity = 0.12 + raeume[4].v.licht * 0.6; c.dirty = true;
+      markise.scale.x = Math.max(0.06, raeume[4].v.jalousie); { const p = (1 - hell.v) * (0.45 + raeume[4].v.licht * 0.55); N.wasser.emissiveIntensity = 0.1 + p * 0.75; poolschein.opacity = p * 0.8; poollicht.intensity = p * 9; } c.dirty = true;
     };
-    beleuchten(); malen();
+    beleuchten();
 
     // Kamera: ganze Wohnung oder ein Raum
     const kamera = new T.PerspectiveCamera(27, 1, 0.1, 90); c.camera = kamera;
