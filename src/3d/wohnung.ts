@@ -63,7 +63,21 @@ export function wohnung(el: HTMLElement, waehlen: (raum: number) => void) {
     kiste(g, 0, -0.1, 6.2, 2.9, 0.09, 3.1, N.hof, 0.02); for (let i = 0; i < 4; i++) kiste(g, 3.35, -0.08, 6.5 + i * 0.68, 0.95, 0.07, 0.52, N.stein, 0.03);
     for (let i = 0; i < 26; i++) kugel(g, -0.42 + i * 0.52, 0.12, -0.42, 0.29, i % 3 ? N.hecke : M.blatt, 1.05);
     for (let i = 1; i < 19; i++) { kugel(g, 12.72, 0.12, -0.42 + i * 0.52, 0.29, i % 3 ? N.hecke : M.blatt, 1.05); if (i < 12) kugel(g, -0.42, 0.1, -0.42 + i * 0.52, 0.24, i % 3 ? M.blatt : N.hecke, 1.05); }
-    const baum = (x: number, z: number, r: number) => { rund(g, x, -0.1, z, 0.06, 0.09, 0.75, M.nuss); [[0, 0.95, 0, 1], [0.55, 0.75, 0.2, 0.68], [-0.5, 0.78, 0.25, 0.7], [0.1, 0.8, -0.5, 0.66], [0.1, 1.35, 0.1, 0.66]].forEach(([a, b, d, k], i) => kugel(g, x + a * r, b, z + d * r, r * k, i % 2 ? M.blatt2 : M.blatt)); };
+    // Baum: Stamm mit Ästen, Krone aus vielen kleinen, unregelmäßigen Blattbüscheln in drei Grüntönen
+    const laub = [stoff('#4f8a4a', 1), stoff('#6fa85c', 1), stoff('#3d7242', 1)]; for (const m of [...laub, M.blatt, M.blatt2, N.hecke]) { m.normalMap = foto(rasenN, 2, 2); m.normalScale = new T.Vector2(1.6, 1.6); }
+    const rinde = new T.MeshStandardMaterial({ color: '#8a6a52', roughness: 1, map: foto(moebelD, 1, 3, true), normalMap: foto(rasenN, 1, 3), normalScale: new T.Vector2(1.2, 1.2) });
+    const baum = (x: number, z: number, r: number) => {
+      const hoch = 0.55 + r * 0.9; { const st = new T.CylinderGeometry(0.035 + r * 0.05, 0.07 + r * 0.09, hoch, 12); legen(g, rinde, st, x, -0.1 + hoch / 2, z); }
+      for (let k = 0; k < 4; k++) { const w = k * 1.7 + r * 5, ast = new T.CylinderGeometry(0.012, 0.03 + r * 0.02, r * 0.9, 7); ast.translate(0, r * 0.45, 0); ast.rotateZ(0.75); ast.rotateY(w); legen(g, rinde, ast, x, hoch * 0.72 - 0.1, z); }
+      for (let k = 0; k < 64; k++) {
+        // Punkte in einer runden Krone, außen dichter, unten etwas flacher
+        const w = zufall() * Math.PI * 2, h = zufall() * 2 - 1, kreis = Math.sqrt(1 - h * h), weit = 0.45 + 0.55 * Math.cbrt(zufall());
+        const gr = r * (0.2 + zufall() * 0.16), b = new T.SphereGeometry(gr, 9, 7), ort = b.attributes.position;
+        for (let v = 0; v < ort.count; v++) { const f = 1 + (Math.sin(ort.getX(v) * 37 + k) + Math.cos(ort.getZ(v) * 41 + k * 2) + Math.sin(ort.getY(v) * 29)) * 0.09; ort.setXYZ(v, ort.getX(v) * f, ort.getY(v) * f * 0.85, ort.getZ(v) * f); }
+        b.computeVertexNormals();
+        legen(g, laub[k % 3], b, x + Math.cos(w) * kreis * weit * r * 0.95, hoch + r * 0.55 + h * weit * r * (h < 0 ? 0.55 : 0.8), z + Math.sin(w) * kreis * weit * r * 0.95);
+      }
+    };
     baum(5.6, 8.1, 0.52); baum(11.4, 8.2, 0.62); baum(8.6, 8.7, 0.4);
     for (let i = 0; i < 9; i++) kugel(g, 4.9 + i * 0.42, 0.02, 6.62, 0.15 + (i % 3) * 0.02, [M.rot, M.blatt2, M.gelb][i % 3]);
     // Auto an der Wallbox
