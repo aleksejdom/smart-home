@@ -18,7 +18,7 @@ const akt = (h: string) => (hier === h ? 'page' : undefined);
 <dialog class="menue" id="menue" aria-label="Menü">
   <button class="rund zu" type="button" aria-label="Menü schließen"><Icon name="x" /></button>
   <nav>{[{ name: 'Startseite', href: '/' }, ...NAV, { name: 'Preis berechnen', href: '/#preis' }].map(n => <a href={n.href} aria-current={akt(n.href)}>{n.name}</a>)}</nav>
-  <p><a href={SITE.telefonLink}>{SITE.telefon}</a><br /><a href={`mailto:${SITE.mail}`}>{SITE.mail}</a></p>
+  <p class="menue-kontakt"><a href={SITE.telefonLink}><Icon name="phone" />{SITE.telefon}</a><a href={`mailto:${SITE.mail}`}><Icon name="mail" />{SITE.mail}</a></p>
 </dialog>
 <style is:global>
   /* Der Header weicht beim Herunterscrollen und kommt beim Hochscrollen zurück */
@@ -36,7 +36,7 @@ const akt = (h: string) => (hier === h ? 'page' : undefined);
   @media(max-width:1120px){.nav,.kopf .btn{display:none}.burger{display:inline-flex}.kopf-in{gap:2px;padding-left:16px}}
   dialog{border:0;padding:0;color:inherit}dialog::backdrop{background:#0008}
   .menue{margin:0;width:100%;max-width:none;height:100dvh;max-height:none;background:linear-gradient(160deg,#ffd25e,#ffab84);color:#2c1830;padding:16px var(--px) 32px;overscroll-behavior:contain}
-  .menue[open]{display:flex;flex-direction:column;justify-content:space-between;gap:20px}
+  .menue[open]{display:flex;flex-direction:column;justify-content:flex-start;gap:20px}.menue .zu{position:absolute;top:16px;right:var(--px)}.menue nav{padding-top:12px}.menue-kontakt{margin-top:auto;display:grid;justify-items:start;gap:2px}.menue-kontakt a{gap:12px;font-weight:500}.menue-kontakt .i{width:22px;height:22px;flex:none}
   .menue nav{display:grid;gap:4px}.menue nav a{font:var(--fw) clamp(32px,10vw,42px)/1.1 var(--fd);text-decoration:none;padding:8px 0;min-height:48px}
   .menue [aria-current]{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.15em}
   .menue p a{min-height:44px;display:inline-flex;align-items:center}.zu{align-self:flex-end}

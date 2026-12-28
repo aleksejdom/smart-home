@@ -22,5 +22,6 @@ export const NAV = [
   { name: 'Privathaus', href: '/privathaus/' },
   { name: 'Unternehmen', href: '/unternehmen/' },
   { name: 'KNX Visualisierung', href: '/knx-visualisierung/' },
+  { name: 'Senioren', href: '/senioren/' },
   { name: 'Elektrobetriebe', href: '/elektrobetriebe/' },
 ] as const;

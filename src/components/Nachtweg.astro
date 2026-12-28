@@ -1,0 +1,96 @@
+---
+// Demo für die Seite „Senioren“: Eine Person geht durch drei Räume. Der Bewegungsmelder schaltet das Licht dort, wo sie ist.
+import Icon from './Icon.astro';
+const raeume = [
+  { icon: 'bed-double', name: 'Schlafen', nacht: 17, tag: 19 },
+  { icon: 'door-open', name: 'Flur', nacht: 17, tag: 19 },
+  { icon: 'bath', name: 'Bad', nacht: 19, tag: 22 },
+];
+---
+<div class="nachtweg abend" data-modus="nacht" data-ort="0">
+  <div class="glas nw-kopf">
+    <div class="wahl nw-wahl" role="group" aria-label="Tageszeit wählen"><button type="button" data-modus="nacht" aria-pressed="true"><Icon name="moon" />Nachts</button><button type="button" data-modus="tag" aria-pressed="false"><Icon name="sunrise" />Morgens</button></div>
+    <button type="button" class="nw-neu" aria-label="Weg noch einmal zeigen"><Icon name="rotate-ccw" /></button>
+  </div>
+  <div class="nw-haus" role="group" aria-label="Tippen Sie auf einen Raum, die Person geht dorthin">
+    {raeume.map((r, i) => <button type="button" class="nw-raum" data-i={i} aria-pressed="false" data-nacht={r.nacht} data-tag={r.tag}>
+      <span class="nw-melder" aria-hidden="true"><i></i></span>
+      <span class="nw-lampe" aria-hidden="true"></span>
+      <span class="nw-moebel" aria-hidden="true"><Icon name={r.icon} /></span>
+      <span class="nw-name">{r.name}</span>
+      <span class="nw-licht">Licht aus</span>
+      <span class="nw-grad"><Icon name="thermometer" /><b>{r.nacht}</b> °C</span>
+    </button>)}
+    <span class="nw-person" aria-hidden="true"><Icon name="person-standing" /></span>
+    <span class="nw-boden" aria-hidden="true"></span>
+  </div>
+  <p class="nw-stand" aria-live="polite">Tippen Sie auf einen Raum.</p>
+  <p class="klein nw-hinweis">Beispiel mit drei Räumen. Die Temperaturen sind Beispielwerte, Ihren Plan stimme ich mit Ihnen ab.</p>
+</div>
+<style is:global>
+  .nachtweg{border-radius:36px;padding:14px;display:grid;gap:14px;align-content:center;--nw-hell:#ffd25e}
+  .nw-kopf{border-radius:26px;padding:10px;display:flex;gap:10px;align-items:center;justify-content:space-between}
+  .nw-wahl button{min-height:48px;gap:8px}.nw-neu{width:48px;height:48px;flex:none;border-radius:50%;display:grid;place-items:center;background:#ffffff1f;color:#fff1ea;transition:transform .4s,background .25s}.nw-neu:hover{background:#ffffff38}.nw-neu:active{transform:rotate(-90deg)}
+  /* Das Haus im Schnitt: drei Räume nebeneinander, die Person läuft über den Boden */
+  .nw-haus{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;padding:8px 8px 0;border-radius:26px 26px 14px 14px;background:#0f0711;box-shadow:0 0 0 1px #fff1ea33,0 34px 60px -30px #000;overflow:hidden}
+  .nw-raum{position:relative;min-height:clamp(250px,30vw,330px);border-radius:18px 18px 4px 4px;padding:44px 8px 86px;display:grid;gap:4px;align-content:start;justify-items:center;text-align:center;color:#fff1ea;background:linear-gradient(180deg,#2a1830,#1c0f20);transition:background .6s;overflow:hidden}
+  .nw-raum::before{content:"";position:absolute;inset:0;background:radial-gradient(90% 70% at 50% 0,var(--nw-hell),#0000 70%);opacity:0;transition:opacity .7s}
+  .nw-raum[aria-pressed=true]::before{opacity:.5}[data-modus=tag] .nw-raum::before{background:radial-gradient(120% 90% at 50% 0,#ffe9c9,#0000 75%);opacity:.34}
+  .nw-raum>*{position:relative}
+  .nw-lampe{position:absolute!important;top:0;left:50%;width:3px;height:22px;background:#fff1ea66;translate:-50% 0}.nw-lampe::after{content:"";position:absolute;left:50%;top:100%;width:20px;height:20px;border-radius:50%;translate:-50% -3px;background:#fff1ea40;transition:background .5s,box-shadow .6s}
+  .nw-raum[aria-pressed=true] .nw-lampe::after{background:var(--nw-hell);box-shadow:0 0 26px 8px #ffd25e73}
+  .nw-melder{position:absolute!important;top:10px;right:10px;width:14px;height:14px;border-radius:50%;background:#7fd0c9;box-shadow:0 0 0 2px #0f0711}.nw-melder i{position:absolute;inset:0;border-radius:50%;border:2px solid #7fd0c9;opacity:0}
+  .nw-raum.meldet .nw-melder i{animation:nw-ring .9s ease-out 2}@keyframes nw-ring{from{transform:scale(1);opacity:.9}to{transform:scale(3.6);opacity:0}}
+  .nw-moebel{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:#ffffff1a;margin-bottom:4px}.nw-moebel .i{width:24px;height:24px}
+  .nw-name{font:var(--fw) clamp(14px,1.5vw,18px)/1.15 var(--fd);hyphens:auto;overflow-wrap:anywhere}
+  .nw-licht{font-size:13px;line-height:1.25;opacity:.85}.nw-raum[aria-pressed=true] .nw-licht{color:var(--nw-hell);opacity:1;font-weight:600}
+  .nw-grad{display:inline-flex;align-items:center;gap:3px;margin-top:4px;padding:4px 9px 4px 6px;border-radius:999px;background:#ffffff1f;font-size:13px;line-height:1.2;white-space:nowrap}.nw-grad .i{width:14px;height:14px}.nw-grad b{font-weight:600}
+  .nw-boden{position:absolute;inset:auto 0 0 0;height:10px;background:#3a2140}
+  .nw-person{position:absolute;bottom:10px;left:8px;width:calc((100% - 28px)/3);display:grid;justify-items:center;pointer-events:none;transition:transform 1.3s cubic-bezier(.45,.05,.4,1);transform:translateX(calc(var(--nw-ort,0)*(100% + 6px)))}
+  .nw-person .i{width:64px;height:64px;stroke-width:1.6;color:#fff1ea;filter:drop-shadow(0 4px 8px #0008)}.nachtweg.geht .nw-person .i{animation:nw-schritt .42s ease-in-out infinite alternate}@keyframes nw-schritt{from{transform:translateY(0) rotate(-3deg)}to{transform:translateY(-4px) rotate(3deg)}}
+  .nw-stand{min-height:3.2em;padding:0 8px;font-weight:500;line-height:1.4}.nw-hinweis{padding:0 8px 6px;opacity:.85}
+  .nw-wahl{flex-wrap:nowrap}@media(max-width:359px){.nw-wahl button{padding-inline:9px!important;font-size:14px;gap:5px}.nw-kopf{padding:8px;gap:6px}}
+  @media(max-width:420px){.nw-raum{padding-inline:4px}.nw-person .i{width:54px;height:54px}.nw-wahl button{padding-inline:12px}}
+  @media(prefers-reduced-motion:reduce){.nw-person{transition:none}.nachtweg.geht .nw-person .i,.nw-raum.meldet .nw-melder i{animation:none}}
+</style>
+<script>
+  import { $, $$, ScrollTrigger, druck, ruhig } from '../scripts/util';
+  $$('.nachtweg').forEach(w => {
+    const raeume = $$<HTMLButtonElement>('.nw-raum', w), stand = $('.nw-stand', w), NAME = ['im Schlafzimmer', 'im Flur', 'im Bad'];
+    let ort = 0, lauf = 0, selbst = true;
+    const nachts = () => w.dataset.modus === 'nacht';
+    const grad = () => raeume.forEach(r => { $('.nw-grad b', r).textContent = r.dataset[nachts() ? 'nacht' : 'tag']!; });
+    // Licht folgt der Person: an, wo sie ist, und kurz danach aus, wo sie war
+    const zeigen = (i: number, vorher?: number) => {
+      raeume.forEach((r, x) => {
+        const an = nachts() && x === i; druck(r, an);
+        $('.nw-licht', r).textContent = an ? 'Licht an, gedimmt' : !nachts() && x === i ? 'Hell genug' : 'Licht aus';
+      });
+      const r = raeume[i]; r.classList.remove('meldet'); void r.offsetWidth; r.classList.add('meldet');
+      stand.textContent = nachts()
+        ? `Bewegung ${NAME[i]}: Das Licht geht gedimmt an${vorher !== undefined && vorher !== i ? ` und ${NAME[vorher]} von selbst wieder aus` : ''}.`
+        : `Bewegung ${NAME[i]}: Es ist hell genug, das Licht bleibt aus.${i === 2 ? ' Das Bad ist schon vorgewärmt.' : ''}`;
+    };
+    const gehen = (i: number) => new Promise<void>(fertig => {
+      const n = ++lauf, vorher = ort, weit = Math.abs(i - ort);
+      ort = i; w.style.setProperty('--nw-ort', String(i)); w.dataset.ort = String(i);
+      if (!weit || ruhig()) { zeigen(i, vorher); return fertig(); }
+      w.classList.add('geht');
+      // Der Melder reagiert, sobald die Person den Raum betritt
+      for (let s = 1; s <= weit; s++) setTimeout(() => { if (n === lauf) zeigen(vorher + Math.sign(i - vorher) * s, vorher + Math.sign(i - vorher) * (s - 1)); }, (1300 / weit) * (s - 0.45));
+      setTimeout(() => { if (n === lauf) w.classList.remove('geht'); fertig(); }, 1350);
+    });
+    const warten = (ms: number) => new Promise(r => setTimeout(r, ms));
+    // Der Weg läuft einmal von selbst ab: Schlafzimmer, Flur, Bad und zurück
+    const vorfuehren = async () => {
+      selbst = true; const n = lauf;
+      for (const i of [0, 1, 2, 1, 0]) { if (!selbst) return; await gehen(i); await warten(i === 2 ? 2200 : 1500); if (!selbst) return; }
+      void n;
+    };
+    raeume.forEach((r, i) => { r.onclick = () => { selbst = false; gehen(i); }; });
+    $$('.nw-wahl button', w).forEach(b => { b.onclick = () => { $$('.nw-wahl button', w).forEach(x => druck(x, x === b)); w.dataset.modus = b.dataset.modus!; grad(); zeigen(ort); }; });
+    $('.nw-neu', w).onclick = () => { selbst = false; lauf++; setTimeout(vorfuehren, 50); };
+    grad();
+    ScrollTrigger.create({ trigger: w, start: 'top 80%', once: true, onEnter: () => { if (ruhig()) zeigen(0); else vorfuehren(); } });
+  });
+</script>

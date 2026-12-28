@@ -1,0 +1,23 @@
+---
+// Ein Tag als Zeitleiste: was die Steuerung wann von selbst erledigt
+import Icon from './Icon.astro';
+interface Props { titel: string; text: string; hinweis: string; punkte: { zeit: string; icon: string; name: string; text: string }[] }
+const { titel, text, hinweis, punkte } = Astro.props;
+---
+<section class="pad stapel tagplan hell" id="tagesplan">
+  <div class="zwei"><h2 class="gross steigt">{titel}</h2><div><p class="lead">{text}</p></div></div>
+  <ol class="tagplan-liste" data-staffel>{punkte.map(p => <li>
+    <p class="tagplan-zeit">{p.zeit}</p>
+    <span class="zeichen"><Icon name={p.icon} /></span>
+    <div><h3>{p.name}</h3><p>{p.text}</p></div>
+  </li>)}</ol>
+  <p class="klein">{hinweis}</p>
+</section>
+<style is:global>
+  .tagplan-liste{display:grid;gap:12px}
+  .tagplan-liste li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 16px;align-items:start;align-content:start;padding:18px;border-radius:24px;border:1.5px solid var(--linie);background:#ffffff66}[data-mode=dark] .tagplan-liste li{background:#ffffff0f}
+  .tagplan-zeit{grid-column:1/-1;justify-self:start;padding:5px 12px;border-radius:999px;background:#2c1830;color:#ffd25e;font-size:14px;font-weight:600;line-height:1.3}
+  .tagplan-liste .zeichen{margin:2px 0 0}.tagplan-liste h3{font:var(--fw) clamp(20px,1.9vw,25px)/1.15 var(--fd);letter-spacing:-.01em;margin-bottom:5px}.tagplan-liste li p:not(.tagplan-zeit){line-height:1.45}
+  @media(min-width:760px){.tagplan-liste{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.tagplan-liste li{padding:24px}}
+  @media(min-width:1200px){.tagplan-liste{grid-template-columns:repeat(3,minmax(0,1fr))}}
+</style>
