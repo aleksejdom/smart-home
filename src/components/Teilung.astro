@@ -6,10 +6,11 @@ const { titel, text, seiten, gemeinsam } = Astro.props;
 ---
 <section class="pad stapel teilung" id="aufteilung">
   <div class="zwei"><h2 class="gross steigt">{titel}</h2><div><p class="lead">{text}</p></div></div>
-  <div class="teilung-seiten">{seiten.map(s => <div class="teilung-seite"><h3><span class="zeichen"><Icon name={s.icon} /></span>{s.name}</h3><ul>{s.punkte.map(p => <li><Icon name="check" />{p}</li>)}</ul></div>)}
+  <div class="teilung-seiten">{seiten.map(s => <div class="teilung-seite"><h3><span class="zeichen">{s.icon === 'logo' ? <svg class="teilung-logo" viewBox="0 0 234 230" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M0 0H234V230H135V213H217V110H155V170H110V230H0Z M17 17V116H53V130H17V213H93V154H139V95H217V17H90V49H76V17Z" /><path fill="#387FAF" d="M155 27H206V81H155Z" /></svg> : <Icon name={s.icon} />}</span>{s.name}</h3><ul>{s.punkte.map(p => <li><Icon name="check" />{p}</li>)}</ul></div>)}
     <p class="teilung-mitte"><Icon name="handshake" /><span>{gemeinsam}</span></p></div>
 </section>
 <style is:global>
+  .teilung-logo{width:46%;height:46%}
   .teilung{background:linear-gradient(180deg,var(--bg),var(--bg2))}
   .teilung-seiten{display:grid;border-radius:34px;overflow:hidden}
   .teilung-seite{padding:clamp(22px,3.4vw,48px);display:grid;gap:18px;align-content:start}.teilung-seite:nth-child(1){background:#fff6f2;color:#2c1830}.teilung-seite:nth-child(2){background:radial-gradient(90% 90% at 100% 0,#1d7c7d,#0000 75%),#0c4a50;color:#fff1ea}

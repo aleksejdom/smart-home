@@ -7,13 +7,14 @@ const { titel, text, punkte, heute = 'Heute', danach = 'Mit HausVisu', code, id 
 ---
 <section class="pad stapel geschichte dunkel" id={id} data-seite="vorher">
   <div class="zwei"><h2 class="gross steigt">{titel}</h2><div class="g-kopf">{text && <p class="lead">{text}</p>}
-    <div class="wahl g-wahl" role="group" aria-label="Ansicht wählen"><button type="button" data-zeige="vorher" aria-pressed="true"><Icon name="cloud-rain" />{heute}</button><button type="button" data-zeige="nachher" aria-pressed="false"><Icon name="sparkles" />{danach}</button></div></div></div>
+    <div class="wahl g-wahl" role="group" aria-label="Ansicht wählen"><button type="button" data-zeige="vorher" aria-pressed="true"><Icon name="cloud-rain" />{heute}</button><button type="button" data-zeige="nachher" aria-pressed="false"><svg class="g-logo" viewBox="0 0 234 230" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M0 0H234V230H135V213H217V110H155V170H110V230H0Z M17 17V116H53V130H17V213H93V154H139V95H217V17H90V49H76V17Z" /><path fill="#387FAF" d="M155 27H206V81H155Z" /></svg>{danach}</button></div></div></div>
   <ul class="g-karten" data-staffel>{punkte.map(p => <li class="glas">
     <span class="zeichen"><Icon name={p.icon} /></span><h3>{p.name}</h3>
     <div class="g-text"><p data-s="vorher" class:list={{ code }}><b>{heute}: </b>{p.vorher}</p><p data-s="nachher"><b>{danach}: </b>{p.nachher}</p></div>
   </li>)}</ul>
 </section>
 <style is:global>
+  .g-logo{width:20px;height:20px;flex:none}
   .geschichte{background:radial-gradient(70% 90% at 100% 0,#7c365c80,#0000 70%),radial-gradient(60% 90% at 0 100%,#1d7c7d59,#0000 70%),#22112a;transition:background-color .6s}
   .geschichte[data-seite=nachher]{background-color:#2a1630}
   .g-kopf{display:grid;gap:20px;align-content:end;justify-items:start}.g-wahl{padding:5px;border-radius:30px;background:#ffffff14;gap:4px}.g-wahl button{min-height:48px}
