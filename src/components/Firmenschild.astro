@@ -1,0 +1,47 @@
+---
+// Demo für Elektrobetriebe: Name und Farbe wählen, die Oberfläche trägt beides sofort
+import Icon from './Icon.astro';
+const raeume = [
+  { icon: 'sofa', name: 'Wohnen', an: true }, { icon: 'cooking-pot', name: 'Küche', an: true },
+  { icon: 'bed-double', name: 'Schlafen', an: false }, { icon: 'bath', name: 'Bad', an: false },
+];
+const farben = [{ name: 'Gelb', wert: '#ffd25e' }, { name: 'Koralle', wert: '#ff9b7d' }, { name: 'Türkis', wert: '#7fd0c9' }, { name: 'Blau', wert: '#9cc4f5' }];
+---
+<div class="schild abend" style={`--marke:${farben[0].wert}`}>
+  <div class="glas schild-wahl">
+    <div><label for="firma">Wie heißt Ihr Betrieb?</label><input id="firma" type="text" maxlength="40" autocomplete="organization" placeholder="Elektro Muster" /></div>
+    <div class="schild-farben" role="group" aria-label="Farbe Ihres Betriebs">{farben.map((f, i) => <button type="button" aria-pressed={i === 0 ? 'true' : 'false'} aria-label={f.name} data-farbe={f.wert} style={`--f:${f.wert}`}><Icon name="check" /></button>)}</div>
+  </div>
+  <div class="tafel" role="group" aria-label="Beispiel für eine Oberfläche unter Ihrem Namen">
+    <div class="tafel-kopf"><span class="tafel-logo" aria-hidden="true">EM</span><p><b class="tafel-name">Elektro Muster</b><span class="tafel-stand" aria-live="polite">Licht in 2 von 4 Räumen</span></p></div>
+    <div class="tafel-raeume">{raeume.map(r => <button type="button" aria-pressed={r.an ? 'true' : 'false'}><Icon name={r.icon} /><span>{r.name}</span><b>{r.an ? 'Licht an' : 'Licht aus'}</b></button>)}</div>
+    <p class="tafel-fuss"><Icon name="phone" /><span>Fragen zur Anlage? <b class="tafel-name">Elektro Muster</b> hilft.</span></p>
+  </div>
+</div>
+<style is:global>
+  .schild{border-radius:36px;padding:14px;display:grid;gap:14px;align-content:center}
+  .schild-wahl{border-radius:26px;padding:16px;display:flex;flex-wrap:wrap;gap:14px 20px;align-items:end}.schild-wahl>div:first-child{flex:1 1 13em;display:grid;gap:6px}.schild-wahl label{font-weight:500}
+  .schild-wahl input{width:100%;min-height:52px;padding:12px 16px;border-radius:16px;border:1.5px solid #fff1ea8c;background:#1a0d1d99;color:#fff1ea;font-size:17px}.schild-wahl input::placeholder{color:#fff1eab3;opacity:1}
+  .schild-farben{display:flex;gap:6px}.schild-farben button{width:46px;height:52px;display:grid;place-items:center;color:#0000}.schild-farben button::before{content:"";grid-area:1/1;width:36px;height:36px;border-radius:50%;background:var(--f);transition:transform .3s cubic-bezier(.3,1.6,.5,1)}.schild-farben .i{grid-area:1/1;z-index:1;width:18px;height:18px;stroke-width:3}
+  .schild-farben [aria-pressed=true]{color:#2c1830}.schild-farben [aria-pressed=true]::before{transform:scale(1.14)}
+  /* Das Tablet: dunkler Rahmen, darin die Oberfläche des Betriebs */
+  .tafel{border-radius:30px;padding:clamp(16px,2vw,26px);background:linear-gradient(165deg,#2f1a35,#180b1b);border:9px solid #0f0711;box-shadow:0 0 0 1px #fff1ea33,0 34px 60px -30px #000;display:grid;gap:16px}
+  .tafel-kopf{display:flex;gap:14px;align-items:center}.tafel-kopf p{display:grid;gap:2px}.tafel-kopf b{font:var(--fw) clamp(21px,2vw,28px)/1.15 var(--fd);letter-spacing:-.02em;overflow-wrap:anywhere}.tafel-stand{font-size:15px;opacity:.88}
+  .tafel-logo{width:58px;height:58px;flex:none;border-radius:18px;display:grid;place-items:center;background:var(--marke);color:#2c1830;font:700 23px/1 var(--fd);letter-spacing:-.02em;transition:background .35s}
+  .tafel-raeume{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .tafel-raeume button{min-height:112px;padding:16px;border-radius:22px;display:grid;grid-template-rows:1fr auto auto;gap:2px;justify-items:start;text-align:left;background:#ffffff17;transition:background .35s,color .35s,transform .15s}.tafel-raeume .i{width:28px;height:28px}
+  .tafel-raeume span{font-weight:600;font-size:18px}.tafel-raeume b{font-weight:400;font-size:15px}.tafel-raeume button:active{transform:scale(.97)}.tafel-raeume [aria-pressed=true]{background:var(--marke);color:#2c1830}
+  .tafel-fuss{display:flex;gap:10px;align-items:center;font-size:15px}.tafel-fuss .i{width:18px;height:18px;color:var(--marke)}.tafel-fuss b{font-weight:600;overflow-wrap:anywhere}
+</style>
+<script>
+  import { $, $$, druck, istAn } from '../scripts/util';
+  const schild = $('.schild'), firma = $<HTMLInputElement>('#firma'), raeume = $$('.tafel-raeume button', schild), farben = $$('.schild-farben button', schild);
+  const kuerzel = (n: string) => { const w = n.split(/[\s&+.,-]+/).filter(Boolean); return ((w.length > 1 ? w[0][0] + w[1][0] : w[0]?.slice(0, 2)) ?? 'EM').toUpperCase(); };
+  const benennen = () => { const n = firma.value.trim() || firma.placeholder; $$('.tafel-name', schild).forEach(x => { x.textContent = n; }); $('.tafel-logo', schild).textContent = kuerzel(n); };
+  firma.oninput = benennen; benennen();
+  farben.forEach(b => { b.onclick = () => { farben.forEach(x => druck(x, x === b)); schild.style.setProperty('--marke', b.dataset.farbe!); }; });
+  raeume.forEach(b => { b.onclick = () => {
+    const an = !istAn(b); druck(b, an); $('b', b).textContent = an ? 'Licht an' : 'Licht aus';
+    $('.tafel-stand', schild).textContent = `Licht in ${raeume.filter(istAn).length} von ${raeume.length} Räumen`;
+  }; });
+</script>

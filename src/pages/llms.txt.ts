@@ -35,6 +35,7 @@ export const GET: APIRoute = ({ site }) => {
 - [Privathaus](${u('/privathaus/')}): Haussteuerung einfach erklärt
 - [Unternehmen](${u('/unternehmen/')}): Gebäudeautomation für Büro, Lager und Verkauf
 - [KNX Visualisierung](${u('/knx-visualisierung/')}): Oberfläche für bestehende KNX-Anlagen, Gira X1 und Home Assistant im Vergleich
+- [Elektrobetriebe](${u('/elektrobetriebe/')}): Visualisierung als Partner von Elektrobetrieben, auf Wunsch unter deren Namen, dazu Websites für Elektrobetriebe
 
 ## Kontakt
 

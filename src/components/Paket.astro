@@ -3,14 +3,14 @@
 import Icon from './Icon.astro';
 import Knopf from './Knopf.astro';
 interface Punkt { icon: string; name: string; text: string }
-interface Props { titel: string; text: string; punkte: Punkt[]; hinweis: string; href: string; knopf?: string }
-const { titel, text, punkte, hinweis, href, knopf = 'Preis berechnen' } = Astro.props;
+interface Props { titel: string; text: string; punkte: Punkt[]; hinweis: string; href: string; knopf?: string; direkt?: { name: string; href: string } }
+const { titel, text, punkte, hinweis, href, knopf = 'Preis berechnen', direkt = { name: 'Direkt anfragen', href: '/#anfrage' } } = Astro.props;
 ---
 <section class="pad paket hell">
   <div class="paket-kopf"><h2 class="gross steigt">{titel}</h2><p class="lead">{text}</p>
     <p class="paket-stand" aria-live="polite"><b>0</b> von {punkte.length} angesehen</p>
     <div class="paket-linie" aria-hidden="true"><i></i></div>
-    <div class="reihe"><Knopf href={href}>{knopf}</Knopf><a class="link" href="/#anfrage">Direkt anfragen</a></div>
+    <div class="reihe"><Knopf href={href}>{knopf}</Knopf><a class="link" href={direkt.href}>{direkt.name}</a></div>
     <p class="klein">{hinweis}</p></div>
   <ol class="paket-liste">{punkte.map((p, i) => <li>
     <button type="button" aria-expanded={i === 0 ? 'true' : 'false'}><span class="zeichen"><Icon name={p.icon} /></span><span class="p-name">{p.name}</span><span class="p-haken" aria-hidden="true"><Icon name="check" /></span></button>

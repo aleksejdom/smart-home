@@ -1,0 +1,20 @@
+---
+// Wer macht was? Links der Elektrobetrieb, rechts HausVisu, darunter was gemeinsam läuft
+import Icon from './Icon.astro';
+interface Props { titel: string; text: string; seiten: { icon: string; name: string; punkte: string[] }[]; gemeinsam: string }
+const { titel, text, seiten, gemeinsam } = Astro.props;
+---
+<section class="pad stapel teilung" id="aufteilung">
+  <div class="zwei"><h2 class="gross steigt">{titel}</h2><div><p class="lead">{text}</p></div></div>
+  <div class="teilung-seiten">{seiten.map(s => <div class="teilung-seite"><h3><span class="zeichen"><Icon name={s.icon} /></span>{s.name}</h3><ul>{s.punkte.map(p => <li><Icon name="check" />{p}</li>)}</ul></div>)}
+    <p class="teilung-mitte"><Icon name="handshake" /><span>{gemeinsam}</span></p></div>
+</section>
+<style is:global>
+  .teilung{background:linear-gradient(180deg,var(--bg),var(--bg2))}
+  .teilung-seiten{display:grid;border-radius:34px;overflow:hidden}
+  .teilung-seite{padding:clamp(22px,3.4vw,48px);display:grid;gap:18px;align-content:start}.teilung-seite:nth-child(1){background:#fff6f2;color:#2c1830}.teilung-seite:nth-child(2){background:radial-gradient(90% 90% at 100% 0,#1d7c7d,#0000 75%),#0c4a50;color:#fff1ea}
+  .teilung-seite h3{display:flex;align-items:center;gap:14px;font:var(--fw) clamp(24px,2.4vw,34px)/1.15 var(--fd);letter-spacing:-.02em}.teilung-seite .zeichen{margin:0}
+  .teilung-seite li{display:flex;gap:12px;padding:10px 0}.teilung-seite li .i{margin-top:2px}
+  .teilung-mitte{display:flex;gap:14px;align-items:center;padding:20px clamp(22px,3.4vw,48px);background:linear-gradient(90deg,#ffd25e,#ffb98a);color:#2c1830;font-weight:500}
+  @media(min-width:760px){.teilung-seiten{grid-template-columns:1fr 1fr}.teilung-mitte{grid-column:1/-1}}
+</style>

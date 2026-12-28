@@ -1,14 +1,14 @@
 ---
 import Icon from './Icon.astro';
-interface Props { titel: string; schritte: { name: string; text: string }[] }
-const { titel, schritte } = Astro.props;
+interface Props { titel: string; schritte: { name: string; text: string }[]; weiter?: { name: string; href: string } }
+const { titel, schritte, weiter = { name: 'Erster Schritt: Richtpreis berechnen', href: '/#preis' } } = Astro.props;
 const SYMBOL: Record<string, string> = { 'Kennenlernen': 'messages-square', 'Vor Ort ansehen': 'search', 'Planen': 'clipboard-list', 'Einrichten': 'wrench', 'Bestand aufnehmen': 'clipboard-check', 'Energieplan': 'gauge', 'Abstimmen': 'handshake', 'Sie erzählen': 'messages-square', 'Ich komme vorbei': 'map-pin', 'Sie sehen den Entwurf': 'layout-dashboard', 'Ich richte ein': 'wrench', 'Datei lesen': 'file-search', 'Räume ordnen': 'layout-grid', 'Oberfläche zeichnen': 'pen-tool', 'Verbinden und prüfen': 'plug-zap' };
 ---
 <section class="pad stapel ablauf" id="ablauf">
   <h2 class="gross steigt">{titel}</h2>
   <div class="weg"><svg viewBox="0 0 1200 60" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="welle"><stop stop-color="#e2553d" /><stop offset="1" stop-color="#ff9f45" /></linearGradient></defs><path d="M0 30C150-20 200 80 350 30S600-20 700 30 950 80 1200 30" /></svg>
     <ol><span class="strang" aria-hidden="true"><i></i></span>{schritte.map(s => <li><span class="zeichen"><Icon name={SYMBOL[s.name] ?? 'circle-check'} /></span><div><h3>{s.name}</h3><p>{s.text}</p></div></li>)}</ol></div>
-  <a class="link ablauf-weiter" href="/#preis">Erster Schritt: Richtpreis berechnen</a>
+  <a class="link ablauf-weiter" href={weiter.href}>{weiter.name}</a>
 </section>
 <style is:global>
   .ablauf-weiter{justify-self:start}

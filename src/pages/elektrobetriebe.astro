@@ -1,0 +1,66 @@
+---
+import Basis from '../layouts/Basis.astro';
+import Pfad from '../components/Pfad.astro';
+import Titel from '../components/Titel.astro';
+import Knopf from '../components/Knopf.astro';
+import Firmenschild from '../components/Firmenschild.astro';
+import Geschichte from '../components/Geschichte.astro';
+import Teilung from '../components/Teilung.astro';
+import Paket from '../components/Paket.astro';
+import Ablauf from '../components/Ablauf.astro';
+import Fragen from '../components/Fragen.astro';
+import Abschluss from '../components/Abschluss.astro';
+import { SITE } from '../data/site';
+import { SAETZE } from '../lib/preise';
+const beschreibung = 'KNX Visualisierung für Elektrobetriebe im Raum Stuttgart: Sie installieren, ich gestalte die Oberfläche. Auf Wunsch unter Ihrem Namen, je Projekt.';
+// Die Anfrage geht als vorbereitete E-Mail raus, weil das Formular auf Hausbesitzer zugeschnitten ist
+const post = (betreff: string, zeilen: string[]) => `mailto:${SITE.mail}?subject=${encodeURIComponent(betreff)}&body=${encodeURIComponent(zeilen.join('\n'))}`;
+const projekt = post('Projekt: Visualisierung für einen Kunden', ['Guten Tag Herr Domowets,', '', 'wir haben ein Projekt für Sie:', '', 'Betrieb:', 'Ort des Projekts:', 'Anlage (z. B. KNX, Gira X1, Home Assistant):', 'Anzahl der Räume:', 'Gewünschter Termin:', 'Telefon für Rückfragen:', '']);
+const website = post('Website für unseren Elektrobetrieb', ['Guten Tag Herr Domowets,', '', 'wir möchten über unsere Website sprechen:', '', 'Betrieb:', 'Aktuelle Website:', 'Was uns wichtig ist:', 'Telefon für Rückfragen:', '']);
+const fragen = [
+  { frage: 'Wer programmiert die KNX-Anlage in der ETS?', antwort: 'Ihr Betrieb. Sie nehmen die Anlage in Betrieb, ich setze darauf auf. Von Ihnen brauche ich die Projektdatei oder einen Export der Gruppenadressen mit klaren Namen.' },
+  { frage: 'Sprechen Sie direkt mit unserem Kunden?', antwort: 'Nur, wenn Sie das möchten. Auf Wunsch läuft alles über Sie, und ich trete beim Kunden nicht als eigener Anbieter auf.' },
+  { frage: 'Können wir die Oberfläche unter unserem Namen übergeben?', antwort: 'Ja. Die gestaltete Oberfläche kann Ihr Logo und Ihre Farben tragen. Wie weit das geht, hängt vom System ab: Home Assistant ist frei gestaltbar, bei der App zum Gira X1 gibt Gira das Aussehen vor.' },
+  { frage: 'Was kostet eine Visualisierung?', antwort: `Ich rechne nach Aufwand mit ${SAETZE.stunde} € pro Stunde. Sie bekommen vor dem Start ein Angebot für das Projekt, damit Sie es in Ihrer Kalkulation unterbringen. Als Kleinunternehmer berechne ich nach § 19 UStG keine Umsatzsteuer.` },
+  { frage: 'Können wir mit einem kleinen Projekt anfangen?', antwort: 'Ja, das ist der beste Weg. Nach einem Projekt wissen beide Seiten, ob die Zusammenarbeit passt. Eine Mindestmenge gibt es nicht.' },
+  { frage: 'Wer hilft, wenn später etwas nicht geht?', antwort: 'Bei Fragen zur Oberfläche bin ich für Sie da. Alles an der Elektroinstallation bleibt bei Ihrem Betrieb. Wer den Anruf des Kunden annimmt, legen wir vor dem Start fest.' },
+];
+---
+<Basis titel="KNX Visualisierung für Elektrobetriebe | HausVisu" beschreibung={beschreibung} pfad="Elektrobetriebe" leistung={{ name: 'KNX Visualisierung für Elektrobetriebe', beschreibung }} fragen={fragen} mitte={{ name: 'Demo', href: '#demo', icon: 'smartphone' }}>
+  <section class="uheld hell">
+    <div><Pfad name="Elektrobetriebe" /><Titel text="Sie installieren, ich gestalte die Visualisierung" />
+      <p class="lead">Ihre Kunden wollen Licht, Heizung und Jalousien am Handy bedienen. Ich baue die Oberfläche dazu, auf Wunsch unter Ihrem Namen. Für Elektrobetriebe im Raum Stuttgart.</p>
+      <div class="reihe"><Knopf href={projekt} icon="mail">Projekt anfragen</Knopf><a class="link" href={SITE.telefonLink}>{SITE.telefon} anrufen</a></div></div>
+    <div id="demo"><Firmenschild /><p class="klein demo-hinweis">Zum Ausprobieren: Name eintippen, Farbe wählen, Räume schalten. Ihre Eingabe bleibt auf diesem Gerät.</p></div>
+  </section>
+  <Geschichte id="alltag" titel="Die Anlage läuft. Dann kommt die Frage nach der App." text="Vier Momente, die nach der Installation Zeit kosten." danach="Mit HausVisu" punkte={[
+    { icon: 'clock', name: 'Zeit', vorher: 'Die Visualisierung entsteht abends, wenn die Baustelle fertig ist.', nachher: 'Sie geben die Projektdatei weiter und planen den nächsten Auftrag.' },
+    { icon: 'palette', name: 'Aussehen', vorher: 'Der Kunde bekommt eine Liste mit Geräten und Adressen.', nachher: 'Er bekommt seine Räume, mit wenigen klaren Knöpfen.' },
+    { icon: 'phone-incoming', name: 'Rückfragen', vorher: 'Er ruft an, weil er die Szene für den Abend nicht findet.', nachher: 'Die Oberfläche ist so einfach, dass er sie selbst versteht.' },
+    { icon: 'file-text', name: 'Angebot', vorher: '„Visualisierung“ steht als eine Zeile im Angebot.', nachher: 'Sie zeigen dem Kunden vorab, wie seine Bedienung aussehen kann.' },
+  ]} />
+  <Teilung titel="Ihr Kunde bleibt Ihr Kunde" text="Die Aufgaben sind klar getrennt. Die Elektrik fasse ich nicht an." seiten={[
+    { icon: 'cable', name: 'Ihr Betrieb', punkte: ['Beratung und Vertrag mit dem Kunden', 'Installation, Verteiler und Prüfung', 'KNX-Programmierung in der ETS', 'Netzwerkanschluss für die Anlage'] },
+    { icon: 'layout-dashboard', name: 'HausVisu', punkte: ['Räume und Funktionen sinnvoll ordnen', 'Oberfläche für Handy, Tablet und Wandbildschirm', 'Einrichtung auf Gira X1 oder Home Assistant', 'Test jeder Funktion und kurze Anleitung'] },
+  ]} gemeinsam="Gemeinsam: Termin auf der Baustelle, Abnahme und Einweisung des Kunden." />
+  <Paket titel="Das bekommen Sie je Projekt" text="Sie beauftragen genau das, was Ihnen fehlt. Vom einzelnen Entwurf bis zur fertigen Übergabe." href={projekt} knopf="Projekt anfragen" direkt={{ name: 'Per WhatsApp schreiben', href: SITE.whatsapp }} hinweis={`Ich rechne nach Aufwand ab, mit ${SAETZE.stunde} € pro Stunde. Das Angebot bekommen Sie vor dem Start. Geräte beschaffen Sie wie gewohnt selbst.`} punkte={[
+    { icon: 'image', name: 'Entwurf für Ihr Angebot', text: 'Ein Bild der künftigen Bedienung, das Sie dem Kunden zeigen können, bevor er unterschreibt.' },
+    { icon: 'layout-dashboard', name: 'Fertige Oberfläche', text: 'Räume, Szenen und Energie auf einem Bildschirm, gestaltet nach dem Grundriss des Kunden.' },
+    { icon: 'badge-check', name: 'Ihr Logo, Ihre Farben', text: 'Auf Wunsch trägt die Oberfläche Ihren Namen. Bei Home Assistant ist das frei gestaltbar.' },
+    { icon: 'solar-panel', name: 'Solar, Speicher und Wallbox', text: 'Ich binde die Werte ein, sofern die Geräte sie im Heimnetz bereitstellen. Das prüfe ich vorab mit Ihnen.' },
+    { icon: 'list-checks', name: 'Test und Übergabe', text: 'Ich prüfe jede Funktion an der echten Anlage. Der Kunde bekommt eine kurze Anleitung.' },
+  ]} />
+  <Ablauf titel="Von der Projektdatei zur Übergabe" weiter={{ name: 'Erster Schritt: Projekt beschreiben', href: projekt }} schritte={[
+    { name: 'Kennenlernen', text: 'Sie beschreiben das Projekt am Telefon. Danach bekommen Sie mein Angebot.' },
+    { name: 'Datei lesen', text: 'Sie schicken Projektdatei und Grundriss. Ich melde mich, wenn etwas fehlt.' },
+    { name: 'Oberfläche zeichnen', text: 'Sie sehen den Entwurf zuerst und geben ihn frei.' },
+    { name: 'Verbinden und prüfen', text: 'Nach Ihrer Inbetriebnahme richte ich ein, teste und übergebe mit Ihnen.' },
+  ]} />
+  <section class="pad zwei dunkel werbung" id="website"><h2 class="gross steigt">Neue Kunden suchen Sie auch im Netz</h2><div>
+    <p class="lead">Seit über zehn Jahren gestalte und programmiere ich Websites. Das mache ich auch für Ihren Betrieb, unabhängig von der Visualisierung.</p>
+    <ul class="haken"><li>Website, die Ihre Leistungen und Ihre Region klar zeigt</li><li>Google Ads für die Aufträge, die Sie wirklich haben möchten</li><li>Eigene Seite für Smart Home, Solar oder offene Stellen</li></ul>
+    <Knopf href={website} icon="mail">Über die Website sprechen</Knopf></div></section>
+  <Fragen titel="Fragen von Elektrobetrieben" fragen={fragen} />
+  <Abschluss titel="Haben Sie gerade ein Projekt, bei dem die Bedienung fehlt?" text="Ein kurzer Anruf reicht. Sie erzählen, was verbaut ist, und ich sage Ihnen, was möglich ist." href={projekt} knopf="Projekt anfragen" />
+</Basis>
+<style is:global>.werbung{background:radial-gradient(70% 100% at 100% 0,#b8492f80,#0000 70%),radial-gradient(60% 100% at 0 100%,#5d2f6b,#0000 70%),#22112a}.demo-hinweis{margin-top:10px}</style>
