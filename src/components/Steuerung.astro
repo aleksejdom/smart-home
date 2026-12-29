@@ -10,6 +10,7 @@ const arten = [{ m: 'licht', name: 'Licht', icon: 'lightbulb' }, { m: 'heizung',
 ---
 <section class="abend pad steuerung" id="steuern">
   <div class="dazu">
+    <p class="demo-marke"><i aria-hidden="true"></i>Demo zum Ausprobieren</p>
     <h2 class="gross steigt">So könnte Ihre Steuerung aussehen</h2>
     <p class="lead">Probieren Sie es aus: Tippen Sie auf ein Zimmer und drehen Sie am Regler. Das Modell zeigt sofort, was sich ändert. Ihre eigene Oberfläche gestalte ich passend zu Ihren Räumen. Alle Werte sind Beispiele.</p>
     <a class="link" href="/#anfrage">Meine Oberfläche anfragen</a>
@@ -28,6 +29,7 @@ const arten = [{ m: 'licht', name: 'Licht', icon: 'lightbulb' }, { m: 'heizung',
             <li class="glas"><Icon name="sun" /><span>Solar</span><b class="e-solar"></b></li>
             <li class="glas"><Icon name="battery-charging" /><span class="e-wort">Speicher</span><b class="e-speicher"></b></li>
           </ul>
+          <p class="modell-tipp" aria-hidden="true"><span class="tipp-finger"><Icon name="pointer" /></span><span><b>Raum antippen</b>Ziehen dreht das Modell</span></p>
         </Buehne>
         <div class="zimmer" role="group" aria-label="Zimmer wählen">{zimmer.map(z => <div class="glas"><button type="button" class="wahl-z" aria-pressed="false"><Icon name={z.icon} /><span>{z.name}</span><small></small></button><button type="button" class="schalter-z" role="switch" aria-checked="false" aria-label={`Licht ${z.name}`}><i></i></button></div>)}</div>
         <div class="stellen">
@@ -50,6 +52,16 @@ const arten = [{ m: 'licht', name: 'Licht', icon: 'lightbulb' }, { m: 'heizung',
   </div>
 </section>
 <style is:global>
+  /* Zeigt, dass die Demo bedienbar ist: Marke über der Überschrift, Hinweis mit tippendem Finger auf dem Modell */
+  .demo-marke{display:inline-flex;align-items:center;gap:10px;padding:7px 14px 7px 12px;border-radius:999px;background:#ffd25e;color:#2c1830;font-size:14px;font-weight:600;line-height:1.2}
+  .demo-marke i{width:10px;height:10px;border-radius:50%;background:#e2553d;box-shadow:0 0 0 0 #e2553d99;animation:demo-puls 1.8s ease-out infinite}@keyframes demo-puls{to{box-shadow:0 0 0 10px #e2553d00}}
+  .modell-tipp{position:absolute;left:50%;top:10%;z-index:3;translate:-50% 0;display:flex;align-items:center;gap:10px;padding:8px 14px 8px 8px;border-radius:999px;background:#1a0d1de6;border:1px solid #ffd25e80;box-shadow:0 10px 26px #0008;color:#fff1ea;font-size:12px;line-height:1.25;white-space:nowrap;pointer-events:none;transition:opacity .4s,transform .4s}
+  .modell-tipp>span:last-child{display:grid}.modell-tipp b{font-size:13.5px;font-weight:600;color:#ffd25e}
+  .tipp-finger{position:relative;width:34px;height:34px;flex:none;border-radius:50%;display:grid;place-items:center;background:#ffd25e;color:#2c1830}.tipp-finger .i{width:18px;height:18px;animation:tipp-finger 1.6s ease-in-out infinite}
+  .tipp-finger::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid #ffd25e;animation:tipp-ring 1.6s ease-out infinite}
+  @keyframes tipp-finger{0%,100%{transform:none}45%{transform:translateY(3px) scale(.86)}}@keyframes tipp-ring{0%,40%{transform:scale(1);opacity:0}45%{opacity:.9}100%{transform:scale(2);opacity:0}}
+  .steuerung.benutzt .modell-tipp{opacity:0;transform:translateY(8px)}
+  @media(prefers-reduced-motion:reduce){.demo-marke i,.tipp-finger .i,.tipp-finger::after{animation:none}}
   .steuerung{display:grid;gap:26px}.dazu{display:grid;gap:18px;align-content:center;justify-items:start}
   .geraete{display:flex;gap:4px;padding:4px;border-radius:27px}
   .geraete button{min-height:46px;padding:0 20px;border-radius:23px;display:flex;align-items:center;gap:8px;font-weight:500;transition:background .25s,color .25s}
@@ -125,7 +137,7 @@ const arten = [{ m: 'licht', name: 'Licht', icon: 'lightbulb' }, { m: 'heizung',
   @media(min-width:1000px){.steuerung{grid-template-columns:minmax(0,1fr) minmax(0,2.5fr);gap:clamp(28px,3.4vw,60px);align-items:center}.steuerung .gross{font-size:clamp(38px,3.7vw,64px)}.platz{min-height:760px}.geraet[data-g=tablet]{--gb:min(100%,1040px);--gh:660px}}
 </style>
 <script>
-  import { $, $$, gsap, D, de, druck, fuellen, ruhig } from '../scripts/util';
+  import { $, $$, gsap, D, ScrollTrigger, de, druck, fuellen, ruhig } from '../scripts/util';
   import { regler } from '../3d/regler';
   import { wohnung, type Werte } from '../3d/wohnung';
   type Art = keyof Werte;
@@ -173,6 +185,13 @@ const arten = [{ m: 'licht', name: 'Licht', icon: 'lightbulb' }, { m: 'heizung',
   }
   function waehlen(i: number) { raum = i === raum ? -1 : i; if (raum === TERRASSE && art === 'heizung') art = 'licht'; modell.raum(raum); malen(); }
   zimmer.forEach((b, i) => { b.onclick = () => waehlen(i); });
+  // Einmal von selbst vorführen, dass die Demo reagiert: ein Raum fährt heran und wieder zurück. Wer selbst tippt, bricht das ab.
+  let angefasst = false;
+  $('.geraet', wurzel).addEventListener('pointerdown', () => { angefasst = true; }, { capture: true });
+  $('.modell', wurzel).addEventListener('pointerdown', () => wurzel.classList.add('benutzt'));
+  if (!ruhig()) ScrollTrigger.create({ trigger: $('.modell', wurzel), start: 'top 62%', once: true, onEnter: () => {
+    gsap.delayedCall(1.4, () => { if (angefasst || raum >= 0) return; waehlen(0); gsap.delayedCall(2.8, () => { if (!angefasst && raum === 0) waehlen(-1); }); });
+  } });
   zurueck.onclick = () => { const i = raum; waehlen(-1); zimmer[i]?.focus({ preventScroll: true }); };
   schalter.forEach((b, i) => { b.onclick = () => { werte[i].licht = werte[i].licht > 0.005 ? 0 : 0.7; szenen.forEach(x => druck(x, false)); malen(); }; });
   schieber.oninput = () => setzen(+schieber.value / 1000);
