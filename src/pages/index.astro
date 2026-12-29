@@ -1,32 +1,49 @@
 ---
 import Basis from '../layouts/Basis.astro';
 import Tageslauf from '../components/Tageslauf.astro';
+import Abschluss from '../components/Abschluss.astro';
 import Steuerung from '../components/Steuerung.astro';
 import Wochenplan from '../components/Wochenplan.astro';
 import Zielgruppen from '../components/Zielgruppen.astro';
 import Leistungen from '../components/Leistungen.astro';
 import Ablauf from '../components/Ablauf.astro';
 import Fragen from '../components/Fragen.astro';
+import Gewinn from '../components/Gewinn.astro';
+import Geraete from '../components/Geraete.astro';
+import Bestand from '../components/Bestand.astro';
+import Solar from '../components/Solar.astro';
+import Funk from '../components/Funk.astro';
 import Preis from '../components/Preis.astro';
 const fragen = [
-  { frage: 'Müssen dafür Wände geöffnet werden?', antwort: 'Das hängt vom Gebäude ab. Manchmal reichen vorhandene Leitungen, manchmal passt Funk besser. Wir klären das beim Termin vor Ort.' },
-  { frage: 'Was kostet eine Gebäudesteuerung mit Visualisierung?', antwort: 'Der Rechner auf dieser Seite nennt Ihnen sofort einen Richtpreis. Er rechnet mit 65 € pro Stunde für Planung, Einrichtung und Oberfläche. Geräte und Arbeiten des Elektrobetriebs kommen dazu.' },
-  { frage: 'Kann mein Elektriker dabei sein?', antwort: 'Ja. Wir stimmen Planung, Geräte und Termine direkt mit Ihrem Elektrobetrieb ab.' },
+  { frage: 'Müssen dafür Wände geöffnet werden?', antwort: 'Das hängt vom Gebäude ab. Manchmal reichen vorhandene Leitungen, manchmal passt Funk besser. Ich kläre das beim Termin vor Ort.' },
+  { frage: 'Was ist eine Visualisierung?', antwort: 'Eine Visualisierung ist eine Oberfläche auf Handy, Tablet oder Wandbildschirm. Sie zeigt, was im Gebäude gerade läuft, und Sie bedienen Licht, Heizung und Jalousien an einer Stelle.' },
+  { frage: 'Wie läuft ein Projekt ab?', antwort: 'Zuerst komme ich zu Ihnen und nehme auf, was vorhanden ist und was Sie sich wünschen. Danach plane ich, wähle passende Geräte aus und stimme mich mit Ihrem Elektrobetrieb ab. Dann richte ich die Steuerung und die Oberfläche ein. Zum Schluss teste ich alles, zeige Ihnen die Bedienung und bessere nach.' },
+  { frage: 'Was kostet eine Gebäudesteuerung mit Visualisierung?', antwort: 'Der Rechner auf dieser Seite nennt Ihnen sofort einen Richtpreis. Er rechnet mit 70 € pro Stunde für Planung, Einrichtung und Oberfläche. Ist noch keine Technik vorhanden, nenne ich den Preis nach einem Gespräch. Geräte und Arbeiten des Elektrobetriebs kommen dazu.' },
+  { frage: 'Was ist im Richtpreis enthalten?', antwort: 'Planung, Einrichtung und Oberfläche, dazu Anfahrt im Raum Stuttgart, Test, Einweisung und Korrekturen. Als Kleinunternehmer berechne ich keine Umsatzsteuer. Nicht enthalten sind Geräte und die Arbeiten des Elektrobetriebs.' },
+  { frage: 'Wie viel Heizenergie lässt sich sparen?', antwort: 'Das hängt vom Gebäude und von Ihren Zeiten ab. Als Faustregel nennt die Verbraucherzentrale rund 6 Prozent je Grad weniger Raumtemperatur. Der Heizplan auf dieser Seite rechnet Ihnen eine Schätzung für Ihre Woche aus.' },
+  { frage: 'Kann mein Elektriker dabei sein?', antwort: 'Ja. Ich stimme Planung, Geräte und Termine direkt mit Ihrem Elektrobetrieb ab.' },
+  { frage: 'Übernehmen Sie auch die Elektroinstallation?', antwort: 'Nein. Das macht Ihr Elektrofachbetrieb. Ich stimme mich mit ihm ab.' },
   { frage: 'Mit welchen Systemen arbeiten Sie?', antwort: 'Mit KNX, dem Gira X1 und Home Assistant. KNX ist ein Standard, über den Geräte verschiedener Hersteller miteinander sprechen. Gira X1 und Home Assistant machen daraus eine Bedienung für Handy und Bildschirm.' },
   { frage: 'In welcher Region arbeiten Sie?', antwort: 'Im Raum Stuttgart in Baden-Württemberg. Den ersten Termin machen wir bei Ihnen vor Ort.' },
 ];
 ---
 <Basis titel="Gebäudesteuerung & Visualisierung in Stuttgart | HausVisu" beschreibung="Gebäudesteuerung mit schöner Visualisierung: Licht, Heizung und Jalousien im Raum Stuttgart am Handy steuern. Richtpreis in einer Minute berechnen." fragen={fragen}>
   <Tageslauf />
+  <Abschluss titel="Ich plane Ihre Räume gemeinsam mit Ihnen" text="Sie erzählen, wie Ihr Tag abläuft. Zusammen legen wir fest, was wann läuft und was aus bleiben kann. So arbeitet Ihre Steuerung so effizient wie möglich." href="#anfrage" knopf="Gemeinsam planen" />
   <Steuerung />
+  <Bestand />
   <Wochenplan />
+  <Solar />
+  <Gewinn />
   <Zielgruppen />
   <Leistungen />
+  <Geraete />
+  <Funk />
   <Ablauf titel="So kommt Ihr Haus dahin" schritte={[
-    { name: 'Kennenlernen', text: 'Sie erzählen, was Sie steuern möchten. Wir sagen, was davon sinnvoll ist.' },
-    { name: 'Vor Ort ansehen', text: 'Wir prüfen Leitungen, Geräte und Räume bei Ihnen im Raum Stuttgart.' },
+    { name: 'Kennenlernen', text: 'Sie erzählen, was Sie steuern möchten. Ich sage, was davon sinnvoll ist.' },
+    { name: 'Vor Ort ansehen', text: 'Ich schaue mir Räume, Geräte und vorhandene Technik an. Die Elektrik prüft Ihr Elektrobetrieb.' },
     { name: 'Planen', text: 'Sie bekommen Geräteliste, Energieplan und einen ersten Entwurf Ihrer Oberfläche.' },
-    { name: 'Einrichten', text: 'Wir vernetzen alles, stimmen uns mit dem Elektrobetrieb ab und zeigen Ihnen die Bedienung.' },
+    { name: 'Einrichten', text: 'Der Elektrobetrieb schließt an. Ich richte die Oberfläche ein und zeige Ihnen die Bedienung.' },
   ]} />
   <Fragen titel="Was andere vorher wissen möchten" fragen={fragen} />
   <Preis />

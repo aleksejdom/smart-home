@@ -1,0 +1,50 @@
+---
+// Einwilligung für die Besuchsstatistik. Google Analytics lädt erst nach „Statistik erlauben“.
+// Ohne Mess-ID (GA_ID beim Bauen) gibt es weder Banner noch Messung.
+import Icon from './Icon.astro';
+import { GA_ID } from '../data/site';
+---
+{GA_ID && (
+  <div class="einwilligung glas" role="dialog" aria-labelledby="einw-titel" aria-describedby="einw-text" data-ga={GA_ID} hidden>
+    <span class="zeichen" aria-hidden="true"><Icon name="cookie" /></span>
+    <div>
+      <h2 id="einw-titel">Darf ich Besuche zählen?</h2>
+      <p id="einw-text">Mit Google Analytics sehe ich, welche Seiten gelesen werden. Dafür setzt Google Cookies. Die Seite funktioniert auch ohne. Mehr im <a href="/datenschutz/#statistik">Datenschutz</a>.</p>
+    </div>
+    <div class="einw-knoepfe"><button type="button" class="btn einw-nein"><span>Nur notwendige</span></button><button type="button" class="btn einw-ja"><span>Statistik erlauben</span></button></div>
+  </div>
+)}
+<style is:global>
+  .einwilligung{position:fixed;z-index:40;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));max-width:760px;margin-inline:auto;padding:18px;border-radius:26px;display:grid;gap:14px;color:#fff1ea;--glas:linear-gradient(140deg,#4a2b50f2,#241029f7);--glasrand:#fff1ea3d;box-shadow:0 18px 50px #1a0d1d66}
+  .einwilligung[hidden]{display:none}.einwilligung .zeichen{display:none}
+  .einwilligung h2{font:var(--fw) 21px/1.2 var(--fd);margin-bottom:6px}.einwilligung p{font-size:15px;line-height:1.4}.einwilligung a{text-decoration:underline;text-underline-offset:3px}
+  /* Beide Knöpfe sind gleich groß und gleich deutlich */
+  .einw-knoepfe{display:grid;grid-template-columns:1fr 1fr;gap:10px}.einw-knoepfe .btn{justify-content:center;min-height:50px;padding-inline:12px;--b:#ffd25e;--bi:#2c1830;--bh:#fff;--bhi:#2c1830}
+  @media(max-width:900px){.einwilligung{bottom:calc(96px + env(safe-area-inset-bottom))}}
+  @media(min-width:700px){.einwilligung{grid-template-columns:auto 1fr;align-items:start;padding:22px 24px;gap:16px 18px}.einwilligung .zeichen{display:grid;margin:0}.einw-knoepfe{grid-column:2;justify-content:start;grid-template-columns:repeat(2,minmax(0,220px))}}
+</style>
+<script>
+  // Die Wahl bleibt im Browser. Über „Cookie-Einstellungen“ im Footer lässt sie sich jederzeit ändern.
+  const banner = document.querySelector<HTMLElement>('.einwilligung');
+  if (banner) {
+    const id = banner.dataset.ga!, SCHLUESSEL = 'einwilligung';
+    const lesen = () => { try { return localStorage.getItem(SCHLUESSEL); } catch { return null; } };
+    const merken = (w: string) => { try { localStorage.setItem(SCHLUESSEL, w); } catch {} };
+    let geladen = false;
+    const messen = () => {
+      if (geladen) return; geladen = true;
+      const w = window as unknown as { dataLayer: unknown[]; gtag: (...a: unknown[]) => void };
+      w.dataLayer = w.dataLayer || []; w.gtag = function () { w.dataLayer.push(arguments); };
+      w.gtag('js', new Date()); w.gtag('config', id);
+      const s = document.createElement('script'); s.async = true; s.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(id); document.head.append(s);
+    };
+    // Nach einem Widerruf verschwinden die Cookies von Google, die Seite lädt ohne Messung neu
+    const vergessen = () => { document.cookie.split(';').map(c => c.split('=')[0].trim()).filter(n => n.startsWith('_ga')).forEach(n => { for (const d of ['', '; domain=' + location.hostname, '; domain=.' + location.hostname.replace(/^www\./, '')]) document.cookie = `${n}=; Max-Age=0; path=/${d}`; }); };
+    const zeigen = () => { banner.hidden = false; };
+    banner.querySelector<HTMLElement>('.einw-ja')!.onclick = () => { merken('ja'); banner.hidden = true; messen(); };
+    banner.querySelector<HTMLElement>('.einw-nein')!.onclick = () => { const war = lesen(); merken('nein'); banner.hidden = true; if (war === 'ja') { vergessen(); location.reload(); } };
+    document.addEventListener('click', e => { if ((e.target as Element).closest?.('.einw-oeffnen')) { e.preventDefault(); zeigen(); banner.querySelector<HTMLElement>('.einw-nein')!.focus(); } });
+    const wahl = lesen();
+    if (wahl === 'ja') messen(); else if (wahl !== 'nein') zeigen();
+  }
+</script>

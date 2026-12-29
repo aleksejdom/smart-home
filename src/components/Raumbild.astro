@@ -39,7 +39,7 @@ const szenen = [{ s: 'morgen', name: 'Aufstehen', icon: 'sunrise' }, { s: 'weg',
   .rollo{transform-origin:0 80px;transform:scaleY(var(--jal));transition:transform .9s cubic-bezier(.2,.8,.2,1);fill:#f7dfd8}
   .schein{opacity:var(--schein);transition:opacity .8s;transform-origin:620px 205px}.lampe{fill:color-mix(in oklab,#ffe9a8 calc(var(--schein)*200%),#7d5a80);transition:fill .8s}
   .tafel{width:100%;border-radius:26px;padding:16px;display:grid;gap:12px}.tafel-kopf{display:flex;justify-content:space-between;gap:12px;font-weight:500}.tafel-kopf b{font-weight:600}
-  .tafel dl{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.tafel dt{font-size:14px}.tafel dd{font:400 clamp(24px,2.6vw,34px)/1.1 var(--fd)}
+  .tafel dl{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.tafel dt{font-size:14px}.tafel dd{font:var(--fw) clamp(24px,2.6vw,34px)/1.1 var(--fd)}
   .tafel-knoepfe{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}.tafel-knoepfe button{min-height:52px;padding:6px 10px;border-radius:17px;background:var(--chip);display:flex;align-items:center;justify-content:center;gap:8px;font-weight:500;font-size:15px;transition:background .3s,color .3s,transform .15s}
   .tafel-knoepfe button:active{transform:scale(.96)}.tafel-knoepfe [aria-pressed=true]{background:linear-gradient(120deg,#ffd25e,#ffb98a);color:#2c1830}
   @media(hover:hover){.tafel-knoepfe [aria-pressed=false]:hover{background:var(--chiph)}}

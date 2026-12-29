@@ -1,39 +1,43 @@
 ---
-// Einstieg der Startseite: Ein Regler führt das 3D-Haus durch den Tag, Scrollen dreht ihn mit
+// Einstieg der Startseite: Eine Uhr führt das 3D-Haus durch den Tag, Scrollen stellt sie mit
 import Buehne from './Buehne.astro';
+import Icon from './Icon.astro';
 import Knopf from './Knopf.astro';
 import Titel from './Titel.astro';
 import hausBild from '../assets/haus.webp';
-import uhrBild from '../assets/uhr.webp';
 const raeume = ['Wohnen', 'Küche', 'Schlafen', 'Büro'];
 const schritte = [
-  { zeit: 'morgen', uhr: '7:00 Uhr', titel: 'Das Haus ist vor Ihnen wach', text: 'In Küche und Schlafzimmer geht das Licht an, die Jalousien fahren hoch.' },
-  { zeit: 'mittag', uhr: '12:30 Uhr', titel: 'Niemand da, nichts an', text: 'Das Licht ist aus und die Heizung abgesenkt. Halb geschlossene Jalousien halten die Sonne draußen.' },
-  { zeit: 'feierabend', uhr: '18:30 Uhr', titel: 'Sie kommen heim, es ist warm', text: 'Wohnzimmer und Küche leuchten schon. Sie haben nichts dafür getan.' },
-  { zeit: 'nacht', uhr: '23:00 Uhr', titel: 'Ein Tippen, und alles schläft', text: 'Licht aus, Jalousien zu, Heizung auf Nacht. Vom Bett aus.' },
+  { zeit: 'morgen', icon: 'sunrise', name: 'Morgen', uhr: '7:00 Uhr', titel: 'Das Haus ist vor Ihnen wach', text: 'In Küche und Schlafzimmer geht das Licht an, die Jalousien fahren hoch.' },
+  { zeit: 'mittag', icon: 'sun', name: 'Mittag', uhr: '12:30 Uhr', titel: 'Niemand da, nichts an', text: 'Das Licht ist aus und die Heizung abgesenkt. Halb geschlossene Jalousien halten die Sonne draußen.' },
+  { zeit: 'feierabend', icon: 'sunset', name: 'Feierabend', uhr: '18:30 Uhr', titel: 'Sie kommen heim, es ist warm', text: 'Wohnzimmer und Küche leuchten schon. Sie haben nichts dafür getan.' },
+  { zeit: 'nacht', icon: 'moon', name: 'Nacht', uhr: '23:00 Uhr', titel: 'Ein Tippen, und alles schläft', text: 'Licht aus, Jalousien zu, Heizung auf Nacht. Vom Bett aus.' },
 ];
 ---
 <section class="lauf" data-zeit="start">
   <div class="luft" aria-hidden="true"></div>
   <div class="held">
     <Titel text="Gebäudesteuerung und Visualisierung, die auf einen Dreh hört" />
-    <p class="lead">HausVisu vernetzt Licht, Heizung und Jalousien im Raum Stuttgart. Dazu gestalten wir eine Oberfläche, mit der Sie Ihr Haus oder Ihren Betrieb am Handy steuern und den Verbrauch im Blick behalten.</p>
+    <p class="lead">HausVisu vernetzt Licht, Heizung und Jalousien im Raum Stuttgart. Dazu gestalte ich eine Oberfläche, mit der Sie Ihr Haus oder Ihren Betrieb am Handy steuern und den Verbrauch im Blick behalten.</p>
     <div class="reihe"><Knopf href="#preis">Preis berechnen</Knopf><a class="link" href="#steuern">Oberfläche ausprobieren</a></div>
   </div>
   <div class="mitlauf" id="haus">
     <Buehne class="hausbild" bild={hausBild} alt="Aufgeklapptes Haus mit vier Räumen und Solardach" zuerst />
     <div class="pult glas">
-      <div class="uhr">
-        <Buehne class="knauf k1" bild={uhrBild} alt="" zuerst breite={460}><p class="zahl" aria-hidden="true"><b>20:00</b></p></Buehne>
-        <label class="vh" for="uhrzeit">Uhrzeit</label><input class="vh" type="range" id="uhrzeit" min="0" max="24" step="0.5" value="20" />
+      <svg class="uhr" viewBox="0 0 100 100" aria-hidden="true">
+        <circle class="blatt" cx="50" cy="50" r="47" />
+        {Array.from({ length: 12 }, (_, i) => <path class="strich" d={i % 3 ? 'M50 9v5' : 'M50 9v9'} transform={`rotate(${i * 30} 50 50)`} />)}
+        <path class="stunde" d="M50 54V29" /><path class="minute" d="M50 56V17" /><circle class="nabe" cx="50" cy="50" r="4.5" />
+      </svg>
+      <div class="wahlzeit">
+        <h2 id="raumtitel">Räume um <span class="jetzt">20:00</span> Uhr</h2>
+        <label class="vh" for="uhrzeit">Uhrzeit</label><input type="range" id="uhrzeit" min="0" max="24" step="0.5" value="20" />
       </div>
-      <div class="schalter">
-        <div class="raeume" role="group" aria-label="Licht je Raum">{raeume.map(r => <button type="button" aria-pressed="false"><span>{r}</span><b>Aus</b></button>)}</div>
-        <p class="stand" aria-live="polite"></p>
-      </div>
+      <div class="raeume" role="group" aria-labelledby="raumtitel">{raeume.map(r => <button type="button" aria-pressed="false"><span>{r}</span><b>Licht aus</b></button>)}</div>
+      <p class="stand" aria-live="polite"></p>
     </div>
   </div>
-  <ol class="schritte" id="tag">{schritte.map(s => <li data-s={s.zeit}><p class="wann">{s.uhr}</p><h2>{s.titel}</h2><p>{s.text}</p></li>)}</ol>
+  <ol class="schritte" id="tag" aria-live="polite">{schritte.map(s => <li data-s={s.zeit}><p class="tageszeit"><Icon name={s.icon} /><span>{s.name}, <b>{s.uhr}</b></span></p><h2>{s.titel}</h2><p>{s.text}</p></li>)}</ol>
+  <div class="strecken" aria-hidden="true">{schritte.map(s => <div data-s={s.zeit}></div>)}</div>
 </section>
 <style is:global>
   /* Himmel als Verlauf. @property macht die Farben animierbar. */
@@ -49,64 +53,110 @@ const schritte = [
   [data-mode=dark] .lauf[data-zeit=morgen]{--h1:#3a1e3c;--h2:#5c2f42;--h3:#a65f5c}
   [data-mode=dark] .lauf[data-zeit=mittag]{--h1:#143a40;--h2:#33304a;--h3:#3d7f80}
   [data-mode=dark] .lauf[data-zeit=feierabend]{--h1:#47203a;--h2:#6b2f31;--h3:#b8583a}
-  .lauf[data-zeit=nacht]{--ink:#fde7dd;--chip:#ffffff1f;--chiph:#ffffff33;--glas:linear-gradient(140deg,#4a2b50b8,#2410298c);--glasrand:#fff1ea3d;--glasvoll:#3d2342;--glaston:#ffffff1f}
+  .lauf[data-zeit=nacht]{--ink:#fde7dd;--chip:#ffffff1f;--chiph:#ffffff33;--glas:linear-gradient(140deg,#4a2b50b8,#2410298c);--glasrand:#fff1ea3d;--glasvoll:#3d2342;--glaston:#ffffff1f;--t1:#ffd25e;--t0:#ffffff4d;--taste:#ffffff1f}
+  [data-mode=dark] .lauf{--taste:#ffffff1f}
   .luft{display:none}
   .held{display:grid;gap:18px;align-content:center;padding:6px 0 14px}
-  .mitlauf{position:sticky;top:0;height:min(60svh,600px);display:flex;flex-direction:column;gap:4px;padding:6px var(--px) 10px;margin:0 calc(var(--px)*-1);z-index:1;background:radial-gradient(58% 50% at 50% 42%,var(--h3),#0000 100%),var(--h1)}
+  .mitlauf{position:sticky;top:0;height:min(54svh,540px);display:flex;flex-direction:column;gap:4px;padding:6px var(--px) 10px;margin:0 calc(var(--px)*-1);z-index:1;background:radial-gradient(58% 50% at 50% 42%,var(--h3),#0000 100%),var(--h1)}
   .hausbild{flex:1;min-height:0}
-  .pult{display:grid;grid-template-columns:clamp(84px,27vw,190px) minmax(0,1fr);gap:10px;align-items:center;padding:8px 10px;border-radius:28px;margin-inline:-10px}
-  .uhr{position:relative}.knauf{aspect-ratio:1;width:100%}.uhr:has(:focus-visible) .knauf{outline:3px solid;outline-offset:2px;border-radius:50%}
-  .k1 .zahl b{font-size:clamp(23px,2.7vw,40px)}.k1 .laden{display:none}
-  .schalter{display:grid;gap:6px}.raeume{display:grid;grid-template-columns:1fr 1fr;gap:6px}
-  .raeume button{min-height:46px;padding:4px clamp(5px,2.3vw,12px);border-radius:15px;background:var(--glaston);display:flex;justify-content:space-between;align-items:center;gap:4px;font-size:clamp(13px,3.8vw,15px);line-height:1.2;transition:background .3s,transform .15s,color .3s}
-  .raeume b{font-weight:500;font-size:.93em}.raeume button:active{transform:scale(.95)}
+  /* Uhr und Uhrzeit oben, darunter die Räume. Die Spitze der Raumleiste zeigt auf die Uhr. */
+  .pult{--uhr:58px;display:grid;grid-template-columns:var(--uhr) minmax(0,1fr);gap:9px 12px;align-items:center;padding:9px;border-radius:26px;margin-inline:-10px}
+  .uhr{width:var(--uhr);height:var(--uhr);touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none;overflow:visible}.uhr:active{cursor:grabbing}
+  .pult:has(#uhrzeit:focus-visible) .blatt{stroke-width:6}
+  .uhr path{fill:none;stroke:#2c1830;stroke-linecap:round;transition:stroke .6s}.uhr .blatt{fill:#fffaf5;stroke:#e2553d;stroke-width:4;transition:fill .6s,stroke .6s}
+  .uhr .strich{stroke-width:2.5}.uhr .stunde{stroke-width:7}.uhr .minute{stroke-width:4.5}.uhr .nabe{fill:#e2553d}
+  /* Oben auf der Seite liegt die Kopfzeile ohne Fläche über der Nacht: helle Schrift */
+  html:has(.lauf[data-zeit=nacht]) .kopf:not(.fest){--ink:#fde7dd;color:#fde7dd}
+  .lauf[data-zeit=nacht] .uhr path{stroke:#fff1ea}.lauf[data-zeit=nacht] .blatt{fill:#1a0d22;stroke:#ffd25e}
+  .wahlzeit{display:grid}.wahlzeit h2{font-weight:600;font-size:17px;line-height:1.2;font-variant-numeric:tabular-nums}
+  .wahlzeit input{margin-bottom:-10px}
+  .raeume{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,1fr);gap:5px;position:relative;padding:5px;border-radius:19px;background:var(--glaston)}
+  .raeume::before{content:"";position:absolute;left:calc(var(--uhr)/2 - 8px);bottom:100%;border:solid #0000;border-width:0 8px 8px;border-bottom-color:var(--glaston)}
+  .raeume button{min-height:46px;padding:4px 2px;border-radius:14px;background:var(--taste,#ffffff94);display:grid;place-content:center;justify-items:center;font-size:14px;line-height:1.25;transition:background .3s,transform .15s,color .3s}
+  .raeume b{font-weight:600;font-size:13px}.raeume button:active{transform:scale(.95)}
   .raeume [aria-pressed=true]{background:linear-gradient(120deg,#ffd25e,#ffb98a);color:#2c1830}
-  @media(max-width:345px){.raeume button{font-size:12px;padding:4px 6px;gap:2px}}
-  .stand{font-size:14px;line-height:1.35;font-weight:500}
-  .schritte li{min-height:44svh;display:grid;align-content:center;gap:10px;padding:18px 0}
-  .schritte h2{font:400 clamp(32px,4.2vw,64px)/1.03 var(--fd);letter-spacing:-.02em}.schritte p{max-width:27em}.wann{font-weight:600;font-size:18px}
+  .stand{grid-column:1/-1;font-size:16px;line-height:1.35;font-weight:500}
+  /* Am Handy steht das schon im Text darunter */
+  @media(max-width:899px){.stand{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
+  /* Der Text gehört zur Uhr: Er bleibt stehen und wechselt mit der Uhrzeit, ob durch Scrollen oder am Regler */
+  .schritte{position:sticky;top:min(54svh,540px);z-index:1;display:grid;background:var(--h1);margin:0 calc(var(--px)*-1);padding:0 var(--px)}
+  .schritte li{grid-area:1/1;display:grid;align-content:start;justify-items:start;gap:9px;padding:14px 0 18px;opacity:0;visibility:hidden;transform:translateY(10px);transition:opacity .35s,transform .45s cubic-bezier(.2,.8,.2,1),visibility .35s}
+  .schritte li.da{opacity:1;visibility:visible;transform:none}
+  .tageszeit{display:inline-flex;align-items:center;gap:8px;min-height:32px;padding:0 13px 0 10px;border-radius:16px;background:#ffd25e;color:#2c1830;font-size:15px;font-weight:500;font-variant-numeric:tabular-nums}.tageszeit .i{width:18px;height:18px}.tageszeit{margin-bottom:8px}.tageszeit b{font-weight:600}
+  .schritte h2{font:var(--fw) clamp(29px,4.2vw,64px)/1.03 var(--fd);letter-spacing:-.02em}.schritte li>p:last-child{max-width:27em}
+  .strecken div{height:42svh}
+  @media(prefers-reduced-motion:reduce){.schritte li{transition:none}}
   @media(min-width:900px){
     .lauf{grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);column-gap:clamp(24px,4vw,72px)}
     .luft{display:block;grid-area:1/1/3/3;position:sticky;top:0;height:100svh;margin:-76px calc(var(--px)*-1) 0;background:radial-gradient(46% 56% at 73% 44%,var(--h3),#0000 100%),linear-gradient(200deg,var(--h1) 20%,var(--h2))}
     .held{min-height:calc(100svh - 76px);gap:26px;grid-area:1/1;position:relative}
     .mitlauf{grid-area:1/2/3/3;height:calc(100svh - 76px);max-height:920px;margin:0;padding:12px 0 22px;background:none}
-    .schritte{grid-area:2/1;position:relative}.schritte li{min-height:78svh}
-    .pult{padding:12px 20px 12px 12px;gap:22px;margin:0;border-radius:36px;grid-template-columns:clamp(150px,14vw,210px) minmax(0,1fr)}
-    .raeume button{min-height:54px;padding:6px 18px;font-size:16px}.stand{font-size:16px}
+    .schritte{grid-area:2/1;top:calc(50svh - 130px);align-self:start;background:none;margin:0;padding:0}.schritte li{gap:16px}.tageszeit{font-size:17px;min-height:38px}.strecken{grid-area:2/1}.strecken div{height:78svh}
+    .pult{--uhr:92px;padding:16px;gap:14px 20px;margin:0;border-radius:36px}
+    .wahlzeit h2{font-size:22px}.wahlzeit input{margin-bottom:0}
+    .raeume{padding:7px;gap:7px;border-radius:24px}.raeume button{min-height:58px;font-size:16px;border-radius:18px}.raeume b{font-size:14px}.stand{padding:0 6px}
   }
-  @media(min-width:900px) and (max-width:1100px){.raeume button{padding:6px 10px;font-size:14px}.pult{gap:12px;grid-template-columns:120px minmax(0,1fr)}}
 </style>
 <script>
-  import { $, $$, ScrollTrigger, druck } from '../scripts/util';
+  import { $, $$, gsap, D, ScrollTrigger, druck, fuellen, istAn, ruhig } from '../scripts/util';
   import { haus, type Szenenname } from '../3d/haus';
-  import { regler } from '../3d/regler';
+  import { ziehen } from '../3d/buehne';
   const lauf = $('.lauf'), schalter = $$('.raeume button', lauf), stand = $('.stand', lauf);
   const h = haus($('.hausbild', lauf), s => {
-    schalter.forEach((b, i) => { druck(b, s.raeume[i]); b.lastElementChild!.textContent = s.raeume[i] ? 'An' : 'Aus'; });
+    schalter.forEach((b, i) => {
+      // Ein Ring läuft um jeden Raum, der sich gerade geändert hat
+      if (istAn(b) !== s.raeume[i] && !ruhig()) b.animate([{ boxShadow: '0 0 0 0 #ffd25e' }, { boxShadow: '0 0 0 9px #ffd25e00' }], { duration: 900, delay: i * 90, easing: 'ease-out' });
+      druck(b, s.raeume[i]); b.lastElementChild!.textContent = s.raeume[i] ? 'Licht an' : 'Licht aus';
+    });
     const an = s.raeume.filter(Boolean).length;
-    stand.textContent = `${an ? `Licht in ${an} von 4 Räumen` : 'Licht aus'}, Heizung ${s.heizung} °C, Jalousien ${s.jalousie === 1 ? 'zu' : s.jalousie ? 'halb zu' : 'offen'}`;
+    stand.textContent = `${an ? `Licht in ${an} von 4 Räumen` : 'Licht aus'}, Heizung ${s.heizung}\u00a0°C, Jalousien ${s.jalousie === 1 ? 'zu' : s.jalousie ? 'halb zu' : 'offen'}`;
   });
   schalter.forEach((b, i) => { b.onclick = () => h.schalten(i); });
 
-  const zeit = $<HTMLInputElement>('#uhrzeit'), anzeige = $('.k1 .zahl b', lauf);
-  const knauf = regler($('.k1', lauf), p => stellen(p * 24), { sockel: '#4a2b50', dunkel: '#8d6b8f', zeiger: '#e2553d', klein: true });
-  let name = '';
+  const UHR = { morgen: 7, mittag: 12.5, feierabend: 18.5, nacht: 23 };
+  const zeit = $<HTMLInputElement>('#uhrzeit'), anzeige = $('.jetzt', lauf), uhr = $<SVGElement>('.uhr', lauf);
+  const zeiger = { t: 0 }, drehen = () => {
+    $('.stunde', uhr).setAttribute('transform', `rotate(${zeiger.t * 30} 50 50)`); $('.minute', uhr).setAttribute('transform', `rotate(${zeiger.t * 360} 50 50)`);
+  };
+  let name = '', teil = '';
+  const texte = $$('.schritte li', lauf);
   const szeneUm = (t: number): Szenenname => (t < 5.5 || t >= 21.5 ? 'nacht' : t < 9 ? 'morgen' : t < 16.5 ? 'mittag' : 'feierabend');
   function stellen(t: number, szene?: Szenenname) {
     t = Math.round(t * 2) / 2;
     const text = `${Math.floor(t) % 24}:${t % 1 ? '30' : '00'}`;
-    anzeige.textContent = text; zeit.value = String(t); zeit.setAttribute('aria-valuetext', text + ' Uhr');
-    knauf.setzen(t / 24); h.stunde(t);
+    anzeige.textContent = text; zeit.value = String(t); zeit.setAttribute('aria-valuetext', text + ' Uhr'); fuellen(zeit);
+    gsap.to(zeiger, { t, duration: D(szene ? 1 : 0.3), ease: 'power3.out', overwrite: true, onUpdate: drehen }); h.stunde(t);
     const neu = szene ?? szeneUm(t);
     if (neu !== name) { name = neu; lauf.dataset.zeit = neu; h.szene(neu); }
+    // Der Text darunter folgt immer der Uhr, und seine gelbe Zeile nennt die gestellte Zeit
+    const jetzt = szeneUm(t), li = texte.find(x => x.dataset.s === jetzt)!;
+    if (jetzt !== teil) { teil = jetzt; texte.forEach(x => x.classList.toggle('da', x === li)); }
+    $('.tageszeit b', li).textContent = text + ' Uhr';
   }
   zeit.oninput = () => stellen(+zeit.value);
-  stellen(20, 'start');
-  const UHR: Record<string, number> = { morgen: 7, mittag: 12.5, feierabend: 18.5, nacht: 23 };
-  $$('.schritte li', lauf).forEach((li, i) => {
-    const s = li.dataset.s as Szenenname, los = () => stellen(UHR[s], s);
-    // Die Uhrzeit wechselt erst, wenn der passende Text wirklich zu lesen ist
-    const bei = () => (innerWidth < 900 ? '64%' : '40%');
-    ScrollTrigger.create({ trigger: li, start: () => `top ${bei()}`, end: () => `bottom ${bei()}`, onEnter: los, onEnterBack: los, onLeaveBack: () => { if (!i) stellen(20, 'start'); } });
+  drehen(); stellen(0);
+
+  // Zeiger mit Maus oder Daumen im Kreis führen. Tippen springt zur nächsten Tageszeit.
+  let roh = 0, zuletzt = 0;
+  const winkel = (e: PointerEvent) => { const b = uhr.getBoundingClientRect(); return Math.atan2(e.clientY - b.top - b.height / 2, e.clientX - b.left - b.width / 2); };
+  ziehen(uhr as unknown as HTMLElement, {
+    anfang: e => { roh = +zeit.value; zuletzt = winkel(e); },
+    tippen: () => stellen(Object.values(UHR).find(t => t > +zeit.value) ?? UHR.morgen),
+    bewegen: (_dx, _dy, e) => {
+      const a = winkel(e); let d = a - zuletzt; zuletzt = a;
+      if (d > Math.PI) d -= 2 * Math.PI; if (d < -Math.PI) d += 2 * Math.PI;
+      const b = uhr.getBoundingClientRect(), nah = Math.hypot(e.clientX - b.left - b.width / 2, e.clientY - b.top - b.height / 2) < b.width * 0.1;
+      if (!nah) roh = Math.max(0, Math.min(24, roh + (d / Math.PI) * 6));
+      stellen(roh);
+    },
+  });
+
+  // Die Seite beginnt um 0 Uhr. Beim Scrollen läuft die Uhr gleichmäßig durch den ganzen Tag.
+  const strecken = $$('.strecken div', lauf), bei = () => (innerWidth < 900 ? '64%' : '40%');
+  let gescrollt = -1;
+  ScrollTrigger.create({
+    trigger: strecken[0], endTrigger: strecken[strecken.length - 1], start: () => `top ${bei()}`, end: () => `bottom ${bei()}`,
+    onUpdate: st => { const t = Math.round(st.progress * 47) / 2; if (t !== gescrollt) { gescrollt = t; stellen(t); } },
+    onLeaveBack: () => { gescrollt = 0; stellen(0); },
   });
 </script>

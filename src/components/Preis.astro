@@ -2,59 +2,100 @@
 import Icon from './Icon.astro';
 import { BEDIENUNG, GEBAEUDE, RAEUME_MAX, SAETZE, SYSTEME, WUENSCHE } from '../lib/preise';
 import { SITE } from '../data/site';
-const gruppen = [
-  { name: 'gebaeude', titel: 'Was für ein Gebäude ist es?', art: 'radio', werte: GEBAEUDE, an: ['Haus'] },
-  { name: 'wuensche', titel: 'Was möchten Sie steuern?', art: 'checkbox', werte: WUENSCHE, an: ['Licht', 'Heizung'] },
-  { name: 'system', titel: 'Was ist schon da?', art: 'radio', werte: SYSTEME, an: ['Noch nichts'] },
-  { name: 'bedienung', titel: 'Worauf möchten Sie bedienen?', art: 'radio', werte: BEDIENUNG, an: ['Handy und Tablet'] },
-] as const;
+const BILD: Record<string, string> = { Wohnung: 'building', Haus: 'house', Unternehmen: 'factory', Licht: 'lightbulb', Heizung: 'thermometer', Jalousien: 'blinds', Energieverbrauch: 'gauge', 'Solar, Speicher und Wallbox': 'solar-panel', 'Tür und Kamera': 'cctv',
+  'Noch nichts': 'circle-dashed', KNX: 'network', 'Gira X1': 'server', 'Home Assistant': 'house-wifi', 'Weiß ich nicht': 'circle-help', 'Handy und Tablet': 'tablet-smartphone', 'Dazu ein Wandbildschirm': 'monitor' };
+const G = {
+  gebaeude: { name: 'gebaeude', titel: 'Was für ein Gebäude ist es?', art: 'radio', werte: GEBAEUDE, an: ['Haus'] },
+  wuensche: { name: 'wuensche', titel: 'Was möchten Sie steuern?', art: 'checkbox', werte: WUENSCHE, an: ['Licht', 'Heizung'] },
+  system: { name: 'system', titel: 'Was ist schon da?', art: 'radio', werte: SYSTEME, an: ['Weiß ich nicht'] },
+  bedienung: { name: 'bedienung', titel: 'Worauf möchten Sie bedienen?', art: 'radio', werte: BEDIENUNG, an: ['Handy und Tablet'] },
+} as const;
+const schritte = [{ icon: 'house', name: 'Gebäude' }, { icon: 'sliders-horizontal', name: 'Wünsche' }, { icon: 'cpu', name: 'Technik' }, { icon: 'send', name: 'Anfrage' }];
 ---
 <section class="pad preis" id="preis"><form class="rechner" novalidate data-mail={SITE.mail}>
-  <div class="ein"><h2 class="gross steigt">Was kostet Ihr Haus, das zuhört?</h2>
-    {gruppen.map((g, i) => <>
-      <fieldset><legend>{g.titel}</legend><div class="chips">{g.werte.map(w => <label><input type={g.art} name={g.name} value={w} checked={(g.an as readonly string[]).includes(w)} /><span>{w}</span></label>)}</div></fieldset>
-      {i === 0 && <div class="feld"><label for="raeume">Wie viele Räume? <output>6</output></label><input type="range" id="raeume" name="raeume" min="1" max={RAEUME_MAX} value="6" /></div>}
-    </>)}
-  </div>
-  <div class="ausgabe">
-    <div class="summe dunkel"><p>Ihr Richtpreis</p><p class="betrag"><span class="von">0</span> bis <span class="bis">0</span> €</p><p class="vh" role="status"></p>
-      <div class="teile" aria-hidden="true"><i></i><i></i><i></i></div><ul class="legende"><li>Planung</li><li>Einrichtung</li><li>Oberfläche</li></ul>
-      <p class="klein">Gerechnet mit {SAETZE.stunde} € pro Stunde. Als Kleinunternehmen berechnen wir nach § 19 UStG keine Umsatzsteuer. Geräte und Arbeiten des Elektrobetriebs kommen dazu. Das genaue Angebot bekommen Sie nach dem Termin vor Ort.</p></div>
-    <div class="felder">
+  <h2 class="gross steigt">Was kostet Ihr Haus,<br />das zuhört?</h2>
+  <div class="karte glas">
+    <ol class="stufen">{schritte.map((x, i) => <li><button type="button" data-s={i} aria-current={i === 0 ? 'step' : undefined}><span><Icon name={x.icon} /></span><b>{x.name}</b></button></li>)}</ol>
+    {[[G.gebaeude], [G.wuensche], [G.system, G.bedienung]].map((gruppen, n) => <div class="schritt" data-n={n}>
+      {gruppen.map(g => <fieldset><legend tabindex="-1">{g.titel}</legend><div class="chips">{g.werte.map(w => <label><input type={g.art} name={g.name} value={w} checked={(g.an as readonly string[]).includes(w)} /><span><Icon name={BILD[w]} />{w}</span></label>)}</div></fieldset>)}
+      {n === 0 && <div class="feld"><label for="raeume">Wie viele Räume? <output>6</output></label><input type="range" id="raeume" name="raeume" min="1" max={RAEUME_MAX} value="6" /></div>}
+    </div>)}
+    <div class="schritt felder" data-n="3" id="anfrage"><h3 tabindex="-1">Gemeinsam planen</h3>
       <div class="feld"><label for="name">Ihr Name</label><input id="name" name="name" autocomplete="name" maxlength="100" required aria-describedby="name-f" /><p class="fehler" id="name-f" hidden>Bitte tragen Sie Ihren Namen ein.</p></div>
       <div class="feld"><label for="mail">E-Mail</label><input id="mail" name="mail" type="email" autocomplete="email" inputmode="email" maxlength="200" required aria-describedby="mail-f" /><p class="fehler" id="mail-f" hidden>Bitte tragen Sie eine gültige E-Mail-Adresse ein.</p></div>
-      <div class="feld"><label for="text">Was ist Ihnen wichtig? (freiwillig)</label><textarea id="text" name="text" rows="3" maxlength="3000"></textarea></div>
+      <div class="feld"><label for="text">Was ist Ihnen wichtig? (freiwillig)</label><textarea id="text" name="text" rows="2" maxlength="3000"></textarea></div>
+      <div class="feld rechnen"><label for="ergebnis"><span><Icon name="shield-check" />Schutz vor Spam: Was ist <b class="frage">…</b>?</span></label><input id="ergebnis" name="ergebnis" inputmode="numeric" autocomplete="off" maxlength="3" required aria-describedby="ergebnis-f" /><p class="fehler" id="ergebnis-f" hidden>Bitte tragen Sie das richtige Ergebnis ein.</p></div>
       <div class="vh" aria-hidden="true"><label for="website">Bitte leer lassen</label><input id="website" name="website" tabindex="-1" autocomplete="off" /></div>
-      <button class="btn" type="submit"><span>Anfrage senden</span><Icon name="arrow-right" /></button>
       <p class="meldung" role="alert" hidden></p>
-      <p class="klein">Wir nutzen Ihre Angaben nur, um Ihre Anfrage zu beantworten. Mehr dazu im <a href="/datenschutz/">Datenschutz</a>.</p>
-      <noscript><p>Zum Senden braucht das Formular JavaScript. Schreiben Sie uns sonst an <a href={`mailto:${SITE.mail}`}>{SITE.mail}</a>.</p></noscript>
+      <p class="klein">Ich nutze Ihre Angaben nur, um Ihre Anfrage zu beantworten. Mehr dazu im <a href="/datenschutz/">Datenschutz</a>.</p>
+      <noscript><p>Zum Senden braucht das Formular JavaScript. Schreiben Sie mir sonst an <a href={`mailto:${SITE.mail}`}>{SITE.mail}</a>.</p></noscript>
     </div>
+    <div class="weiter"><button type="button" class="zurueck-s" hidden><Icon name="arrow-left" />Zurück</button><p class="stufe" aria-live="polite">Schritt 1 von 4</p><button type="button" class="btn vor"><span>Weiter</span><Icon name="arrow-right" /></button><button class="btn" type="submit" hidden><span>Anfrage senden</span><Icon name="arrow-right" /></button></div>
   </div>
+  <div class="summe dunkel"><p>Ihr Richtpreis</p><p class="betrag"><span class="von">0</span> bis <span class="bis">0</span> €</p><p class="betrag gespraech" hidden>Preis nach Gespräch</p><p class="vh" role="status"></p>
+    <div class="teile" aria-hidden="true"><i></i><i></i><i></i></div><ul class="legende"><li>Planung</li><li>Einrichtung</li><li>Oberfläche</li></ul>
+    <p class="klein ohne" hidden>Ist noch keine Technik vorhanden, hängt der Aufwand stark von den Geräten und den Elektroarbeiten ab. Ich nenne Ihnen den Preis nach einem kurzen Gespräch.</p>
+    <p class="klein mit">Gerechnet mit {SAETZE.stunde} € pro Stunde. Anfahrt im Raum Stuttgart, Test, Einweisung und Korrekturen sind eingerechnet. Als Kleinunternehmer berechne ich nach § 19 UStG keine Umsatzsteuer. Geräte und Arbeiten des Elektrobetriebs kommen dazu. Das genaue Angebot bekommen Sie nach dem Termin vor Ort.</p></div>
 </form></section>
 <style is:global>
   .preis{background:linear-gradient(170deg,#fdeae2,#ffe2c9);--chip:#f3c5b8;--chiph:#f7d5cb}[data-mode=dark] .preis{background:linear-gradient(170deg,#38203c,#4a2438);--chip:#5a3a5f;--chiph:#6c4a70}
-  .rechner{display:grid;gap:28px clamp(28px,5vw,80px)}.ein,.ausgabe,.felder{display:grid;gap:22px}.felder{gap:16px}
+  .rechner{display:grid;gap:22px clamp(28px,4vw,64px)}.schritt{display:grid;gap:20px;align-content:start}.felder{gap:14px}.felder h3{font:var(--fw) 26px/1.15 var(--fd)}.rechner [tabindex="-1"]{outline:none}
+  .karte{border-radius:30px;padding:16px;display:grid;gap:20px;align-content:start;--glas:#ffffff8c;--glasrand:#ffffffc0}[data-mode=dark] .karte{--glas:linear-gradient(140deg,#4a2b50b8,#2410298c);--glasrand:#fff1ea3d}
+  .js .schritt:not(.da){display:none}
+  /* Die Schritte als Reiter: eine Leiste, der aktive Reiter ist gefüllt und trägt eine Nummer */
+  .stufen{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;padding:5px;border-radius:22px;background:var(--chip);counter-reset:stufe;list-style:none;margin:0}
+  .stufen li{counter-increment:stufe;min-width:0}
+  .stufen button{width:100%;min-height:62px;padding:8px 4px;border-radius:17px;display:grid;justify-items:center;align-content:center;gap:4px;font-size:13px;line-height:1.2;transition:background .25s,color .25s,box-shadow .25s}
+  .stufen b{font-weight:500;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}@media(min-width:700px){.stufen b::before{content:counter(stufe) ". "}}@media(max-width:699px){.stufen button{font-size:12.5px;padding-inline:2px}}@media(max-width:359px){.stufen{padding:4px;gap:2px}.stufen button{font-size:11.5px;padding-inline:0}}
+  .stufen span{display:grid;place-items:center}.stufen .i{width:20px;height:20px}
+  .stufen .fertig{color:var(--ink)}.stufen .fertig span{color:#1d7c7d}[data-mode=dark] .stufen .fertig span{color:#ffd25e}
+  .stufen [aria-current]{background:var(--ink);color:var(--bg2);box-shadow:0 6px 16px #2c183033}.stufen [aria-current] b{font-weight:600}.stufen [aria-current] span{color:#ffd25e}[data-mode=dark] .stufen [aria-current] span{color:#b0541f}
+  @media(hover:hover){.stufen button:not([aria-current]):hover{background:var(--chiph)}}
+  @media(min-width:700px){.stufen{gap:6px;padding:6px}.stufen button{grid-auto-flow:column;justify-content:center;gap:9px;min-height:54px;font-size:15px;padding:8px 12px}}
+  .weiter{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center}.weiter .btn{grid-column:3;justify-self:end}.zurueck-s{min-height:48px;display:inline-flex;align-items:center;gap:7px;font-weight:500;justify-self:start;padding-right:10px}.stufe{font-size:14px;grid-column:2;white-space:nowrap}
+  .rechnen label span{display:flex;align-items:center;gap:8px}.rechnen input{max-width:130px}
   .rechner legend,.feld label{font-weight:500;margin-bottom:8px;display:flex;justify-content:space-between;gap:12px}.feld label{margin-bottom:6px}
-  .chips{display:flex;flex-wrap:wrap;gap:8px}.chips label{position:relative}.chips input{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;cursor:pointer}
-  .chips span{min-height:46px;padding:0 18px;display:inline-flex;align-items:center;border-radius:var(--r);background:var(--chip);transition:background .2s,color .2s,transform .15s}
-  .chips input:checked+span{background:var(--on);color:var(--oni)}.chips input:active+span{transform:scale(.95)}.chips input:focus-visible+span{outline:3px solid currentColor;outline-offset:3px}
+  .chips{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:8px}.chips label{position:relative}.chips input{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;cursor:pointer}
+  .chips span{height:100%;min-height:86px;padding:12px 12px 10px;display:grid;gap:8px;align-content:space-between;line-height:1.2;font-weight:500;font-size:16px;hyphens:auto;overflow-wrap:anywhere;border-radius:20px;box-shadow:inset 0 -3px 0 #2c18301f;background:var(--chip);transition:background .2s,color .2s,transform .15s}
+  .chips .i{width:26px;height:26px}.chips input:checked+span{background:var(--on);color:var(--oni);box-shadow:none}.chips input:active+span{transform:scale(.95)}.chips input:focus-visible+span{outline:3px solid currentColor;outline-offset:3px}
   .chips input:focus-visible:checked+span{outline-color:var(--ink)}
   @media(hover:hover){.chips input:not(:checked):hover+span{background:var(--chiph)}}
   .feld input:not([type=range]),textarea{width:100%;min-height:52px;padding:12px 16px;border-radius:16px;border:1.5px solid var(--feldrand);background:var(--feld);font-size:17px}textarea{resize:vertical;display:block}
   .feld input[aria-invalid=true]{border-color:currentColor;border-width:3px}.fehler,.meldung{font-weight:500}.fehler{font-size:15px;padding-top:6px}
   .summe{border-radius:28px;padding:clamp(20px,2.5vw,32px);background:radial-gradient(90% 90% at 100% 0,#a8402f,#0000 70%),radial-gradient(80% 90% at 0 100%,#0c5a60,#0000 75%),#2c1830;display:grid;gap:12px}
-  .betrag{font:400 clamp(34px,4.2vw,56px)/1.05 var(--fd);font-variant-numeric:tabular-nums}
+  .betrag{font:var(--fw) clamp(34px,4.2vw,56px)/1.05 var(--fd);font-variant-numeric:tabular-nums}
   .teile{display:flex;gap:4px;height:26px}.teile i{flex:1;border-radius:7px;transition:flex-grow .5s cubic-bezier(.2,.8,.2,1)}
   :is(.teile i,.legende li):nth-child(1){--k:#ffd25e}:is(.teile i,.legende li):nth-child(2){--k:#ffb199}:is(.teile i,.legende li):nth-child(3){--k:#7fd0c9}.teile i,.legende li::before{background:var(--k)}
   .legende{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:15px}.legende li::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:7px}
-  .felder .btn{justify-self:start}@media(max-width:600px){.felder .btn{justify-self:stretch}}
-  @media(min-width:960px){.rechner{grid-template-columns:1.15fr 1fr;align-items:start}}
+  @media(max-width:420px){.stufe{display:none}.weiter{grid-template-columns:auto 1fr}.weiter .btn{grid-column:2}}
+  @media(min-width:960px){.rechner{grid-template-columns:1.35fr 1fr;align-items:start}.rechner h2{grid-column:1/-1;margin-bottom:clamp(20px,2.4vw,36px)}.karte{padding:26px;gap:34px}.summe{position:sticky;top:110px}}
 </style>
 <script>
   import { $, $$, gsap, D } from '../scripts/util';
-  import { euro, richtpreis, type Auswahl } from '../lib/preise';
+  import { euro, preistext, richtpreis, type Auswahl } from '../lib/preise';
   const f = $<HTMLFormElement>('.rechner'), raeume = $<HTMLInputElement>('#raeume'), meldung = $('.meldung', f), senden = $<HTMLButtonElement>('button[type=submit]', f);
+  // Ein Schritt nach dem anderen. Ohne JavaScript stehen alle untereinander.
+  const schritte = $$('.schritt', f), stufen = $$('.stufen button', f), vor = $('.vor', f), zurueck = $('.zurueck-s', f), stufe = $('.stufe', f), frage = $('.frage', f), ergebnis = $<HTMLInputElement>('#ergebnis');
+  let jetzt = 0, aufgabe: { a: number; b: number; t: number; s: string } | undefined;
+  const stellen = async () => { try { aufgabe = await (await fetch('/api/aufgabe/')).json(); frage.textContent = `${aufgabe!.a} + ${aufgabe!.b}`; ergebnis.value = ''; } catch { frage.textContent = '…'; } };
+  function gehen(n: number, fokus = true) {
+    jetzt = Math.max(0, Math.min(schritte.length - 1, n)); const letzter = jetzt === schritte.length - 1;
+    schritte.forEach((x, i) => x.classList.toggle('da', i === jetzt));
+    stufen.forEach((b, i) => { if (i === jetzt) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current'); b.classList.toggle('fertig', i < jetzt); });
+    zurueck.hidden = !jetzt; vor.hidden = letzter; senden.hidden = !letzter; stufe.textContent = `Schritt ${jetzt + 1} von ${schritte.length}`;
+    if (letzter && !aufgabe) void stellen();
+    if (!fokus) return;
+    gsap.fromTo(schritte[jetzt], { opacity: 0, x: 18 }, { opacity: 1, x: 0, duration: D(0.35), clearProps: 'all' });
+    $('legend,h3', schritte[jetzt]).focus({ preventScroll: true });
+  }
+  document.documentElement.classList.add('js');
+  vor.onclick = () => gehen(jetzt + 1); zurueck.onclick = () => gehen(jetzt - 1); stufen.forEach((b, i) => { b.onclick = () => gehen(i); });
+  // Links zur Anfrage öffnen gleich den letzten Schritt
+  // Kommt jemand aus dem Heizplan, steht sein Plan schon in der Nachricht
+  const planHolen = () => { try { const p = sessionStorage.getItem('heizplan'), t = $<HTMLTextAreaElement>('#text'); if (p && !t.value.trim()) { t.value = p; t.rows = 5; } sessionStorage.removeItem('heizplan'); } catch {} };
+  const zurAnfrage = () => { if (location.hash === '#anfrage') { gehen(3, false); planHolen(); $('#anfrage').scrollIntoView(); } };
+  addEventListener('hashchange', zurAnfrage); document.addEventListener('click', e => { if ((e.target as Element).closest?.('a[href$="#anfrage"]')) { gehen(3, false); planHolen(); } });
+  gehen(0, false); zurAnfrage();
   const teile = $$('.teile i', f), von = $('.von', f), bis = $('.bis', f), ansage = $('.summe [role=status]', f), gezeigt = { a: 0, b: 0 }, begonnen = Date.now();
   let warten: number | undefined;
 
@@ -62,10 +103,12 @@ const gruppen = [
   function rechnen(dauer = 0.5) {
     const a = auswahl(), p = richtpreis(a);
     raeume.labels![0].lastElementChild!.textContent = String(a.raeume);
+    // Ohne vorhandene Technik gibt es keinen Richtpreis
+    $$('.betrag:not(.gespraech),.teile,.legende,.mit', f).forEach(x => { x.hidden = p.offen; }); $$('.gespraech,.ohne', f).forEach(x => { x.hidden = !p.offen; });
     teile.forEach((x, i) => { x.style.flexGrow = String((Math.max(p.teile[i], 1) / p.summe) * 10); });
     gsap.to(gezeigt, { a: p.von, b: p.bis, duration: D(dauer), overwrite: true, onUpdate() { von.textContent = euro(gezeigt.a); bis.textContent = euro(gezeigt.b); } });
     // Vorgelesen wird erst das Ergebnis, nicht jede Zahl dazwischen
-    clearTimeout(warten); warten = window.setTimeout(() => { ansage.textContent = `Richtpreis ${euro(p.von)} bis ${euro(p.bis)} Euro`; }, 700);
+    clearTimeout(warten); warten = window.setTimeout(() => { ansage.textContent = p.offen ? 'Preis nach Gespräch' : `Richtpreis ${euro(p.von)} bis ${euro(p.bis)} Euro`; }, 700);
     return { a, p };
   }
   // Unterseiten verlinken mit passender Vorauswahl
@@ -80,16 +123,17 @@ const gruppen = [
 
   f.addEventListener('submit', async e => {
     e.preventDefault();
-    const falsch = pflicht.filter(i => !gut(i)); if (falsch.length) { falsch[0].focus(); return; }
+    const falsch = pflicht.filter(i => !gut(i)); if (falsch.length) { gehen(3, false); falsch[0].focus(); return; }
     const { a, p } = rechnen(), d = new FormData(f), text = String(d.get('text') ?? '');
     senden.disabled = true; senden.firstElementChild!.textContent = 'Wird gesendet'; meldung.hidden = true;
     try {
-      const r = await fetch('/api/anfrage/', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ ...a, name: d.get('name'), mail: d.get('mail'), text, website: d.get('website'), dauer: Date.now() - begonnen }) });
+      const r = await fetch('/api/anfrage/', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ ...a, aufgabe: { ...aufgabe, ergebnis: ergebnis.value }, name: d.get('name'), mail: d.get('mail'), text, website: d.get('website'), dauer: Date.now() - begonnen }) });
+      if (r.status === 422 && (await r.json().catch(() => ({}))).fehler === 'aufgabe') { await stellen(); ergebnis.setAttribute('aria-invalid', 'true'); $('#ergebnis-f').hidden = false; ergebnis.focus(); return; }
       if (!r.ok) throw new Error(String(r.status));
       location.href = '/danke/';
     } catch {
       // Nichts geht verloren: Die Anfrage lässt sich mit einem Tippen selbst verschicken
-      const inhalt = `Gebäude: ${a.gebaeude}\nRäume: ${a.raeume}\nSteuern: ${a.wuensche.join(', ') || 'noch offen'}\nVorhanden: ${a.system}\nBedienung: ${a.bedienung}\nRichtpreis: ${euro(p.von)} bis ${euro(p.bis)} €\n\n${text}\n\n${d.get('name')}`;
+      const inhalt = `Gebäude: ${a.gebaeude}\nRäume: ${a.raeume}\nSteuern: ${a.wuensche.join(', ') || 'noch offen'}\nVorhanden: ${a.system}\nBedienung: ${a.bedienung}\nRichtpreis: ${preistext(p)}\n\n${text}\n\n${d.get('name')}`;
       const link = Object.assign(document.createElement('a'), { href: `mailto:${f.dataset.mail}?subject=${encodeURIComponent('Anfrage über HausVisu')}&body=${encodeURIComponent(inhalt)}`, textContent: 'als E-Mail öffnen' });
       meldung.replaceChildren('Das Formular konnte Ihre Anfrage gerade nicht senden. Sie können sie fertig ausgefüllt ', link, '.'); meldung.hidden = false;
     } finally { senden.disabled = false; senden.firstElementChild!.textContent = 'Anfrage senden'; }

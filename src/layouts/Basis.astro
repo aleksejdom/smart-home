@@ -2,13 +2,14 @@
 import '@fontsource/geist/latin-400.css';
 import '@fontsource/geist/latin-500.css';
 import '@fontsource/geist/latin-600.css';
-import '@fontsource/geist-serif/latin-400.css';
+import '@fontsource/geist/latin-700.css';
 import '../styles/global.css';
 import geist from '@fontsource/geist/files/geist-latin-400-normal.woff2?url';
-import geistSerif from '@fontsource/geist-serif/files/geist-serif-latin-400-normal.woff2?url';
+import geistFett from '@fontsource/geist/files/geist-latin-600-normal.woff2?url';
 import Kopf from '../components/Kopf.astro';
 import Fuss from '../components/Fuss.astro';
 import Schnellleiste from '../components/Schnellleiste.astro';
+import Einwilligung from '../components/Einwilligung.astro';
 import { INDEXIERBAR, SITE } from '../data/site';
 
 interface Props {
@@ -22,7 +23,7 @@ interface Props {
   versteckt?: boolean;
   mitte?: { name: string; href: string; icon: string };
 }
-const { titel, beschreibung, pfad, leistung, fragen, versteckt, mitte = { name: 'Haus', href: '/#haus', icon: 'house' } } = Astro.props;
+const { titel, beschreibung, pfad, leistung, fragen, versteckt, mitte = { name: 'Demo', href: '/#steuern', icon: 'smartphone' } } = Astro.props;
 const adresse = new URL(Astro.url.pathname, Astro.site).href;
 const start = new URL('/', Astro.site).href;
 const betrieb = `${start}#betrieb`;
@@ -32,7 +33,7 @@ const schema = {
   '@context': 'https://schema.org',
   '@graph': [
     {
-      '@type': 'LocalBusiness', '@id': betrieb, name: SITE.name, url: start, image: new URL('/teilen.jpg', Astro.site).href,
+      '@type': 'LocalBusiness', '@id': betrieb, name: SITE.name, url: start, image: new URL('/teilen.jpg', Astro.site).href, logo: new URL('/logo.svg', Astro.site).href,
       description: 'Gebäudesteuerung und Visualisierung für Privathäuser und Unternehmen im Raum Stuttgart.',
       telephone: SITE.telefonIntl, email: SITE.mail, areaServed: 'Raum Stuttgart, Baden-Württemberg',
       founder: { '@type': 'Person', name: SITE.inhaber },
@@ -60,7 +61,7 @@ const schema = {
     <link rel="icon" href="/icon.svg" type="image/svg+xml" /><link rel="icon" href="/icon-192.png" sizes="192x192" type="image/png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" /><link rel="manifest" href="/site.webmanifest" />
     <meta name="theme-color" content="#f3c5b8" />
-    <link rel="preload" href={geistSerif} as="font" type="font/woff2" crossorigin /><link rel="preload" href={geist} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={geistFett} as="font" type="font/woff2" crossorigin /><link rel="preload" href={geist} as="font" type="font/woff2" crossorigin />
     <script is:inline>
       // Vor dem ersten Bild: eigene Wahl, sonst Einstellung des Geräts
       (() => {
@@ -78,6 +79,7 @@ const schema = {
     <main id="inhalt" tabindex="-1"><slot /></main>
     <Fuss />
     <Schnellleiste mitte={mitte} />
+    <Einwilligung />
     <script>
       import { $$, gsap, ruhig, ScrollTrigger, fuellen } from '../scripts/util';
       $$<HTMLInputElement>('input[type=range]').forEach(r => { fuellen(r); r.addEventListener('input', () => fuellen(r)); });

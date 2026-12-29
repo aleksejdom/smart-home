@@ -1,33 +1,50 @@
 ---
 import Icon from './Icon.astro';
 const leistungen = [
-  { icon: 'cable', name: 'Geräte vernetzen', text: 'Licht, Heizung, Jalousien und Zähler sprechen danach dieselbe Sprache. Wir richten das bei Ihnen vor Ort ein.' },
-  { icon: 'panels-top-left', name: 'Oberfläche gestalten', text: 'Ein Bildschirm für alles, gezeichnet nach Ihrem Grundriss. Für Handy, Tablet und Wandbildschirm.' },
+  { icon: 'cable', name: 'Geräte vernetzen', text: 'Licht, Heizung, Jalousien und Zähler laufen in einer Oberfläche zusammen. Elektroarbeiten übernimmt ein Elektrofachbetrieb.' },
+  { icon: 'layout-dashboard', name: 'Oberfläche gestalten', text: 'Ein Bildschirm für alles, gezeichnet nach Ihrem Grundriss. Für Handy, Tablet und Wandbildschirm.' },
   { icon: 'gauge', name: 'Energieplan erstellen', text: 'Sie sehen, wo Energie verbraucht wird. Daraus entsteht ein Plan, was sich wann absenken oder ausschalten lässt.' },
-  { icon: 'clipboard-list', name: 'Planen und beraten', text: 'Wir klären, was Sie wirklich brauchen, und planen Schritt für Schritt. Auch im bewohnten Haus.' },
-  { icon: 'lightbulb', name: 'Geräte aussuchen', text: 'Wir wählen Geräte, die zueinander passen, und erklären, warum. Mit KNX, Gira X1 und Home Assistant.' },
-  { icon: 'wrench', name: 'Mit dem Elektrobetrieb abstimmen', text: 'Ihr Elektrobetrieb bekommt klare Pläne von uns. Sie müssen nichts übersetzen.' },
+  { icon: 'clipboard-list', name: 'Planen und beraten', text: 'Ich kläre, was Sie wirklich brauchen, und plane Schritt für Schritt. Auch im bewohnten Haus.' },
+  { icon: 'lightbulb', name: 'Geräte aussuchen', text: 'Ich wähle Geräte, die zueinander passen, und erkläre, warum. Mit KNX, Gira X1 und Home Assistant.' },
+  { icon: 'wrench', name: 'Mit dem Elektrobetrieb abstimmen', text: 'Ihr Elektrobetrieb bekommt klare Pläne von mir. Sie müssen nichts übersetzen.' },
 ];
 ---
 <section class="pad gelb leistungen" id="leistungen">
-  <div class="rad"><svg viewBox="0 0 400 400" aria-hidden="true"><defs><linearGradient id="teller" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fffaf0" /><stop offset="1" stop-color="#ffe3c2" /></linearGradient></defs><circle cx="200" cy="200" r="150" fill="url(#teller)" /><circle cx="200" cy="200" r="188" class="ring" /><g class="zeiger"><rect x="194" y="58" width="12" height="54" rx="6" /></g></svg><div class="rad-icons">{leistungen.map(l => <Icon name={l.icon} />)}</div></div>
-  <div class="stapel"><h2 class="gross steigt">Alles aus einer Hand, vom Kabel bis zum Bildschirm</h2>
-    <div class="punkte" data-klapp="immer">{leistungen.map((l, i) => <div><button type="button" aria-expanded={i === 0 ? 'true' : 'false'} aria-controls={`l${i}`}>{l.name}</button><div class="auf" id={`l${i}`}><div><p>{l.text}</p></div></div></div>)}</div>
+  <h2 class="gross steigt">Ihr Elektriker verlegt die Kabel, ich mache das Haus bedienbar</h2>
+  <div class="schau">
+    <div class="schau-bild" aria-hidden="true">{leistungen.map((l, i) => <span class={i === 0 ? 'akt' : ''}><Icon name={l.icon} /></span>)}</div>
+    <button type="button" class="pfeil" data-w="-1" aria-label="Vorherige Leistung"><Icon name="arrow-left" /></button><p aria-hidden="true">{leistungen[0].name}</p><button type="button" class="pfeil" data-w="1" aria-label="Nächste Leistung"><Icon name="arrow-right" /></button>
+  </div>
+  <div class="angebot">
+    <div class="punkte" data-klapp="immer">{leistungen.map((l, i) => <div><button type="button" aria-expanded={i === 0 ? 'true' : 'false'} aria-controls={`l${i}`}><span class="zeichen"><Icon name={l.icon} /></span><span>{l.name}</span><i class="auf-zu"><Icon name="chevron-down" /></i></button><div class="auf" id={`l${i}`}><div><p>{l.text}</p></div></div></div>)}</div>
     <a class="link" href="/knx-visualisierung/">KNX Visualisierung einfach erklärt</a>
   </div>
 </section>
 <style is:global>
-  .leistungen{display:grid;gap:22px clamp(28px,6vw,96px);align-items:center;overflow:clip}.leistungen .link{justify-self:start}
-  .rad{position:relative;width:min(100%,260px);aspect-ratio:1;justify-self:center;cursor:pointer}.rad>svg{width:100%;display:block}.ring{fill:none;stroke:#2c183030;stroke-width:10}.zeiger{fill:#e2553d}
-  .rad-icons{position:absolute;inset:0;display:grid;place-items:center}.rad-icons .i{grid-area:1/1;width:27%;height:27%;stroke-width:1.25;opacity:0;scale:.6;transition:opacity .35s,scale .5s cubic-bezier(.3,1.5,.5,1)}.rad-icons .akt{opacity:1;scale:1}
-  .punkte{border-top:1.5px solid var(--linie)}.punkte>div{border-bottom:1.5px solid var(--linie)}
-  .punkte button{width:100%;min-height:58px;text-align:left;font-weight:500;font-size:19px;transition:padding .35s}.punkte button:is(:hover,[aria-expanded=true]){padding-left:12px}.punkte [aria-expanded=true]{font-weight:600}.punkte .auf p{padding-left:12px}
-  @media(min-width:900px){.leistungen{grid-template-columns:1fr 1.1fr}.rad{width:min(100%,500px)}}
+  .leistungen{display:grid;gap:24px clamp(28px,5vw,80px);align-items:start;overflow:clip}.angebot{display:grid;gap:22px}.leistungen .link{justify-self:start}
+  .schau{height:230px;border-radius:30px;color:#fff1ea;background:#2c1830;display:grid;grid-template:1fr auto/auto 1fr auto;align-items:center;gap:8px;padding:12px}
+  .schau-bild{grid-column:1/-1;display:grid;place-items:center}.schau-bild span{grid-area:1/1;width:112px;height:112px;border-radius:50%;background:#ffd25e;color:#2c1830;display:grid;place-items:center;opacity:0;scale:.6;transition:opacity .3s,scale .45s cubic-bezier(.3,1.5,.5,1)}.schau-bild .akt{opacity:1;scale:1}.schau-bild .i{width:54px;height:54px;stroke-width:1.5}
+  /* Der gewählte Kreis atmet, das Symbol wippt leicht */
+  .schau-bild .akt{animation:kreis-puls 3.2s ease-in-out infinite}.schau-bild .akt .i{animation:symbol-wippt 3.2s ease-in-out infinite}
+  @keyframes kreis-puls{0%,100%{box-shadow:0 0 0 0 #ffd25e55,0 0 0 0 #ffd25e22}50%{box-shadow:0 0 0 14px #ffd25e2e,0 0 0 30px #ffd25e12}}
+  @keyframes symbol-wippt{0%,100%{transform:translateY(3px) rotate(-4deg)}50%{transform:translateY(-5px) rotate(4deg)}}
+  @media(prefers-reduced-motion:reduce){.schau-bild .akt,.schau-bild .akt .i{animation:none}}
+  .schau p{text-align:center;font-weight:500;line-height:1.2}.pfeil{width:48px;height:48px;border-radius:50%;background:#ffffff26;display:grid;place-items:center;transition:transform .15s,background .25s,color .25s}.pfeil:active{transform:scale(.92)}
+  .punkte{display:grid;gap:9px}.punkte>div{border-radius:22px;background:#fffaf0b8;border:1.5px solid #ffffffb0;transition:background .25s}
+  .punkte button{width:100%;min-height:68px;padding:6px 12px 6px 10px;display:grid;grid-template-columns:48px 1fr 40px;gap:12px;align-items:center;text-align:left;font-weight:500;font-size:18px;line-height:1.2;border-radius:21px}
+  .punkte .zeichen{margin:0}.auf-zu{width:40px;height:40px;border-radius:50%;background:#2c1830;color:#fff1ea;display:grid;place-items:center;transition:background .25s,color .25s}.auf-zu .i{width:21px;height:21px;transition:transform .35s}
+  .punkte button:active{transform:scale(.985)}.punkte>div:has([aria-expanded=true]){background:#fffaf0}.punkte [aria-expanded=true]{font-weight:600}.punkte [aria-expanded=true] .auf-zu{background:#e2553d;color:#fff}.punkte [aria-expanded=true] .auf-zu .i{transform:rotate(180deg)}
+  .punkte [aria-expanded=true] .zeichen{background:#2c1830;color:#ffd25e}
+  .punkte .auf p{padding:2px 20px 20px 70px}
+  @media(hover:hover){.punkte>div:hover{background:#fffaf0}.pfeil:hover{background:#ffd25e;color:#2c1830}}
+  @media(max-width:600px){.punkte .auf p{padding-left:20px}}
+  @media(min-width:900px){.leistungen{grid-template:auto 1fr/1fr 1.1fr}.leistungen h2{grid-column:1/-1;max-width:17em;margin-bottom:clamp(18px,2.2vw,36px)}.schau{height:100%;min-height:420px;max-height:560px;padding:18px}.schau-bild span{width:240px;height:240px}.schau-bild .i{width:124px;height:124px;stroke-width:1.2}.schau p{font-size:19px}}
 </style>
 <script>
-  import { $, $$, gsap, D } from '../scripts/util';
-  const punkte = $$('.punkte button'), icons = $$('.rad-icons .i');
-  const waehlen = (i: number) => { icons.forEach((s, x) => s.classList.toggle('akt', x === i)); gsap.to('.rad .zeiger', { rotation: -100 + i * 40, svgOrigin: '200 200', duration: D(0.7), ease: 'back.out(1.5)' }); };
-  punkte.forEach((b, i) => b.addEventListener('click', () => waehlen(i))); waehlen(0);
-  $('.rad').onclick = () => punkte[(punkte.findIndex(b => b.getAttribute('aria-expanded') === 'true') + 1) % punkte.length].click();
+  import { $, $$ } from '../scripts/util';
+  const punkte = $$('.punkte button'), name = $('.schau p'), bilder = $$('.schau-bild span');
+  let jetzt = 0;
+  const waehlen = (i: number) => { jetzt = i; name.textContent = punkte[i].children[1].textContent; bilder.forEach((b, x) => b.classList.toggle('akt', x === i)); };
+  punkte.forEach((b, i) => b.addEventListener('click', () => waehlen(i)));
+  $$('.pfeil').forEach(p => { p.onclick = () => { const b = punkte[(jetzt + +p.dataset.w! + punkte.length) % punkte.length]; if (b.getAttribute('aria-expanded') === 'true') waehlen(punkte.indexOf(b)); else b.click(); }; });
 </script>

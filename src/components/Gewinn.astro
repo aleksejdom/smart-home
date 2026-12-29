@@ -1,0 +1,22 @@
+---
+// Was die Besucher davon haben: Überblick durch die Oberfläche, weniger Verbrauch durch den Plan
+import Icon from './Icon.astro';
+import Knopf from './Knopf.astro';
+const gruende = [
+  { icon: 'layout-dashboard', art: 'Überblick', name: 'Alles auf einem Bildschirm', text: 'Licht, Heizung und Jalousien liegen an einer Stelle. Sie suchen keine Schalter und keine einzelnen Apps mehr.' },
+  { icon: 'eye', art: 'Überblick', name: 'Sie sehen, was gerade läuft', text: 'Ein Blick zeigt, wo Licht brennt und welcher Raum heizt. Auch von unterwegs.' },
+  { icon: 'thermometer', art: 'Sparen', name: 'Geheizt wird nur bei Bedarf', text: 'Die Heizung folgt Ihrem Wochenplan. Leere Räume kühlen ab und sind rechtzeitig wieder warm.' },
+  { icon: 'gauge', art: 'Sparen', name: 'Verbrauch wird sichtbar', text: 'Sie erkennen, was wann Energie braucht. Erst dann lässt sich gezielt etwas ändern.' },
+];
+---
+<section class="pad stapel gewinn">
+  <div class="zwei"><h2 class="gross steigt">Sie sehen mehr und verbrauchen weniger</h2><div><p class="lead">Die Oberfläche zeigt Ihnen Ihr Gebäude auf einen Blick. Der Energieplan sorgt dafür, dass nichts unnötig läuft.</p></div></div>
+  <ul class="gruende" data-staffel>{gruende.map(g => <li class="glas"><span class="zeichen"><Icon name={g.icon} /></span><p class="art">{g.art}</p><h3>{g.name}</h3><p>{g.text}</p></li>)}</ul>
+  <Knopf href="/#anfrage">Jetzt anfragen</Knopf>
+</section>
+<style is:global>
+  .gewinn{background:linear-gradient(160deg,var(--bg2),var(--bg))}.gewinn .btn{justify-self:start}
+  .gruende{display:grid;gap:16px}.gruende li{border-radius:26px;padding:24px 22px 26px;display:grid;gap:10px;align-content:start}.gruende .zeichen{margin-bottom:12px}.gruende li>p:last-child{line-height:1.5}
+  .gruende .art{font-size:14px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;opacity:.8}.gruende h3{font:var(--fw) 23px/1.2 var(--fd);letter-spacing:-.02em}
+  @media(min-width:640px){.gruende{grid-template-columns:1fr 1fr}}@media(min-width:1100px){.gruende{grid-template-columns:repeat(4,1fr)}}
+</style>

@@ -1,6 +1,7 @@
 import type { APIRoute } from 'astro';
 import nodemailer from 'nodemailer';
-import { BEDIENUNG, GEBAEUDE, RAEUME_MAX, SYSTEME, WUENSCHE, euro, richtpreis, type Auswahl } from '../../lib/preise';
+import { BEDIENUNG, GEBAEUDE, RAEUME_MAX, SYSTEME, WUENSCHE, preistext, richtpreis, type Auswahl } from '../../lib/preise';
+import { geloest } from '../../lib/aufgabe';
 
 export const prerender = false;
 
@@ -36,14 +37,16 @@ export const POST: APIRoute = async ({ request, clientAddress }) => {
   // Automatische Einträge füllen das versteckte Feld aus oder sind schneller als jeder Mensch
   if (d.website || !(Number(d.dauer) > 2500)) return antwort(200);
 
+  // Der Proxy hängt die echte Adresse hinten an
+  const ip = request.headers.get('x-forwarded-for')?.split(',').pop()?.trim() || clientAddress;
+  if (zuViele(ip)) return antwort(429, 'zu-oft');
+  if (!geloest(d.aufgabe)) return antwort(422, 'aufgabe');
+
   const name = einzeilig(d.name, 100), mail = einzeilig(d.mail, 200), text = typeof d.text === 'string' ? d.text.trim().slice(0, 3000) : '';
   const gebaeude = aus(GEBAEUDE, d.gebaeude), system = aus(SYSTEME, d.system), bedienung = aus(BEDIENUNG, d.bedienung), raeume = Number(d.raeume);
   if (!name || !/^[^\s@<>,;"]+@[^\s@<>,;"]+\.[^\s@<>,;"]+$/.test(mail) || !gebaeude || !system || !bedienung || !Number.isInteger(raeume) || raeume < 1 || raeume > RAEUME_MAX) return antwort(422, 'angaben');
   const a: Auswahl = { gebaeude, system, bedienung, raeume, wuensche: WUENSCHE.filter(w => Array.isArray(d.wuensche) && d.wuensche.includes(w)) };
 
-  // Der Proxy hängt die echte Adresse hinten an
-  const ip = request.headers.get('x-forwarded-for')?.split(',').pop()?.trim() || clientAddress;
-  if (zuViele(ip)) return antwort(429, 'zu-oft');
 
   const { SMTP_HOST, SMTP_PORT = '465', SMTP_USER, SMTP_PASS, ANFRAGE_VON, ANFRAGE_AN } = process.env;
   if (!SMTP_HOST || !SMTP_USER || !SMTP_PASS || !ANFRAGE_AN) { console.error('Anfrageformular: SMTP ist nicht eingerichtet.'); return antwort(503, 'versand'); }
@@ -52,8 +55,8 @@ export const POST: APIRoute = async ({ request, clientAddress }) => {
   try {
     await nodemailer.createTransport({ host: SMTP_HOST, port: Number(SMTP_PORT), secure: SMTP_PORT === '465', requireTLS: SMTP_PORT !== '465', auth: { user: SMTP_USER, pass: SMTP_PASS }, connectionTimeout: 10_000, greetingTimeout: 10_000, socketTimeout: 15_000 }).sendMail({
       from: { name: 'HausVisu Website', address: ANFRAGE_VON || SMTP_USER }, to: ANFRAGE_AN, replyTo: { name, address: mail },
-      subject: `Anfrage von ${name}: ${a.gebaeude}, ${euro(p.von)} bis ${euro(p.bis)} €`,
-      text: [`Name: ${name}`, `E-Mail: ${mail}`, '', `Gebäude: ${a.gebaeude}`, `Räume: ${a.raeume}`, `Steuern: ${a.wuensche.join(', ') || 'noch offen'}`, `Vorhanden: ${a.system}`, `Bedienung: ${a.bedienung}`, `Richtpreis: ${euro(p.von)} bis ${euro(p.bis)} €`, '', 'Nachricht:', text || '(keine)'].join('\n'),
+      subject: `Anfrage von ${name}: ${a.gebaeude}, ${preistext(p)}`,
+      text: [`Name: ${name}`, `E-Mail: ${mail}`, '', `Gebäude: ${a.gebaeude}`, `Räume: ${a.raeume}`, `Steuern: ${a.wuensche.join(', ') || 'noch offen'}`, `Vorhanden: ${a.system}`, `Bedienung: ${a.bedienung}`, `Richtpreis: ${preistext(p)}`, '', 'Nachricht:', text || '(keine)'].join('\n'),
     });
   } catch (fehler) { console.error('Anfrageformular: Versand fehlgeschlagen.', (fehler as Error).message); return antwort(502, 'versand'); }
   return antwort(200);

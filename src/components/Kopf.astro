@@ -8,7 +8,7 @@ const akt = (h: string) => (hier === h ? 'page' : undefined);
 <a class="sprung" href="#inhalt">Zum Inhalt springen</a>
 <header class="kopf">
   <div class="kopf-in">
-    <a class="marke" href="/" aria-current={akt('/')}>{SITE.name}</a>
+    <a class="marke" href="/" aria-current={akt('/')}><svg viewBox="0 0 234 230" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M0 0H234V230H135V213H217V110H155V170H110V230H0Z M17 17V116H53V130H17V213H93V154H139V95H217V17H90V49H76V17Z" /><path fill="#387FAF" d="M155 27H206V81H155Z" /></svg>{SITE.name}</a>
     <nav class="nav" aria-label="Hauptnavigation">{NAV.map(n => <a class="zug" href={n.href} aria-current={akt(n.href)}>{n.name}</a>)}</nav>
     <Knopf href="/#preis" kurz>Preis berechnen</Knopf>
     <button type="button" class="rund modus" aria-label="Zwischen hell und dunkel wechseln"><Icon name="sun-moon" /></button>
@@ -18,7 +18,7 @@ const akt = (h: string) => (hier === h ? 'page' : undefined);
 <dialog class="menue" id="menue" aria-label="Menü">
   <button class="rund zu" type="button" aria-label="Menü schließen"><Icon name="x" /></button>
   <nav>{[{ name: 'Startseite', href: '/' }, ...NAV, { name: 'Preis berechnen', href: '/#preis' }].map(n => <a href={n.href} aria-current={akt(n.href)}>{n.name}</a>)}</nav>
-  <p><a href={SITE.telefonLink}>{SITE.telefon}</a><br /><a href={`mailto:${SITE.mail}`}>{SITE.mail}</a></p>
+  <p class="menue-kontakt"><a href={SITE.telefonLink}><Icon name="phone" />{SITE.telefon}</a><a href={`mailto:${SITE.mail}`}><Icon name="mail" />{SITE.mail}</a></p>
 </dialog>
 <style is:global>
   /* Der Header weicht beim Herunterscrollen und kommt beim Hochscrollen zurück */
@@ -28,16 +28,16 @@ const akt = (h: string) => (hier === h ? 'page' : undefined);
   [data-mode=light] .kopf{--glas:linear-gradient(140deg,#fffffff0,#fff3eccc)}[data-mode=dark] .kopf{--glas:linear-gradient(140deg,#4a2b50e6,#241029e6)}
   .kopf.fest .kopf-in{background:var(--glas);border-color:var(--glasrand);-webkit-backdrop-filter:blur(18px) saturate(1.5);backdrop-filter:blur(18px) saturate(1.5);box-shadow:0 18px 40px -26px #1a0d1dcc}
   @media(prefers-reduced-transparency:reduce){.kopf.fest .kopf-in{background:var(--glasvoll);backdrop-filter:none}}
-  .marke{font:400 28px var(--fd);text-decoration:none;margin-right:auto;min-height:44px;display:inline-flex;align-items:center}
+  .marke svg{width:27px;height:27px;flex:none}.marke{gap:9px;letter-spacing:-.02em;font:700 27px var(--fd);text-decoration:none;margin-right:auto;min-height:44px;display:inline-flex;align-items:center}
   .nav{display:flex;gap:26px}
   .rund{width:46px;height:46px;flex:none;display:inline-flex;align-items:center;justify-content:center;border-radius:50%;transition:background .2s}
   .rund:hover{background:var(--glaston)}
   .kopf .btn{border-radius:23px}.kopf .modus{margin-left:-14px}.burger{display:none}
-  @media(max-width:980px){.nav,.kopf .btn{display:none}.burger{display:inline-flex}.kopf-in{gap:2px;padding-left:16px}}
+  @media(max-width:1120px){.nav,.kopf .btn{display:none}.burger{display:inline-flex}.kopf-in{gap:2px;padding-left:16px}}
   dialog{border:0;padding:0;color:inherit}dialog::backdrop{background:#0008}
   .menue{margin:0;width:100%;max-width:none;height:100dvh;max-height:none;background:linear-gradient(160deg,#ffd25e,#ffab84);color:#2c1830;padding:16px var(--px) 32px;overscroll-behavior:contain}
-  .menue[open]{display:flex;flex-direction:column;justify-content:space-between;gap:20px}
-  .menue nav{display:grid;gap:4px}.menue nav a{font:400 clamp(32px,10vw,42px)/1.1 var(--fd);text-decoration:none;padding:8px 0;min-height:48px}
+  .menue[open]{display:flex;flex-direction:column;justify-content:flex-start;gap:20px}.menue .zu{position:absolute;top:16px;right:var(--px)}.menue nav{padding-top:12px}.menue-kontakt{margin-top:auto;display:grid;justify-items:start;gap:2px}.menue-kontakt a{gap:12px;font-weight:500}.menue-kontakt .i{width:22px;height:22px;flex:none}
+  .menue nav{display:grid;gap:4px}.menue nav a{font:var(--fw) clamp(32px,10vw,42px)/1.1 var(--fd);text-decoration:none;padding:8px 0;min-height:48px}
   .menue [aria-current]{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.15em}
   .menue p a{min-height:44px;display:inline-flex;align-items:center}.zu{align-self:flex-end}
   html:has(.menue[open]){overflow:hidden}

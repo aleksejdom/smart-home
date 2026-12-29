@@ -1,0 +1,66 @@
+---
+import Basis from '../layouts/Basis.astro';
+import Pfad from '../components/Pfad.astro';
+import Titel from '../components/Titel.astro';
+import Knopf from '../components/Knopf.astro';
+import Nachtweg from '../components/Nachtweg.astro';
+import Geschichte from '../components/Geschichte.astro';
+import Tagplan from '../components/Tagplan.astro';
+import Wochenplan from '../components/Wochenplan.astro';
+import Funk from '../components/Funk.astro';
+import Paket from '../components/Paket.astro';
+import Ablauf from '../components/Ablauf.astro';
+import Fragen from '../components/Fragen.astro';
+import Abschluss from '../components/Abschluss.astro';
+import { SAETZE } from '../lib/preise';
+const beschreibung = 'Smart Home für Senioren im Raum Stuttgart: Licht geht per Bewegungsmelder von selbst an, die Heizung folgt Ihrem Tag. Einfach zu bedienen, mit Richtpreis.';
+const fragen = [
+  { frage: 'Muss ich dafür ein Handy bedienen können?', antwort: 'Nein. Bewegungsmelder und Zeitpläne arbeiten von selbst. Ihre Lichtschalter bleiben und funktionieren wie gewohnt. Wer möchte, bekommt dazu einen Bildschirm an der Wand mit wenigen, großen Knöpfen.' },
+  { frage: 'Ersetzt die Steuerung einen Hausnotruf?', antwort: 'Nein. Eine Haussteuerung macht den Alltag bequemer, sie ruft aber keine Hilfe. Dafür gibt es Hausnotruf-Dienste. Beides lässt sich nebeneinander nutzen.' },
+  { frage: 'Müssen dafür Wände geöffnet werden?', antwort: 'Meist nicht. Bewegungsmelder, Heizungsregler und Schalter gibt es mit Funk. Was bei Ihnen passt, sehe ich mir vor Ort an.' },
+  { frage: 'Was passiert, wenn das Internet ausfällt?', antwort: 'Ich plane die Steuerung so, dass sie im Haus läuft. Licht und Heizung arbeiten dann weiter. Nur der Zugriff von unterwegs fehlt so lange.' },
+  { frage: 'Können meine Kinder mit draufschauen?', antwort: 'Nur, wenn Sie das möchten. Sie legen fest, wer einen Zugang bekommt und ob jemand nur ansehen oder auch schalten darf.' },
+  { frage: 'Kann ich klein anfangen?', antwort: 'Ja. Viele beginnen mit dem Licht auf dem Weg vom Schlafzimmer zum Bad oder nur mit der Heizung. Weitere Räume können später dazukommen.' },
+  { frage: 'Was kostet das?', antwort: `Ich rechne nach Aufwand mit ${SAETZE.stunde} € pro Stunde. Der Rechner auf der Startseite zeigt Ihnen den Richtpreis sofort. Geräte und Arbeiten des Elektrobetriebs kommen dazu.` },
+];
+---
+<Basis titel="Smart Home für Senioren: Licht & Heizung von selbst | HausVisu" beschreibung={beschreibung} pfad="Senioren" leistung={{ name: 'Smart Home für Senioren', beschreibung }} fragen={fragen} mitte={{ name: 'Demo', href: '#demo', icon: 'smartphone' }}>
+  <section class="uheld hell">
+    <div><Pfad name="Senioren" /><Titel text="Smart Home für Senioren: Das Licht geht von selbst an" />
+      <p class="lead">Für ältere Menschen, die lange im eigenen Zuhause wohnen möchten. Bewegungsmelder schalten das Licht dort, wo Sie gerade sind. Die Heizung folgt Ihrem Tag. Ich plane das mit Ihnen und richte es ein, im ganzen Raum Stuttgart.</p>
+      <div class="reihe"><Knopf href="/#anfrage">Gespräch anfragen</Knopf><a class="link" href="#tagesplan">Der Plan für Ihren Tag</a></div></div>
+    <div id="demo"><Nachtweg /></div>
+  </section>
+  <Geschichte id="alltag" titel="Vier Momente, die im Alter mühsam werden" text="Tippen Sie auf „Mit Steuerung“ und sehen Sie, wie derselbe Moment danach aussieht." danach="Mit Steuerung" punkte={[
+    { icon: 'moon', name: 'Nachts zum Bad', vorher: 'Sie stehen im Dunkeln auf und tasten nach dem Lichtschalter.', nachher: 'Der Bewegungsmelder schaltet gedimmtes Licht ein, sobald Sie aufstehen. Es blendet nicht und geht von selbst wieder aus.' },
+    { icon: 'thermometer', name: 'Kaltes Bad am Morgen', vorher: 'Entweder ist das Bad morgens kalt, oder die Heizung läuft die ganze Nacht.', nachher: 'Die Heizung kennt Ihre Zeiten. Das Bad ist warm, wenn Sie aufstehen.' },
+    { icon: 'blinds', name: 'Schwere Rollläden', vorher: 'Jeden Morgen und jeden Abend ziehen Sie an jedem Fenster den Gurt.', nachher: 'Die Rollläden fahren zur gewohnten Zeit von selbst. Ein Knopf genügt, wenn Sie es anders möchten.' },
+    { icon: 'lightbulb', name: 'Der Rundgang am Abend', vorher: 'Vor dem Schlafen gehen Sie durch alle Räume und sehen nach, ob noch Licht brennt.', nachher: 'Ein Knopf am Bett schaltet alle Lichter aus.' },
+  ]} />
+  <Tagplan titel="Ein Plan, der zu Ihrem Tag passt" text="So kann ein Tag mit Steuerung aussehen. Die Zeiten sind ein Beispiel. Ihren Plan lege ich mit Ihnen fest, nach Ihren Gewohnheiten." hinweis="Für Rollläden braucht es elektrische Antriebe. Ob sie vorhanden sind oder nachgerüstet werden können, klärt Ihr Elektrofachbetrieb." punkte={[
+    { zeit: '6:30 Uhr', icon: 'heater', name: 'Das Bad ist schon warm', text: 'Die Heizung im Bad beginnt rechtzeitig, bevor Sie aufstehen.' },
+    { zeit: '7:30 Uhr', icon: 'blinds', name: 'Die Rollläden fahren hoch', text: 'Ohne Gurt und ohne Kurbel, zu der Zeit, die Sie gewohnt sind.' },
+    { zeit: 'Tagsüber', icon: 'thermometer', name: 'Warm, wo Sie sind', text: 'Wohnzimmer und Küche bleiben warm. Räume, die Sie selten nutzen, laufen ein paar Grad kühler. Das spart Heizkosten.' },
+    { zeit: 'Abends', icon: 'radar', name: 'Licht im Flur von selbst', text: 'Der Bewegungsmelder schaltet das Licht ein, wenn Sie den Flur betreten, und danach wieder aus.' },
+    { zeit: '22 Uhr', icon: 'power', name: 'Ein Knopf am Bett', text: 'Er schaltet alle Lichter aus und fährt die Rollläden herunter.' },
+    { zeit: 'Nachts', icon: 'moon', name: 'Gedimmtes Licht zum Bad', text: 'Auf dem Weg vom Schlafzimmer zum Bad geht das Licht sanft an und von selbst wieder aus.' },
+  ]} />
+  <div id="woche"><Wochenplan titel="Sie sind viel zu Hause. Der Heizplan weiß das." vorlage="ruhestand" /></div>
+  <Funk />
+  <Paket titel="Das bekommen Sie von mir" text="Ich nehme mir Zeit und erkläre alles ohne Fachwörter. Gern sitzen Ihre Kinder oder andere Angehörige mit am Tisch. Die Elektroarbeiten übernimmt Ihr Elektrofachbetrieb, ich stimme mich mit ihm ab." hinweis={`Ich rechne nach Aufwand ab, mit ${SAETZE.stunde} € pro Stunde. Den Richtpreis zeigt der Rechner sofort. Geräte und Elektroarbeiten kommen dazu.`} href="/#preis" direkt={{ name: 'Gespräch anfragen', href: '/#anfrage' }} punkte={[
+    { icon: 'messages-square', name: 'Gespräch bei Ihnen zu Hause', text: 'Sie erzählen, was im Alltag mühsam geworden ist. Ich sehe mir die Wege, die Räume und die vorhandene Technik an.' },
+    { icon: 'radar', name: 'Licht für Ihre Wege', text: 'Ich plane, wo Bewegungsmelder sinnvoll sind, wie hell das Licht nachts sein soll und wann es wieder ausgeht.' },
+    { icon: 'calendar-clock', name: 'Heizplan für Ihren Tag', text: 'Wann stehen Sie auf, wo halten Sie sich auf? Daraus wird ein Plan, Raum für Raum.' },
+    { icon: 'tablet-smartphone', name: 'Einfache Bedienung', text: 'Wenige, große Knöpfe mit klaren Namen. Auf dem Handy, dem Tablet oder einem Bildschirm an der Wand. Die Schalter an der Wand bleiben.' },
+    { icon: 'handshake', name: 'Abstimmung mit dem Elektrobetrieb', text: 'Ich kläre Geräte und Termine direkt mit Ihrem Elektrobetrieb. Er baut ein und schließt an.' },
+    { icon: 'graduation-cap', name: 'Einweisung in Ruhe', text: 'Ich zeige Ihnen und auf Wunsch Ihren Angehörigen die Bedienung und bessere nach, wenn im Alltag etwas hakt.' },
+  ]} />
+  <Ablauf titel="Vom ersten Gespräch bis zum ersten Abend mit Licht" weiter={{ name: 'Erster Schritt: Gespräch anfragen', href: '/#anfrage' }} schritte={[
+    { name: 'Sie erzählen', text: 'Was ist mühsam geworden, und was soll einfacher werden? Daraus mache ich eine kurze Liste.' },
+    { name: 'Ich komme vorbei', text: 'Ich sehe mir Räume, Wege und vorhandene Geräte an.' },
+    { name: 'Sie sehen den Entwurf', text: 'Sie sehen Ihren Plan und Ihre Bedienung, bevor etwas eingebaut wird.' },
+    { name: 'Ich richte ein', text: 'Ihr Elektrobetrieb baut ein, ich stelle alles ein und erkläre es in Ruhe.' },
+  ]} />
+  <Fragen titel="Fragen von Senioren und Angehörigen" fragen={fragen} />
+  <Abschluss titel="Sollen wir über Ihr Zuhause sprechen?" text="Schreiben Sie mir oder rufen Sie an. Auch Angehörige können anfragen." href="/#anfrage" knopf="Gespräch anfragen" />
+</Basis>

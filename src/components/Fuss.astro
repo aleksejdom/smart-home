@@ -1,34 +1,89 @@
 ---
-import { NAV, SITE } from '../data/site';
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import Icon from './Icon.astro';
+import { NAV, GA_ID, SITE } from '../data/site';
+// Das Foto liegt als src/assets/aleksej.(jpg|webp|png). Fehlt es, steht dort das Kürzel.
+const foto = Object.values(import.meta.glob<{ default: ImageMetadata }>('../assets/aleksej.{jpg,jpeg,png,webp}', { eager: true }))[0]?.default;
 ---
 <footer class="fuss">
   <div class="daemmerung"><svg class="scheibe" viewBox="0 0 1200 460" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
     <defs><linearGradient id="sonne" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffb35c" /><stop offset=".55" stop-color="#e2553d" /></linearGradient></defs>
     <g class="striche"></g><g class="sonne"><circle cx="600" cy="560" r="400" fill="url(#sonne)" /><rect x="590" y="186" width="20" height="84" rx="10" /></g></svg></div>
   <div class="strasse" role="group" aria-label="Fenster zum Anknipsen"></div>
+  <button type="button" class="licht-neu glas" aria-label="Lichter wieder einschalten und noch einmal spielen" hidden><Icon name="rotate-ccw" /></button>
+  <p class="licht-hinweis" aria-hidden="true"><Icon name="leaf" /><span><b>Energie effizient genutzt</b>Licht brennt nur dort, wo jemand ist.</span></p>
   <div class="pad fuss-in">
     <p class="gross">Machen Sie das Licht an.</p>
-    <div class="spalten">
-      <nav aria-label="Footer">{[{ name: 'Startseite', href: '/' }, ...NAV, { name: 'Leistungen', href: '/#leistungen' }, { name: 'Preis berechnen', href: '/#preis' }].map(n => <a class="zug" href={n.href}>{n.name}</a>)}</nav>
-      <div><a class="zug" href={SITE.telefonLink}>{SITE.telefon}</a><a class="zug" href={`mailto:${SITE.mail}`}>{SITE.mail}</a><a class="zug" href={SITE.whatsapp} target="_blank" rel="noopener">WhatsApp</a></div>
-      <address>{SITE.name}<br />{SITE.inhaber}<br />{SITE.strasse}<br />{SITE.plz} {SITE.ort}</address>
-      <div><a class="zug" href="/impressum/">Impressum</a><a class="zug" href="/datenschutz/">Datenschutz</a></div>
+    <div class="person glas">
+      {foto ? <Image class="portraet" src={foto} alt={`Foto von ${SITE.inhaber}`} width={760} height={475} /> : <span class="portraet" aria-hidden="true">AD</span>}
+      <div><h2>Ich plane Ihre Steuerung mit Ihnen</h2><p>{SITE.inhaber}, Ihr Ansprechpartner im {SITE.region}.<br />Schreiben Sie mir, was Sie steuern möchten.</p></div>
+      <div class="reihe"><a class="btn" href="/#anfrage"><span>Anfrage stellen</span><Icon name="arrow-right" /></a><a class="link" href={SITE.telefonLink}>{SITE.telefon} anrufen</a></div>
     </div>
-    <p class="wasserzeichen" aria-hidden="true">{SITE.name}</p>
+    <div class="spalten">
+      <div class="f-marke">
+        <a class="f-logo" href="/"><svg viewBox="0 0 234 230" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M0 0H234V230H135V213H217V110H155V170H110V230H0Z M17 17V116H53V130H17V213H93V154H139V95H217V17H90V49H76V17Z" /><path fill="#387FAF" d="M155 27H206V81H155Z" /></svg>{SITE.name}</a>
+        <p>Gebäudesteuerung und Visualisierung im {SITE.region}.</p>
+      </div>
+      <nav class="f-teil" aria-labelledby="f-seiten"><h2 id="f-seiten">Seiten</h2><div class="f-seiten">{[{ name: 'Startseite', href: '/' }, ...NAV, { name: 'Leistungen', href: '/#leistungen' }, { name: 'Preis berechnen', href: '/#preis' }].map(n => <a class="zug" href={n.href}>{n.name}</a>)}</div></nav>
+      <div class="f-teil"><h2>Kontakt</h2>
+        <a class="zug" href={SITE.telefonLink}><Icon name="phone" />{SITE.telefon}</a><a class="zug" href={`mailto:${SITE.mail}`}><Icon name="mail" />{SITE.mail}</a><a class="zug" href={SITE.whatsapp} target="_blank" rel="noopener"><Icon name="message-circle" />WhatsApp</a>
+      </div>
+      <div class="f-teil"><h2>Anschrift</h2><address>{SITE.name}<br />{SITE.inhaber}<br />{SITE.strasse}<br />{SITE.plz} {SITE.ort}</address></div>
+    </div>
+    <div class="f-ende"><p>© {new Date().getFullYear()} {SITE.name}</p><p><a class="zug" href="/impressum/">Impressum</a><a class="zug" href="/datenschutz/">Datenschutz</a>{GA_ID && <button type="button" class="zug einw-oeffnen">Cookie-Einstellungen</button>}</p></div>
+    <svg class="wasserzeichen" viewBox="0 0 1273 230" aria-hidden="true">
+      <!-- Die Kontur entsteht aus der gefüllten Schrift: außen ein Rand, innen keine offenen oder doppelten Linien -->
+      <defs>{[['kontur', 1.6], ['kontur-dick', 3.2]].map(([id, r]) => <filter id={id as string} x="-2%" y="-10%" width="104%" height="120%"><feMorphology in="SourceAlpha" operator="dilate" radius={r} result="gross" /><feComposite in="gross" in2="SourceAlpha" operator="out" result="rand" /><feFlood flood-color="#644169" /><feComposite in2="rand" operator="in" /></filter>)}</defs>
+      <text x="6" y="208" textLength="1261" lengthAdjust="spacingAndGlyphs">{SITE.name}</text></svg>
   </div>
 </footer>
 <style is:global>
   .fuss{background:linear-gradient(180deg,#5b2a4a 0,#2c1830 38%,#1a0d1d);color:#fff1ea;overflow:hidden;position:relative;display:grid;grid-template-columns:minmax(0,1fr)}
   [data-mode=dark] .fuss{background:linear-gradient(180deg,#4a2140 0,#1f1024 38%,#130816)}
   .daemmerung{height:clamp(270px,38vw,560px);position:relative;grid-area:1/1}
-  .scheibe{position:absolute;inset:0;width:100%;height:100%;display:block}.sonne rect{fill:#ffd25e}
+  .scheibe{position:absolute;inset:0;width:100%;height:100%;display:block}@media(min-width:900px){.daemmerung{height:clamp(420px,36vw,640px)}.scheibe{inset:0 auto 0 50%;width:auto;aspect-ratio:1200/460;transform:translateX(-50%)}}.sonne rect{fill:#ffd25e}
   .striche line{stroke:#ffd25e;stroke-width:4;stroke-linecap:round;opacity:.25}.striche line.an{opacity:1}
   .strasse{display:flex;align-items:flex-end;gap:clamp(4px,.8vw,12px);padding:0 var(--px);position:relative;grid-area:1/1;align-self:end}
-  .block{flex:var(--c);display:grid;grid-template-columns:repeat(var(--c),1fr);gap:clamp(4px,.7vw,10px);padding:clamp(6px,1vw,14px);background:linear-gradient(#5a3561,#3a2040);border-radius:10px 10px 0 0}
-  .block button{aspect-ratio:1;min-height:0;border-radius:4px;background:#2c1830;transition:background .35s,box-shadow .35s}.block button[aria-pressed=true]{background:#ffd25e;box-shadow:0 0 18px #ffb35c88}
+  .block{flex:var(--c);display:grid;grid-template-columns:repeat(var(--c),1fr);gap:clamp(4px,.7vw,10px);padding:clamp(8px,1.1vw,16px) clamp(6px,1vw,14px) clamp(6px,1vw,14px);background:linear-gradient(180deg,#6a3f70,#3a2040 70%);border-radius:14px 14px 0 0;position:relative;box-shadow:inset 0 1px 0 #ffffff26,inset 0 0 0 1px #ffffff0d}
+  /* Dachkante und bei jedem zweiten Haus ein Aufbau */
+  .block::before{content:"";position:absolute;left:-3px;right:-3px;top:-5px;height:8px;border-radius:5px;background:#7a4c80}
+  .block:nth-child(even)::after{content:"";position:absolute;right:16%;bottom:100%;width:clamp(10px,1.6vw,22px);height:clamp(10px,1.8vw,26px);margin-bottom:5px;border-radius:4px 4px 0 0;background:#5a3561}
+  .block button{aspect-ratio:1;min-height:0;border-radius:clamp(3px,.5vw,7px);background:linear-gradient(160deg,#3a2242,#24132a);box-shadow:inset 0 0 0 1px #ffffff0f;transition:background .7s,box-shadow .7s,transform .3s}
+  .block button[aria-pressed=true]{background:linear-gradient(160deg,#ffe9a3,#ffc24f 55%,#ff9d5c);box-shadow:0 0 22px #ffb35c99,0 0 60px #ffb35c40,inset 0 0 0 1px #fff6;transition-duration:.12s,.12s,.3s}
+  .spielt .block button[aria-pressed=true]{transform:scale(1.06)}
+  /* Mitteilung im Spiel: gleitet von rechts herein und verschwindet wieder */
+  .licht-hinweis{grid-area:1/1;align-self:start;justify-self:end;z-index:3;position:relative;overflow:hidden;margin:clamp(84px,9vw,120px) calc(var(--px) + 64px) 0 16px;display:flex;align-items:center;gap:12px;padding:12px 18px 14px 14px;border-radius:16px;background:#1a0d1df2;border:1px solid #ffd25e55;box-shadow:0 14px 34px #0006;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);font-size:14px;line-height:1.3;opacity:0;transform:translateX(40px);transition:opacity .35s,transform .45s cubic-bezier(.4,0,.8,.4);pointer-events:none}
+  .licht-hinweis .i{width:24px;height:24px;color:#8fe0a0;flex:none}.licht-hinweis span{display:grid}.licht-hinweis b{font-weight:600;font-size:15px;color:#ffd25e}
+  .licht-hinweis::after{content:"";position:absolute;inset:auto 0 0 0;height:3px;background:#ffd25e;transform-origin:left;transform:scaleX(0)}
+  .blitz .licht-hinweis{opacity:1;transform:none;transition:opacity .2s,transform .45s cubic-bezier(.2,1.3,.4,1)}
+  .blitz .licht-hinweis::after{animation:licht-frist 1.7s linear both}
+  @keyframes licht-frist{from{transform:scaleX(1)}to{transform:scaleX(0)}}
+  @media(max-width:699px){.licht-hinweis{margin:calc(clamp(84px,9vw,120px) + 64px) var(--px) 0 16px}}
+  @media(prefers-reduced-motion:reduce){.licht-hinweis{transform:none;transition:opacity .2s}.blitz .licht-hinweis::after{animation:none}}
+  .licht-neu{grid-area:1/1;align-self:start;justify-self:end;z-index:2;margin:clamp(84px,9vw,120px) var(--px) 0;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;color:#fff1ea;--glas:#1a0d1dd9;--glasrand:#ffd25e66;transition:transform .3s,background .25s,color .25s}.licht-neu[hidden]{display:none}.licht-neu .i{width:22px;height:22px;transition:transform .5s}.licht-neu:active{transform:scale(.92)}@media(hover:hover){.licht-neu:hover{color:#ffd25e}.licht-neu:hover .i{transform:rotate(-180deg)}}
   .fuss-in{grid-row:2;border-top:6px solid #4a2b50;padding-top:clamp(28px,4vw,56px);padding-bottom:0;display:grid;gap:26px}
-  .spalten{display:flex;flex-wrap:wrap;gap:20px clamp(28px,6vw,96px);align-items:start}.spalten :is(nav,div){display:grid;justify-items:start}.spalten address{padding:10px 0}
-  .wasserzeichen{font:400 clamp(84px,24.5vw,440px)/.8 var(--fd);letter-spacing:-.05em;color:#ffd25e;background:linear-gradient(90deg,#ffd25e,#ff8a5c);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;margin:0 -.5em -.07em -.05em;padding-left:.05em;white-space:nowrap}
+  .person{border-radius:30px;padding:16px 16px 26px;display:grid;gap:24px;--b:#ffd25e;--bi:#2c1830;--bh:#fff;--bhi:#2c1830;--glas:linear-gradient(140deg,#4a2b50b8,#2410298c);--glasrand:#fff1ea3d}
+  /* Am Handy liegt das Foto quer über dem Text, ab Tablet rund daneben */
+  .portraet{width:100%;height:auto;aspect-ratio:16/10;border-radius:18px;object-fit:cover;object-position:50% 30%;display:grid;place-items:center;background:linear-gradient(145deg,#ffd25e,#ff8a5c);color:#2c1830;font:var(--fw) 34px/1 var(--fd)}
+  .person h2{font:var(--fw) clamp(24px,2.4vw,32px)/1.15 var(--fd);letter-spacing:-.02em;margin-bottom:12px}.person p{font-size:15px;line-height:1.5;text-wrap:pretty}.person .reihe{gap:16px 24px}.person>div{padding-inline:4px}
+  @media(min-width:900px){.person{grid-template-columns:auto 1fr auto;align-items:center;padding:26px 32px;gap:28px}.portraet{width:132px;height:132px;aspect-ratio:1;border-radius:50%;object-position:46% 30%;}}
+  @media(min-width:1100px){.fuss-in{grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:clamp(40px,5vw,88px);align-items:center}.fuss-in>*{grid-column:1/-1}.fuss-in>.gross,.fuss-in>.person{grid-column:auto}.person{grid-template-columns:auto 1fr;gap:22px 28px}.person .reihe{grid-column:2}.person{align-items:start;column-gap:40px}.person>div:not(.reihe){padding-top:10px}}
+  /* Fußbereich: Marke, drei Teile mit Überschrift, Schlusszeile. Am Handy untereinander mit Trennlinien */
+  .spalten{display:grid;gap:0;margin-top:8px}.spalten>*{padding:22px 0;border-top:1px solid #fff1ea24}
+  .f-logo{display:inline-flex;align-items:center;gap:10px;min-height:44px;font:700 26px/1 var(--fd);letter-spacing:-.02em;text-decoration:none}.f-logo svg{width:28px;height:28px;flex:none}
+  .f-marke p{font-size:15px;line-height:1.45;margin-top:6px;max-width:30ch;opacity:.85}
+  .f-teil h2{font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#ffd25e;margin-bottom:6px}
+  .f-teil .zug{display:flex;align-items:center;gap:10px;width:fit-content}.f-teil .i{width:18px;height:18px;flex:none;color:#ffd25e}
+  .f-seiten{display:grid;grid-template-columns:1fr 1fr;column-gap:20px}.f-teil address{font-style:normal;line-height:1.55;padding-top:6px}
+  .f-ende{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:4px 20px;border-top:1px solid #fff1ea24;padding-top:10px;font-size:15px}.f-ende p:last-child{display:flex;flex-wrap:wrap;gap:4px 22px}.f-ende p:first-child{opacity:.75}
+  .fuss-in>.spalten,.fuss-in>.f-ende{margin-block:-8px 0}
+  @media(min-width:900px){.fuss-in>.spalten{margin-top:clamp(30px,3.6vw,60px)}}
+  @media(min-width:600px) and (max-width:899px){.spalten{grid-template-columns:1fr 1fr;column-gap:20px}.f-marke,.spalten nav{grid-column:1/-1}}
+  @media(min-width:900px){.f-seiten .zug{white-space:nowrap}.spalten{grid-template-columns:1.1fr 1.4fr 1fr .8fr;gap:clamp(28px,4vw,64px);border-top:1px solid #fff1ea24;padding-top:34px;margin-top:14px}.spalten>*{padding:0;border:0}.f-teil h2{margin-bottom:10px}}
+  .f-ende{position:relative;z-index:1}.wasserzeichen{pointer-events:none;display:block;width:100%;overflow:visible;margin-bottom:clamp(14px,3vw,44px);user-select:none;-webkit-user-select:none}
+  .wasserzeichen text{font:var(--fw) 270px/1 var(--fd);font-kerning:none;fill:#000;filter:url(#kontur)}
+  @media(max-width:900px){.wasserzeichen text{filter:url(#kontur-dick)}}
   @media(max-width:900px){.fuss{padding-bottom:calc(86px + env(safe-area-inset-bottom))}}
 </style>
 <script>
@@ -41,15 +96,41 @@ import { NAV, SITE } from '../data/site';
   // Mit der Tastatur zählt die Straße als ein Element: Tab geht weiter, Pfeile wandern durch die Fenster
   fenster.forEach((b, i) => {
     b.tabIndex = i ? -1 : 0;
-    b.onclick = () => druck(b, !istAn(b));
+    b.onclick = () => { if (!spielt) druck(b, !istAn(b)); };
     b.onkeydown = e => {
       const zu = { ArrowRight: i + 1, ArrowDown: i + 1, ArrowLeft: i - 1, ArrowUp: i - 1 }[e.key];
       const ziel = zu != null && fenster[zu]; if (!ziel) return;
       e.preventDefault(); b.tabIndex = -1; ziel.tabIndex = 0; ziel.focus();
     };
-    if (matchMedia('(hover:hover)').matches) b.onpointerenter = () => druck(b, true);
   });
-  ScrollTrigger.create({ trigger: strasse, start: 'top 85%', once: true, onEnter: () => gsap.utils.shuffle([...fenster]).slice(0, fenster.length * 0.4).forEach((b, i) => gsap.delayedCall(D(i * 0.07), () => druck(b, true))) });
+  // Licht-Spiel: Das Licht folgt der Maus (oder dem Tastaturfokus). Wo sie war, geht es aus und bleibt aus, bis man neu startet.
+  const fuss = $('.fuss'), neu = $<HTMLButtonElement>('.licht-neu', fuss); let spielt = false, lauf = 0, maus: [number, number] | null = null, unter: Element | null | undefined;
+  const nurHier = (b?: Element | null) => fenster.forEach(x => druck(x, x === b));
+  // Das Licht wandert mit: Das verlassene Fenster geht aus, das neue an. Alle anderen bleiben, wie sie sind.
+  let brannte = false, weg: number | undefined;
+  // Der Hinweis blitzt kurz auf, wenn ein unnötig brennendes Licht ausgeht
+  const blitz = () => { fuss.classList.remove('blitz'); void fuss.offsetWidth; fuss.classList.add('blitz'); clearTimeout(weg); weg = window.setTimeout(() => fuss.classList.remove('blitz'), 1700); };
+  const wechseln = (b?: Element | null) => { if (unter && unter !== b) { druck(unter, false); if (brannte) blitz(); } if (b && b !== unter) brannte = istAn(b); unter = b; if (b) druck(b, true); };
+  const beginnen = () => { lauf++; if (spielt) return; spielt = true; neu.hidden = false; fuss.classList.add('spielt'); };
+  const enden = () => { if (!spielt) return; spielt = false; maus = null; fuss.classList.remove('spielt'); wechseln(null); unter = undefined; };
+  const hier = (e: Event) => (e.target as Element).closest?.('button');
+  // Nur echte Mausbewegung zählt. Rollt die Seite bloß unter dem ruhenden Zeiger durch, bleibt der Abend stehen.
+  let ort = '';
+  strasse.addEventListener('pointermove', e => {
+    if (e.pointerType !== 'mouse') return;
+    const jetzt = e.clientX + ' ' + e.clientY, bewegt = ort !== '' && jetzt !== ort; ort = jetzt;
+    const b = hier(e); if (!spielt && (!bewegt || !b)) return;
+    beginnen(); maus = [e.clientX, e.clientY]; if (b !== unter) wechseln(b);
+  });
+  strasse.addEventListener('pointerleave', e => { ort = ''; if (e.pointerType === 'mouse' && !strasse.contains(document.activeElement)) enden(); });
+  // Beim Scrollen wandert die Seite unter der Maus weiter, ohne dass der Browser es meldet
+  addEventListener('scroll', () => { if (!spielt || !maus) return; const e = document.elementFromPoint(maus[0], maus[1]); if (e && strasse.contains(e)) wechseln(e.closest('button')); else enden(); }, { passive: true });
+  strasse.addEventListener('focusin', e => { if (!(e.target as Element).matches(':focus-visible')) return; beginnen(); wechseln(e.target as Element); });
+  strasse.addEventListener('focusout', e => { if (!strasse.contains(e.relatedTarget as Node) && !strasse.matches(':hover')) enden(); });
+  // Der Abend: ein Teil der Fenster geht nacheinander an. Beginnt jemand zu spielen, bricht das ab.
+  const abend = () => { const n = ++lauf; gsap.utils.shuffle([...fenster]).slice(0, fenster.length * 0.4).forEach((b, i) => gsap.delayedCall(D(i * 0.07), () => { if (n === lauf && !spielt) druck(b, true); })); };
+  neu.onclick = () => { enden(); nurHier(null); abend(); neu.hidden = true; };
+  ScrollTrigger.create({ trigger: strasse, start: 'top 85%', once: true, onEnter: abend });
 
   // Der Regler geht beim Scrollen wie die Abendsonne auf
   const N = 41, striche = $<SVGGElement>('.striche');

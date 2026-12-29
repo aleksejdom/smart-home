@@ -1,58 +1,157 @@
 ---
-interface Props { titel?: string; vorlage?: 'familie' | 'beruf' | 'buero' }
+interface Props { titel?: string; vorlage?: 'familie' | 'beruf' | 'buero' | 'ruhestand' }
 const { titel = 'Heizen Sie nur, wenn jemand da ist', vorlage = 'beruf' } = Astro.props;
-const vorlagen = [['familie', 'Familie'], ['beruf', 'Berufstätig'], ['buero', 'Büro'], ['immer', 'Immer an']];
+import Icon from './Icon.astro';
+// Auf der Seite für Senioren steht „Ruhestand“ an Stelle von „Büro“
+const vorlagen = [['familie', 'Familie'], ['beruf', 'Berufstätig'], vorlage === 'ruhestand' ? ['ruhestand', 'Ruhestand'] : ['buero', 'Büro'], ['immer', 'Immer an']];
 ---
 <section class="pad woche dunkel" data-vorlage={vorlage}>
-  <div class="woche-kopf"><h2 class="gross steigt">{titel}</h2><p>Tippen Sie auf die Felder oder ziehen Sie mit der Maus darüber. Helle Felder heizen, dunkle sind abgesenkt.</p></div>
-  <div class="wahl vorlagen" role="group" aria-label="Vorlagen">{vorlagen.map(([w, n]) => <button type="button" data-w={w}>{n}</button>)}</div>
-  <div class="raster" role="group" aria-label="Wochenplan"></div>
-  <p class="ergebnis" aria-live="polite"></p>
+  <div class="woche-kopf">
+    <div class="warum"><h2 class="gross steigt">{titel}</h2>
+      <p class="lead">Läuft die Heizung durch, wärmt sie auch leere Räume. Schon ein Grad weniger spart rund 6 Prozent Heizenergie. Ein Wochenplan senkt die Temperatur genau dann, wenn niemand da ist.</p></div>
+    <div class="glas ersparnis">
+      <p class="fall-titel">Das verbraucht dieser Plan im Jahr</p>
+      <dl><div><dt>Heizenergie</dt><dd><b class="kwh">0</b> kWh</dd></div><div><dt>Heizkosten</dt><dd><b class="euro">0</b> €</dd></div></dl>
+      <div class="vergleich" aria-hidden="true"><p><span>Immer an</span><i></i><b></b></p><p><span>Mit Plan</span><i class="plan"></i><b></b></p></div>
+      <p class="fall"><span class="schwein" aria-hidden="true"><i></i><Icon name="piggy-bank" /></span><span>Gespart gegenüber Dauerbetrieb: <b><span class="spar-kwh">0</span> kWh</b> und <b><span class="spar-euro">0</span> €</b> im Jahr</span></p>
+      <p class="klein">Beispiel für <span class="annahme">120 m², Gas, 3 Grad</span>. Geschätzt, Ihr Haus kann abweichen.</p>
+    </div>
+  </div>
+  <div class="spiel">
+    <div class="spiel-kopf"><h3>Jetzt Ihr eigener Plan</h3><p>Probieren Sie aus, was es spart.</p></div>
+    <div class="plan-leiste">
+    <div class="plan-gruppe"><p class="plan-schritt"><b>1</b>Vorlage wählen</p>
+    <div class="wahl vorlagen" role="group" aria-label="Vorlagen">{vorlagen.map(([w, n]) => <button type="button" data-w={w}>{n}</button>)}</div></div>
+    <div class="plan-gruppe"><p class="plan-schritt"><b>2</b>Felder antippen, jeder Tipp wechselt die Stufe</p>
+    <ul class="stufen-legende" aria-label="Die drei Stufen"><li><i data-s="2"></i><span><b>Warm</b>jemand ist da</span></li><li><i data-s="1"></i><span><b>Sparsam</b>etwas kühler</span></li><li><i data-s="0"></i><span><b>Kühl</b>niemand da</span></li></ul></div>
+    </div>
+    <div class="raster" role="group" aria-label="Wochenplan"></div>
+    <div class="plan-summe">
+      <p><span>Heizkosten im Jahr</span><b><span class="summe-euro">0</span> €</b></p>
+      <p class="summe-gut"><span><Icon name="piggy-bank" />Gespart im Jahr</span><b><span class="summe-spar">0</span> €</b></p>
+    </div>
+    <p class="ergebnis" aria-live="polite"></p>
+  </div>
+  <details class="glas mehr">
+    <summary><span>Annahmen ändern und Quellen</span><Icon name="chevron-down" /></summary>
+    <div class="annahmen">
+      <div><label for="flaeche">Wohnfläche <output>120 m²</output></label><input type="range" id="flaeche" min="80" max="250" step="10" value="120" /></div>
+      <div><p id="womit">Sie heizen mit</p><div class="wahl" role="group" aria-labelledby="womit" data-f="quelle">{[['gas', 'Gas'], ['oel', 'Öl'], ['fern', 'Fernwärme']].map(([w, n], i) => <button type="button" data-w={w} aria-pressed={i === 0 ? 'true' : 'false'}>{n}</button>)}</div></div>
+      <div><p id="wieviel">Wenn niemand da ist, kühler um</p><div class="wahl" role="group" aria-labelledby="wieviel" data-f="grad">{[2, 3, 4].map(n => <button type="button" data-w={n} aria-pressed={n === 3 ? 'true' : 'false'}>{n} Grad</button>)}</div><p class="klein absenk-bsp">In kühlen Feldern bleibt die Heizung an, nur kühler: zum Beispiel <b class="bsp-grad">18</b> statt 21 Grad. Sparsam liegt in der Mitte.</p></div>
+    </div>
+    <p class="quelle">Geschätzt im Vergleich zu „Immer an“. Ein Grad weniger spart rund 6 Prozent (<a href="https://www.verbraucherzentrale.de/wissen/energie/heizen-und-warmwasser/heizung-10-tipps-zum-heizkosten-sparen-13892" rel="noopener">Verbraucherzentrale</a>, Stand September 2026). Verbrauch und Kosten: Obergrenze der mittleren Klasse im <a href="https://www.co2online.de/co2online/Multimedia/Publikationen/HeizspiegelFlyer_2026_web.pdf" rel="noopener">Heizspiegel 2026</a>, Warmwasser abgezogen. Wärmepumpen arbeiten bei gleichmäßiger Temperatur oft sparsamer, das prüfe ich vorher.</p>
+  </details>
+  <div class="glas plan-angebot">
+    <div><h3>Ich erstelle Ihren Heizplan, Raum für Raum</h3>
+      <p>Das Raster oben zeigt das Prinzip für das ganze Haus. In Ihrem Plan bekommt jeder Raum eigene Zeiten und Temperaturen. So heizen Sie nur dort, wo gerade jemand ist, und sparen Heizkosten. Ich stimme den Plan mit Ihnen ab und richte ihn in Ihrer Steuerung ein.</p></div>
+    <ul class="raumplan" data-staffel>{[['bath', 'Bad', 'morgens warm'], ['sofa', 'Wohnzimmer', 'abends warm'], ['bed-double', 'Schlafzimmer', 'nachts kühler'], ['briefcase', 'Büro', 'nur an Arbeitstagen']].map(([i, n, t]) => <li><Icon name={i} /><span><b>{n}</b>{t}</span></li>)}</ul>
+    <div class="plan-knopf"><a class="btn planlink" href="/#anfrage"><span>Heizplan erstellen lassen</span><Icon name="arrow-right" /></a><p class="klein">Ihr Plan von oben kommt mit in die Anfrage.</p></div>
+  </div>
 </section>
 <style is:global>
-  .woche{background:radial-gradient(70% 90% at 100% 0,#1d7c7d66,#0000 70%),radial-gradient(60% 90% at 0 100%,#7c365c80,#0000 70%),var(--petrol);display:grid;gap:20px}
-  .woche-kopf{display:grid;gap:14px 64px}.vorlagen button{min-height:46px}
-  .raster{display:grid;grid-template-columns:18px repeat(7,minmax(0,1fr));gap:2px;margin-inline:-12px;user-select:none;-webkit-user-select:none;touch-action:pan-y}
-  .raster b{font-weight:500;font-size:14px;display:grid;place-items:center}
-  .raster button{height:46px;border-radius:10px;background:#04262acc;transition:background .25s,transform .25s}.raster button:active{transform:scale(.9)}
-  .raster button[aria-pressed=true]{background:linear-gradient(150deg,#ffd25e,#ff9a73)}
-  .ergebnis{font:400 clamp(25px,2.9vw,42px)/1.15 var(--fd);letter-spacing:-.02em}
-  @media(min-width:601px){.raster{margin:0;gap:5px;grid-template-columns:2.4em repeat(7,minmax(0,1fr))}}
-  @media(min-width:900px){.woche-kopf{grid-template-columns:1.4fr 1fr;align-items:end}.raster{grid-auto-flow:column;grid-template-columns:auto;grid-template-rows:auto repeat(7,46px);grid-auto-columns:minmax(0,1fr)}}
+  .woche{background:radial-gradient(70% 90% at 100% 0,#1d7c7d66,#0000 70%),radial-gradient(60% 90% at 0 100%,#7c365c80,#0000 70%),var(--petrol);display:grid;gap:22px}.plan-angebot{border-radius:26px;padding:22px 20px;display:grid;gap:20px}.plan-angebot h3{font:var(--fw) clamp(24px,2.6vw,34px)/1.15 var(--fd);margin-bottom:10px}.plan-angebot p{line-height:1.5}.raumplan{list-style:none;padding:0;margin:0;display:grid;gap:10px}@media(min-width:480px){.raumplan{grid-template-columns:repeat(2,minmax(0,1fr))}}.raumplan li{display:flex;align-items:center;gap:10px;padding:12px;border-radius:16px;background:#ffffff14;min-width:0}.raumplan .i{flex:none;width:22px;height:22px;color:#ffd25e}.raumplan span{display:grid;font-size:14px;line-height:1.25;min-width:0}.raumplan b{font-size:15px;font-weight:600}.plan-knopf{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px}.plan-knopf .klein{margin:0}
+  @media(min-width:900px){.plan-angebot{padding:30px;grid-template-columns:1.15fr 1fr;gap:26px 48px;align-items:center}.plan-knopf{grid-column:1/-1}}
+  .woche-kopf{display:grid;gap:20px 64px}.warum{display:grid;gap:14px;align-content:center}
+  .ersparnis{border-radius:26px;padding:16px 18px;display:grid;gap:12px}.fall-titel{font-weight:500}.fall{display:flex;align-items:center;gap:12px;line-height:1.35;border-radius:16px;padding:10px 14px;background:#ffd25e1f}.fall b{color:#ffd25e;font-weight:600;white-space:nowrap}.fall .i{color:#ffd25e;width:34px;height:34px;stroke-width:1.5;display:block}
+  /* Eine Münze fällt ins Sparschwein, das vor Freude kurz hüpft */
+  .schwein{position:relative;width:34px;height:34px;flex:none;margin-top:8px}.schwein .i{transform-origin:50% 100%}
+  .schwein i{position:absolute;left:12px;top:-12px;width:10px;height:10px;border-radius:50%;background:#ffd25e;box-shadow:inset 0 0 0 2px #ffb35c;opacity:0}
+  @media(prefers-reduced-motion:no-preference){
+    .schwein i{animation:muenze 2.6s cubic-bezier(.5,0,.9,.6) infinite}.schwein .i{animation:huepfen 2.6s infinite}
+    @keyframes muenze{0%{transform:translateY(-14px) rotate(0);opacity:0}8%{opacity:1}34%{transform:translateY(15px) rotate(200deg);opacity:1}38%,100%{transform:translateY(17px) rotate(220deg) scale(.4);opacity:0}}
+    @keyframes huepfen{0%,34%{transform:none}40%{transform:scale(1.12,.86)}50%{transform:translateY(-9px) scale(.94,1.08) rotate(-6deg)}60%{transform:none}66%{transform:translateY(-4px) rotate(4deg)}72%,100%{transform:none}}
+  }
+  .ersparnis dl{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:0}.ersparnis dt{font-size:15px;line-height:1.3}.ersparnis dd{margin:2px 0 0;font-size:15px;white-space:nowrap}.ersparnis dd b{font:var(--fw) clamp(24px,7.2vw,56px)/1 var(--fd);letter-spacing:-.04em;color:#ffd25e;font-variant-numeric:tabular-nums}
+  .vergleich{display:grid;gap:7px}.vergleich p{display:grid;grid-template-columns:66px minmax(0,1fr) 88px;gap:10px;align-items:center;font-size:14.5px}.vergleich b{font-weight:500;text-align:right;white-space:nowrap}/* Gelb heißt wie im Raster: Die Heizung läuft. Der dunkle Rest beim Plan ist die Ersparnis. */
+  .vergleich i{height:14px;border-radius:7px;width:100%;--w:100%;background:linear-gradient(90deg,#ffd25e,#ff9a73) 0 0/var(--w) 100% no-repeat,#ffffff24}
+  .annahme{font-weight:600}
+  .spiel{display:grid;gap:clamp(18px,2vw,28px)}.spiel-kopf{display:grid;gap:8px}
+  .plan-summe{display:grid;grid-template-columns:1fr 1fr;gap:10px}.plan-summe p{display:grid;gap:4px;padding:14px 16px;border-radius:18px;background:#ffffff12;box-shadow:inset 0 0 0 1px #ffffff1f;font-size:13.5px;line-height:1.25}.plan-summe p>span{display:flex;align-items:center;gap:6px}.plan-summe .i{width:18px;height:18px}.plan-summe b{font:var(--fw) clamp(24px,2.4vw,32px)/1.1 var(--fd);font-variant-numeric:tabular-nums}.plan-summe .summe-gut{background:linear-gradient(150deg,#ffd25e,#ff9a73);color:#2a1220;box-shadow:none}
+  @media(min-width:900px){.plan-summe{grid-template-columns:repeat(2,minmax(0,260px))}}
+  .plan-leiste{display:grid;gap:22px}.plan-gruppe{display:grid;gap:12px;align-content:start;min-width:0}
+  .plan-schritt{display:flex;align-items:center;gap:10px;font-size:15px;font-weight:600;line-height:1.3}.plan-schritt b{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:13px;background:#ffffff24}
+  @media(max-width:899px){.spiel{gap:28px}.plan-leiste{gap:30px}.plan-gruppe{gap:14px}.stufen-legende{display:grid!important;grid-template-columns:repeat(3,auto);justify-content:space-between;gap:6px!important;font-size:12px!important}.stufen-legende li{gap:6px!important}.stufen-legende i{width:20px!important;height:20px!important;border-radius:7px!important}.stufen-legende b{font-size:14px}.spiel .ergebnis{margin-top:4px}}
+  @media(max-width:359px){.stufen-legende li{display:grid!important;grid-template-columns:auto;justify-items:start}}
+  @media(max-width:420px){.vorlagen{flex-wrap:wrap!important}.vorlagen button{flex:1 1 40%!important}}
+  @media(min-width:900px){.plan-leiste{grid-template-columns:auto 1fr;gap:clamp(40px,6vw,96px);padding:22px 26px;border-radius:24px;background:#ffffff0f;box-shadow:inset 0 0 0 1px #ffffff1a}.stufen-legende{gap:10px 30px!important;min-height:44px;align-items:center}}.spiel h3{font:var(--fw) clamp(30px,3.4vw,46px)/1.1 var(--fd);letter-spacing:-.02em}.spiel{margin-top:clamp(30px,4vw,56px)}
+  .vorlagen{flex-wrap:nowrap;gap:6px}.vorlagen button{min-height:44px;padding:0 4px;font-size:14px;white-space:nowrap;flex:1;justify-content:center}
+  .raster{display:grid;grid-template-columns:auto repeat(7,minmax(0,1fr));gap:2px;margin-inline:-6px;user-select:none;-webkit-user-select:none;touch-action:pan-y}
+  .raster b{font-weight:500;font-size:13.5px;display:grid;place-items:center}@media(max-width:899px){.raster b:nth-child(8n+1){justify-items:end;padding-right:5px;font-size:12.5px;white-space:nowrap;opacity:.9}}
+  .raster button{height:38px;border-radius:9px;background:#04262acc;transition:background .25s,transform .25s}.raster button:active{transform:scale(.9)}
+  .raster button[aria-pressed=true]{background:linear-gradient(150deg,#ffd25e,#ff9a73)}.raster button[aria-pressed=mixed]{background:linear-gradient(150deg,#ffd25e80,#ff9a7359);box-shadow:inset 0 0 0 1.5px #ffd25e99}
+  .stufen-legende{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:12px 22px;font-size:14px;line-height:1.25}.stufen-legende li{display:flex;align-items:center;gap:8px}.stufen-legende span{display:grid}.stufen-legende b{font-weight:600}
+  .stufen-legende i{width:26px;height:26px;border-radius:8px;flex:none;background:#04262acc}.stufen-legende i[data-s="2"]{background:linear-gradient(150deg,#ffd25e,#ff9a73)}.stufen-legende i[data-s="1"]{background:linear-gradient(150deg,#ffd25e80,#ff9a7359);box-shadow:inset 0 0 0 1.5px #ffd25e99}
+  /* Gelbe Felder tragen ein Heizkörper-Symbol, damit klar ist: Hier wird geheizt */
+  .raster button{display:grid;place-items:center}.raster button::after{content:"";width:17px;height:17px;background:#2c1830;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2224%22 height=%2224%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22 %3E %3Cpath d=%22M11 8c2-3-2-3 0-6%22 /%3E %3Cpath d=%22M15.5 8c2-3-2-3 0-6%22 /%3E %3Cpath d=%22M6 10h.01%22 /%3E %3Cpath d=%22M6 14h.01%22 /%3E %3Cpath d=%22M10 16v-4%22 /%3E %3Cpath d=%22M14 16v-4%22 /%3E %3Cpath d=%22M18 16v-4%22 /%3E %3Cpath d=%22M20 6a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h3%22 /%3E %3Cpath d=%22M5 20v2%22 /%3E %3Cpath d=%22M19 20v2%22 /%3E %3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2224%22 height=%2224%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22 %3E %3Cpath d=%22M11 8c2-3-2-3 0-6%22 /%3E %3Cpath d=%22M15.5 8c2-3-2-3 0-6%22 /%3E %3Cpath d=%22M6 10h.01%22 /%3E %3Cpath d=%22M6 14h.01%22 /%3E %3Cpath d=%22M10 16v-4%22 /%3E %3Cpath d=%22M14 16v-4%22 /%3E %3Cpath d=%22M18 16v-4%22 /%3E %3Cpath d=%22M20 6a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h3%22 /%3E %3Cpath d=%22M5 20v2%22 /%3E %3Cpath d=%22M19 20v2%22 /%3E %3C/svg%3E") center/contain no-repeat;opacity:0;scale:.5;transition:opacity .25s,scale .3s}.raster button[aria-pressed=true]::after{opacity:.8;scale:1}.raster button[aria-pressed=mixed]::after{opacity:.75;scale:.72;background:#ffe9a3}
+  .ergebnis{font-weight:500;font-size:17px}
+  .mehr{border-radius:22px;padding:0 18px}.mehr summary{min-height:54px;display:flex;justify-content:space-between;align-items:center;gap:12px;font-weight:500;cursor:pointer;list-style:none}.mehr summary::-webkit-details-marker{display:none}.mehr summary .i{transition:transform .3s}.mehr[open] summary .i{transform:rotate(180deg)}
+  .annahmen{display:grid;gap:16px;padding:6px 0 16px}.annahmen>div{display:grid;gap:8px;align-content:start}.annahmen label{display:flex;justify-content:space-between}.annahmen output{font-weight:600}.absenk-bsp{margin:0;line-height:1.35}.annahmen input{width:100%;height:46px}
+  .quelle{font-size:14px;line-height:1.5;padding-bottom:18px;max-width:80em}.quelle a{text-decoration:underline;text-underline-offset:3px}
+  @media(min-width:900px){.mehr{max-width:min(100%,1040px)}.annahmen{gap:24px 40px!important;grid-template-columns:minmax(0,1fr) auto auto!important}.annahmen .wahl{flex-wrap:nowrap}.absenk-bsp{max-width:22em}}
+  @media(min-width:601px){.raster{margin:0;gap:5px}.raster button{height:44px}.vorlagen button{flex:none;padding:0 18px}.annahmen{grid-template-columns:1.2fr 1fr 1fr;gap:32px}}
+  @media(min-width:900px){.ersparnis dd b{font-size:clamp(30px,3.4vw,56px)}.woche{gap:30px}.woche-kopf{grid-template-columns:1.15fr 1fr;align-items:center}.ersparnis{padding:26px 30px;gap:16px}.raster{grid-auto-flow:column;grid-template-columns:auto;grid-template-rows:auto repeat(7,40px);grid-auto-columns:minmax(0,1fr)}.raster button{height:auto}.mehr{padding:0 30px}}
 </style>
 <script>
-  import { $, $$, gsap, D, druck, istAn } from '../scripts/util';
+  import { $, $$, gsap, D, de, druck, fuellen } from '../scripts/util';
   const wurzel = $('.woche'), raster = $('.raster', wurzel), ergebnis = $('.ergebnis', wurzel), breit = matchMedia('(min-width:900px)');
   const ZEIT = ['0 bis 6', '6 bis 8', '8 bis 12', '12 bis 16', '16 bis 19', '19 bis 22', '22 bis 24'], STUNDEN = [6, 2, 4, 4, 3, 3, 2], AB = [0, 6, 8, 12, 16, 19, 22], TAG = ['Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa', 'So'];
-  const WERKTAG: Record<string, number[]> = { familie: [0, 1, 0, 1, 1, 1, 0], beruf: [0, 1, 0, 0, 1, 1, 0], buero: [0, 1, 1, 1, 1, 0, 0], immer: [1, 1, 1, 1, 1, 1, 1] };
-  const WOCHENENDE: Record<string, number[]> = { familie: [0, 0, 1, 1, 1, 1, 0], beruf: [0, 0, 1, 1, 1, 1, 0], buero: [0, 0, 0, 0, 0, 0, 0], immer: [1, 1, 1, 1, 1, 1, 1] };
+  const WERKTAG: Record<string, number[]> = { familie: [0, 1, 0, 1, 1, 1, 0], beruf: [0, 1, 0, 0, 1, 1, 0], buero: [0, 1, 1, 1, 1, 0, 0], ruhestand: [0, 1, 1, 1, 1, 1, 0], immer: [1, 1, 1, 1, 1, 1, 1] };
+  const WOCHENENDE: Record<string, number[]> = { familie: [0, 0, 1, 1, 1, 1, 0], beruf: [0, 0, 1, 1, 1, 1, 0], buero: [0, 0, 0, 0, 0, 0, 0], ruhestand: [0, 1, 1, 1, 1, 1, 0], immer: [1, 1, 1, 1, 1, 1, 1] };
   const zeile = new Map<Element, number>();
-  const felder = TAG.map(t => ZEIT.map((z, y) => { const b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-label', `${t}, ${z} Uhr heizen`); druck(b, false); zeile.set(b, y); return b; }));
+  // Jedes Feld kennt drei Stufen: 0 kühl (voll abgesenkt), 1 sparsam (halb abgesenkt), 2 warm
+  const STUFE = ['kühl', 'sparsam', 'warm'], DRUCK = ['false', 'mixed', 'true'], name = new Map<Element, string>();
+  const stufe = (b: Element) => DRUCK.indexOf(b.getAttribute('aria-pressed')!);
+  const setzen = (b: Element, n: number) => { b.setAttribute('aria-pressed', DRUCK[n]); b.setAttribute('aria-label', `${name.get(b)} Uhr: ${STUFE[n]}`); };
+  const felder = TAG.map(t => ZEIT.map((z, y) => { const b = document.createElement('button'); b.type = 'button'; name.set(b, `${t}, ${z}`); setzen(b, 0); zeile.set(b, y); return b; }));
   const legen = () => {
     const schild = (t: string | number) => Object.assign(document.createElement('b'), { textContent: String(t) });
     if (breit.matches) raster.replaceChildren(schild(''), ...AB.map(t => schild(t + ' Uhr')), ...felder.flatMap((f, x) => [schild(TAG[x]), ...f]));
-    else raster.replaceChildren(schild(''), ...TAG.map(schild), ...ZEIT.flatMap((_, y) => [schild(AB[y]), ...felder.map(f => f[y])]));
+    else raster.replaceChildren(schild('ab'), ...TAG.map(schild), ...ZEIT.flatMap((_, y) => [schild(AB[y] + ' Uhr'), ...felder.map(f => f[y])]));
   };
   // Quer am Rechner liegen die Tage als Zeilen
   legen(); breit.addEventListener('change', legen);
+  // Heizspiegel 2026, obere Grenze der Klasse „mittel“ je m² und Jahr: kWh und Euro, bis und über 150 m². Der Warmwasseranteil (24 kWh, 2,60 €) geht ab.
+  const HEIZSPIEGEL: Record<string, number[][]> = { gas: [[127, 15.7], [123, 15.2]], oel: [[176, 16.5], [149, 14]], fern: [[96, 15.7], [103, 16.7]] }, WASSER = [24, 2.6], JE_GRAD = 0.06;
+  const box = wurzel, flaeche = $<HTMLInputElement>('#flaeche'), kwh = $('.kwh', box), euro = $('.euro', box), balken = $$('.vergleich i', box), menge = $$('.vergleich b', box);
+  const wert = (f: string) => $(`[data-f=${f}] [aria-pressed=true]`, box).dataset.w!, gezeigt = { kwh: 0, euro: 0, alles: 0, kosten: 0 }, sparKwh = $('.spar-kwh', box), sparGeld = $('.spar-euro', box);
+  let gesenkt = 0; const summeEuro = $('.summe-euro', box), summeSpar = $('.summe-spar', box);
+  const rechnen = () => {
+    $('.bsp-grad', box).textContent = String(21 - +wert('grad')); const m2 = +flaeche.value, [v, e] = HEIZSPIEGEL[wert('quelle')][m2 > 150 ? 1 : 0], anteil = JE_GRAD * +wert('grad') * (gesenkt / 168), alles = (v - WASSER[0]) * m2;
+    $('output', box).textContent = m2 + ' m²'; $('.annahme', box).textContent = `${m2} m², ${$('[data-f=quelle] [aria-pressed=true]', box).textContent}, ${wert('grad')} Grad kühler`; flaeche.setAttribute('aria-valuetext', m2 + ' Quadratmeter'); fuellen(flaeche);
+    gsap.to(balken[1], { '--w': (1 - anteil) * 100 + '%', duration: D(0.5), overwrite: true });
+    gsap.to(gezeigt, { kwh: alles * anteil, euro: (e - WASSER[1]) * m2 * anteil, alles, kosten: (e - WASSER[1]) * m2, duration: D(0.5), overwrite: true, onUpdate: () => {
+      const spart = Math.round(gezeigt.kwh / 10) * 10, sparEuro = Math.round(gezeigt.euro / 5) * 5;
+      sparKwh.textContent = de(spart); sparGeld.textContent = de(sparEuro); summeSpar.textContent = de(sparEuro); summeEuro.textContent = de(Math.round(gezeigt.kosten / 5) * 5 - sparEuro); kwh.textContent = de(Math.round(gezeigt.alles / 10) * 10 - spart); euro.textContent = de(Math.round(gezeigt.kosten / 5) * 5 - sparEuro);
+      menge[0].textContent = de(Math.round(gezeigt.alles / 10) * 10) + ' kWh'; menge[1].textContent = de(Math.round(gezeigt.alles / 10) * 10 - Math.round(gezeigt.kwh / 10) * 10) + ' kWh';
+    } });
+  };
+  flaeche.oninput = rechnen;
+  $$('[data-f] button', box).forEach(b => { b.onclick = () => { $$('button', b.parentElement!).forEach(x => druck(x, x === b)); rechnen(); }; });
   const zaehlen = () => {
-    const h = felder.flat().reduce((a, b) => a + (istAn(b) ? 0 : STUNDEN[zeile.get(b)!]), 0);
-    ergebnis.textContent = h ? `In ${h} von 168 Stunden pro Woche läuft die Heizung abgesenkt.` : 'Die Heizung läuft rund um die Uhr. Schalten Sie Felder aus.';
+    const zeit = [0, 0, 0]; felder.flat().forEach(b => { zeit[stufe(b)] += STUNDEN[zeile.get(b)!]; });
+    const h = zeit[0] + zeit[1] / 2;
+    ergebnis.textContent = h ? `Von 168 Stunden pro Woche: ${zeit[2]} warm, ${zeit[1]} sparsam, ${zeit[0]} kühl.` : 'Die Heizung läuft rund um die Uhr warm. Tippen Sie auf Felder.';
+    gesenkt = h; rechnen();
   };
   const vorlagen = $$('.vorlagen button', wurzel);
   const nehmen = (n: string, langsam = false) => {
     vorlagen.forEach(b => druck(b, b.dataset.w === n));
-    felder.forEach((f, x) => f.forEach((b, y) => { const an = (x > 4 ? WOCHENENDE : WERKTAG)[n][y]; if (langsam) gsap.delayedCall(D((x + y) * 0.035), () => { druck(b, an); zaehlen(); }); else druck(b, an); }));
+    felder.forEach((f, x) => f.forEach((b, y) => { const an = (x > 4 ? WOCHENENDE : WERKTAG)[n][y]; if (langsam) gsap.delayedCall(D((x + y) * 0.035), () => { setzen(b, an * 2); zaehlen(); }); else setzen(b, an * 2); }));
     zaehlen();
   };
   vorlagen.forEach(b => { b.onclick = () => nehmen(b.dataset.w!, true); });
+  // Der gewählte Plan geht als Text mit in die Anfrage
+  $('.planlink', wurzel).addEventListener('click', () => {
+    const tage = TAG.map((t, x) => { const z = felder[x].map((b, y) => stufe(b) ? `${ZEIT[y]}${stufe(b) === 1 ? ' (sparsam)' : ''}` : '').filter(Boolean); return `${t}: ${z.length ? z.join(', ') + ' Uhr' : 'durchgehend kühl'}`; });
+    try { sessionStorage.setItem('heizplan', `Heizplan aus dem Rechner (${$('.annahme', box).textContent}, geschätzt ${sparGeld.textContent} € weniger im Jahr). Warm oder sparsam geheizt wird: ${tage.join('; ')}.`); } catch {}
+  });
   nehmen(wurzel.dataset.vorlage!);
 
   // Mit der Maus malt man über mehrere Felder, am Handy tippt man. So bleibt das Scrollen frei.
-  let malen: boolean | null = null, gemalt: Element | null = null;
-  const faerben = (b: Element | null) => { if (b && zeile.has(b)) { druck(b, malen); zaehlen(); vorlagen.forEach(x => druck(x, false)); } };
-  raster.addEventListener('pointerdown', e => { const b = (e.target as Element).closest('button'); if (b && e.pointerType === 'mouse') { malen = !istAn(b); faerben(b); gemalt = b; } });
+  let malen: number | null = null, gemalt: Element | null = null;
+  const faerben = (b: Element | null) => { if (b && zeile.has(b) && malen !== null) { setzen(b, malen); zaehlen(); vorlagen.forEach(x => druck(x, x.dataset.w === 'immer' && !gesenkt)); } };
+  raster.addEventListener('pointerdown', e => { const b = (e.target as Element).closest('button'); if (b && e.pointerType === 'mouse') { malen = (stufe(b) + 2) % 3; faerben(b); gemalt = b; } });
   raster.addEventListener('pointerover', e => { if (malen !== null && e.pointerType === 'mouse') faerben((e.target as Element).closest('button')); });
   addEventListener('pointerup', () => { malen = null; });
-  raster.addEventListener('click', e => { const b = (e.target as Element).closest('button'); if (!b) return; if (gemalt === b) { gemalt = null; return; } gemalt = null; malen = !istAn(b); faerben(b); malen = null; });
+  raster.addEventListener('click', e => { const b = (e.target as Element).closest('button'); if (!b) return; if (gemalt === b) { gemalt = null; return; } gemalt = null; malen = (stufe(b) + 2) % 3; faerben(b); malen = null; });
 </script>

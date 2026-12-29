@@ -1,0 +1,19 @@
+---
+// Für Häuser, in denen KNX schon liegt und nur die Bedienung veraltet ist
+import Icon from './Icon.astro';
+import Knopf from './Knopf.astro';
+---
+<section class="pad bestand" id="bestand">
+  <div class="bestand-karte">
+    <span class="zeichen gross-m dunkel-m" aria-hidden="true"><Icon name="refresh-cw" /></span>
+    <div><h2 class="gross steigt">Ihre KNX-Bedienung ist in die Jahre gekommen?</h2>
+      <p class="lead">Die Technik in der Wand kann oft bleiben. Ich prüfe, was vorhanden ist, und gestalte eine neue Oberfläche für Handy, Tablet und Wandbildschirm.</p>
+      <Knopf href="/#anfrage">Anlage prüfen lassen</Knopf></div>
+  </div>
+</section>
+<style is:global>
+  .bestand{background:linear-gradient(180deg,var(--bg2),var(--bg))}
+  .bestand-karte{border-radius:34px;padding:22px 18px 26px;background:linear-gradient(150deg,#ffd25e,#ffb98a);color:#2c1830;--ink:#2c1830;--b:#2c1830;--bi:#fff;--bh:#fff;--bhi:#2c1830;display:grid;gap:8px 40px;align-items:center}
+  .bestand-karte>div{display:grid;gap:18px;justify-items:start}
+  @media(min-width:760px){.bestand-karte{grid-template-columns:auto 1fr;padding:clamp(28px,4vw,56px)}.bestand-karte .zeichen{width:150px;height:150px}.bestand-karte .zeichen .i{width:70px;height:70px}}
+</style>

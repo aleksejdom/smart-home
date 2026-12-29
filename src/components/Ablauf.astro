@@ -1,17 +1,33 @@
 ---
-interface Props { titel: string; schritte: { name: string; text: string }[] }
-const { titel, schritte } = Astro.props;
+import Icon from './Icon.astro';
+interface Props { titel: string; schritte: { name: string; text: string }[]; weiter?: { name: string; href: string } }
+const { titel, schritte, weiter = { name: 'Erster Schritt: Richtpreis berechnen', href: '/#preis' } } = Astro.props;
+const SYMBOL: Record<string, string> = { 'Kennenlernen': 'messages-square', 'Vor Ort ansehen': 'search', 'Planen': 'clipboard-list', 'Einrichten': 'wrench', 'Bestand aufnehmen': 'clipboard-check', 'Energieplan': 'gauge', 'Abstimmen': 'handshake', 'Sie erzählen': 'messages-square', 'Ich komme vorbei': 'map-pin', 'Sie sehen den Entwurf': 'layout-dashboard', 'Ich richte ein': 'wrench', 'Datei lesen': 'file-search', 'Räume ordnen': 'layout-grid', 'Oberfläche zeichnen': 'pen-tool', 'Verbinden und prüfen': 'plug-zap' };
 ---
 <section class="pad stapel ablauf" id="ablauf">
   <h2 class="gross steigt">{titel}</h2>
   <div class="weg"><svg viewBox="0 0 1200 60" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="welle"><stop stop-color="#e2553d" /><stop offset="1" stop-color="#ff9f45" /></linearGradient></defs><path d="M0 30C150-20 200 80 350 30S600-20 700 30 950 80 1200 30" /></svg>
-    <ol data-staffel>{schritte.map(s => <li><h3>{s.name}</h3><p>{s.text}</p></li>)}</ol></div>
+    <ol><span class="strang" aria-hidden="true"><i></i></span>{schritte.map(s => <li><span class="zeichen"><Icon name={SYMBOL[s.name] ?? 'circle-check'} /></span><div><h3>{s.name}</h3><p>{s.text}</p></div></li>)}</ol></div>
+  <a class="link ablauf-weiter" href={weiter.href}>{weiter.name}</a>
 </section>
 <style is:global>
-  .weg svg{display:none;fill:none;stroke:url(#welle);stroke-width:5}.weg ol{display:grid;gap:20px}.weg li{display:grid;gap:6px;align-content:start;padding-left:22px;border-left:5px solid #e2553d}
-  @media(min-width:900px){.weg svg{display:block;width:100%;height:60px;overflow:visible;margin-bottom:30px}.weg ol{grid-template-columns:repeat(4,1fr);gap:28px}.weg li{padding:0;border:0}}
+  .ablauf-weiter{justify-self:start}
+  .weg>svg{display:none;fill:none;stroke:url(#welle);stroke-width:5}
+  .weg ol{display:grid;gap:26px;position:relative}.weg li{display:grid;grid-template-columns:48px 1fr;gap:16px;align-items:start;position:relative}.weg li>div{display:grid;gap:6px;padding-top:2px}.weg h3{font:var(--fw) 22px/1.2 var(--fd);letter-spacing:-.02em}.weg .zeichen{margin:0}
+  /* Der Strang füllt sich beim Scrollen, jeder Schritt leuchtet auf, wenn er erreicht ist */
+  .strang{position:absolute;left:22px;top:24px;bottom:24px;width:4px;border-radius:2px;background:#e2553d33}.strang i{display:block;height:100%;border-radius:2px;background:linear-gradient(#e2553d,#ff9f45);transform-origin:top}
+  .weg.lebt li .zeichen{background:var(--bg);color:#e2553d;box-shadow:inset 0 0 0 2px #e2553d55;transition:background .4s,color .4s,box-shadow .4s,transform .5s cubic-bezier(.3,1.6,.5,1)}.weg.lebt li>div{opacity:.45;transform:translateX(10px);transition:opacity .5s,transform .5s}
+  .weg.lebt li.da .zeichen{background:#ffd25e;color:#2c1830;box-shadow:0 0 0 6px #ffd25e40;transform:scale(1.08)}.weg.lebt li.da>div{opacity:1;transform:none}
+  @media(min-width:900px){.weg>svg{display:block;width:100%;height:60px;overflow:visible;margin-bottom:30px}.weg ol{grid-template-columns:repeat(4,1fr);gap:28px}.weg li{grid-template-columns:1fr;gap:14px}.strang{display:none}.weg.lebt li>div{transform:translateY(10px)}}
 </style>
 <script>
-  import { $, gsap, ruhig } from '../scripts/util';
-  if (!ruhig()) gsap.fromTo($('.weg path'), { strokeDasharray: 1400, strokeDashoffset: 1400 }, { strokeDashoffset: 0, ease: 'none', scrollTrigger: { trigger: '.weg', start: 'top 85%', end: 'top 30%', scrub: 0.5 } });
+  import { $, $$, gsap, ScrollTrigger, ruhig } from '../scripts/util';
+  const weg = $('.weg');
+  if (weg && !ruhig()) {
+    weg.classList.add('lebt');
+    gsap.fromTo($('.weg path'), { strokeDasharray: 1400, strokeDashoffset: 1400 }, { strokeDashoffset: 0, ease: 'none', scrollTrigger: { trigger: weg, start: 'top 85%', end: 'top 30%', scrub: 0.5 } });
+    gsap.fromTo($('.strang i', weg), { scaleY: 0 }, { scaleY: 1, ease: 'none', scrollTrigger: { trigger: $('ol', weg), start: 'top 72%', end: 'bottom 62%', scrub: 0.4 } });
+    const breit = matchMedia('(min-width:900px)');
+    $$('li', weg).forEach((li, i) => ScrollTrigger.create({ trigger: breit.matches ? weg : li, start: breit.matches ? 'top 70%' : 'top 74%', onEnter: () => gsap.delayedCall(breit.matches ? i * 0.22 : 0, () => li.classList.add('da')), onLeaveBack: () => li.classList.remove('da') }));
+  }
 </script>
